@@ -93,7 +93,16 @@ const CATALOG = [
     story: 'A dominant male wading chest-deep through a monsoon channel, watching the far bank the whole way across. Amara shot from an open jeep in the rain \u2014 \u201cthe stripes,\u201d she says, \u201cdo the composition for you.\u201d' },
 ];
 
-/* dominant artwork colours (offline extraction → loupe ring + per-card accent) */
+const CATEGORY_LABELS = {
+  botanicals: 'Garden Wonders',
+  automobiles: 'Wheels & Whistles',
+  products: 'Curious Things',
+  wallart: 'Cosy Corners',
+  landscapes: 'Faraway Places',
+  wildlife: 'Wildwood Friends',
+};
+
+/* dominant artwork colours and story-world category names */
 const DOMINANT = {
   'gl-01': '#7c7c3b', 'gl-02': '#85a93b', 'gl-03': '#595f4e', 'gl-04': '#ad7f6d', 'gl-05': '#234e71',
   'gl-06': '#4b7a10', 'gl-07': '#5f5b2c', 'gl-08': '#614936', 'gl-09': '#95613c', 'gl-10': '#a18996',
@@ -104,6 +113,9 @@ const DOMINANT = {
   'gl-31': '#619773', 'gl-32': '#b3b180', 'gl-33': '#728b94', 'gl-34': '#4c4c4c', 'gl-35': '#917f6a',
   'gl-36': '#805f44', 'gl-37': '#b1a184', 'gl-38': '#b78547', 'gl-39': '#97a2af', 'gl-40': '#96867a', 'gl-41': '#7a5d4c',
 };
-CATALOG.forEach((i) => { i.c1 = DOMINANT[i.id] || '#46d68c'; });
+CATALOG.forEach((i) => {
+  i.c1 = DOMINANT[i.id] || '#46d68c';
+  i.catLabel = CATEGORY_LABELS[i.cat] || i.catLabel;
+});
 
 export { IMG, CATALOG, DOMINANT };

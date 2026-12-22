@@ -1,35 +1,26 @@
 import './globals.css';
 import './command.css';
-import { Playfair_Display, Jost } from 'next/font/google';
+import './toffeetowns.css';
+import '@fontsource/luckiest-guy/400.css';
+import '@fontsource/josefin-sans/300.css';
+import '@fontsource/josefin-sans/400.css';
+import '@fontsource/josefin-sans/500.css';
+import '@fontsource/josefin-sans/600.css';
+import '@fontsource/josefin-sans/700.css';
 import Providers from '@/components/Providers';
 import Nav from '@/components/Nav';
 import MobileMenu from '@/components/MobileMenu';
 import Footer from '@/components/Footer';
 
-const playfair = Playfair_Display({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
-  variable: '--font-playfair',
-  display: 'swap',
-});
-const jost = Jost({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
-  style: ['normal', 'italic'],
-  variable: '--font-jost',
-  display: 'swap',
-});
-
 export const metadata = {
-  title: 'Greenlight — The World Says Go',
+  title: 'toffeetowns.fun',
   description:
-    'Greenlight is a curated photographic house — botanicals, automobiles, products, wall art, landscapes and wildlife as fine-art prints, commissions, curated walls and licensed exhibitions.',
+    'Pick a town, meet its people, and follow a story wherever it wanders. Welcome to ToffeeTowns.',
   icons: { icon: '/favicon.svg' },
 };
 
 export const viewport = {
-  themeColor: '#060d09',
+  themeColor: '#28140f',
   width: 'device-width',
   initialScale: 1,
 };
@@ -37,7 +28,12 @@ export const viewport = {
 export default function RootLayout({ children }) {
   return (
     <html lang="en">
-      <body className={`${playfair.variable} ${jost.variable}`}>
+      <body data-tt-theme="chocolate" suppressHydrationWarning>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if (localStorage.getItem('toffeetowns-theme') === 'greenlight') document.body.dataset.ttTheme = 'greenlight';`,
+          }}
+        />
         <Providers>
           <Nav />
           <MobileMenu />

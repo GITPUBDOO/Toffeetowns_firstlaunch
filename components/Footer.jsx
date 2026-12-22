@@ -1,54 +1,25 @@
-'use client';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { LogoMark } from '@/components/Icons';
-import GLSeal from '@/components/GLSeal';
-import { useApp } from '@/store/useAppStore';
-import { useUI } from '@/store/useUIStore';
 
 export default function Footer() {
-  const pushToast = useUI((s) => s.pushToast);
-  const setFilter = useUI((s) => s.setFilter);
-  const cats = useApp((s) => s.cats);
-  const identity = useApp((s) => s.identity);
-  const soon = (what) => pushToast('Coming soon —', what);
-  const shopGo = (catId) => setFilter('cat', catId);
   return (
-    <footer className="footer">
-      <div className="foot-inner">
-        <div className="foot-grid">
-          <div className="foot-brand">
-            <span className="brand"><LogoMark size={24} /><span>{identity.name}</span></span>
-            <p>{identity.tagline}. A curated photographic house — museum prints, commissions, curated walls and licensed exhibitions from 140 countries.</p>
-          </div>
-          <div className="foot-col">
-            <h4>Shop</h4>
-            {cats.map((c) => (
-              <Link key={c.id} href="/gallery" onClick={() => shopGo(c.id)}>{c.label}</Link>
-            ))}
-          </div>
-          <div className="foot-col">
-            <h4>The house</h4>
-            <Link href="/offerings">Offerings</Link>
-            <Link href="/studio">Studio · command center</Link>
-            <a href="#" onClick={(e) => { e.preventDefault(); soon('about & artist payouts'); }}>About & payouts</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); soon('the licensing guide'); }}>Licensing guide</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); soon('sustainability & packaging'); }}>Sustainability</a>
-          </div>
-          <div className="foot-col">
-            <h4>Support</h4>
-            <a href="#" onClick={(e) => { e.preventDefault(); soon('FAQ'); }}>FAQ</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); soon('shipping & returns'); }}>Shipping & returns</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); soon('print quality notes'); }}>Print quality</a>
-            <a href="#" onClick={(e) => { e.preventDefault(); soon('contact'); }}>Contact</a>
-          </div>
+    <footer className="tt-footer">
+      <div className="tt-footer-inner">
+        <div className="tt-footer-brand">
+          <Link className="tt-footer-wordmark" href="/">toffeetowns.fun</Link>
+          <p>Little towns. Big stories. Always another lovely corner to discover.</p>
         </div>
-        <div className="foot-seal" aria-hidden="true">
-          <GLSeal size={104} dur={46} opacity={0.92} />
-        </div>
-        <div className="foot-base">
-          <span>© {new Date().getFullYear()} {identity.name} · Concept storefront — photographs sourced from the public web; all credits remain with the original artists.</span>
-          <span className="pay"><span>VISA</span><span>MASTERCARD</span><span>AMEX</span><span>PAYPAL</span></span>
+        <nav className="tt-footer-links" aria-label="Footer">
+          <Link href="/town-playhouse">Town Playhouse</Link>
+          <Link href="/town-center">Town Center</Link>
+          <Link href="/town-newspaper">Town Newspaper</Link>
+          <Link href="/town-treasury">Cocoa Coin Treasury</Link>
+          {process.env.NODE_ENV === 'development' ? (
+            <Link className="tt-footer-studio" href="/studio">Private developer preview</Link>
+          ) : null}
+        </nav>
+        <div className="tt-footer-bottom">
+          <span>© {new Date().getFullYear()} toffeetowns.fun</span>
+          <span>A storybook world for curious minds.</span>
         </div>
       </div>
     </footer>

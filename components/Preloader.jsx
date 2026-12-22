@@ -28,13 +28,13 @@ export default function Preloader({ onDone }) {
     >
       <div className="pre-inner">
         <div className="pre-brand">
-          {'GREENLIGHT'.split('').map((c, i) => (
+          {'TOFFEETOWNS'.split('').map((c, i) => (
             <span className="lt" key={i} style={{ '--i': i }}>{c}</span>
           ))}
           <span className="pre-mark"><LogoMark size={30} /></span>
         </div>
         <div className="pre-track"><div className="pre-fill"></div></div>
-        <div className="pre-meta"><span>curating the world</span><span className="pre-count">{count}%</span></div>
+        <div className="pre-meta"><span>your next story is waiting</span><span className="pre-count">{count}%</span></div>
       </div>
     </div>
   );

@@ -1,25 +1,31 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useMemo, useState } from 'react';
+import Link from 'next/link';
 import { useApp } from '@/store/useAppStore';
-import { useMagnetic } from '@/components/Reveal';
-import { goSection } from '@/lib/nav';
 
-export default function Hero() {
+export default function Hero({
+  slides: providedSlides,
+  titleWords = ['The', 'world', 'says', 'go.'],
+  accentWord = 'go.',
+  eyebrowText,
+  subtitleText,
+  primaryLabel = 'Explore the gallery',
+  primaryHref = '/gallery',
+  secondaryLabel = "Today's image",
+  secondaryHref = '/#iod',
+  scrollTarget = '/#gallery',
+  photoSlides = false,
+}) {
   const artworks = useApp((s) => s.artworks);
   const identity = useApp((s) => s.identity);
   const flags = useApp((s) => s.flags);
   const heroSlideIds = ['gl-01', 'gl-03', 'gl-04', 'gl-07'];
   const slides = useMemo(
-    () => heroSlideIds.map((id) => artworks.find((a) => a.id === id)).filter(Boolean),
-    [artworks]
+    () => providedSlides ?? heroSlideIds.map((id) => artworks.find((a) => a.id === id)).filter(Boolean),
+    [artworks, providedSlides]
   );
   const [ready, setReady] = useState(false);
   const [active, setActive] = useState(0);
-  const magA = useMagnetic(0.28);
-  const magB = useMagnetic(0.28);
-  const mediaRef = useRef(null);
-  const router = useRouter();
 
   useEffect(() => {
     const t = setTimeout(() => setReady(true), 120);
@@ -31,51 +37,42 @@ export default function Hero() {
     return () => clearInterval(iv);
   }, [slides.length]);
 
-  const onHeroMove = (e) => {
-    if (!flags.kenburns) return;
-    const el = mediaRef.current; if (!el) return;
-    const r = e.currentTarget.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width - 0.5;
-    const ny = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = `translate(${(nx * 16).toFixed(1)}px, ${(ny * 10).toFixed(1)}px) scale(1.02)`;
-  };
-  const words = ['The', 'world', 'says', 'go.'];
   if (!slides.length) return null;
   return (
-    <section className={`hero ${ready ? 'go' : ''}`} onPointerMove={onHeroMove}>
-      <div className="hero-media" ref={mediaRef}>
+    <section className={`hero${ready ? ' go' : ''}${photoSlides ? ' gl-toffee-hero' : ''}`}>
+      <div className="hero-media">
         {slides.map((s, i) => (
-          <div className="hero-slide" key={s.id} style={{ zIndex: i === active ? 2 : 1 }}>
-            <img src={s.img} alt={s.t} style={flags.kenburns ? undefined : { animation: 'none', opacity: i === 0 ? 1 : 0 }} />
+          <div className={`hero-slide${i === active ? ' is-active' : ''}`} key={s.id} style={{ zIndex: i === active ? 2 : 1 }}>
+            <img src={s.img} alt={s.t} style={photoSlides || !flags.kenburns ? { animation: 'none', transform: 'none' } : undefined} />
           </div>
         ))}
       </div>
       <div className="hero-veil"></div>
-      {flags.kenburns && <div className="hero-beam"></div>}
+      {flags.kenburns && !photoSlides && <div className="hero-beam"></div>}
       <div className="hero-content">
-        <div className="hero-eyebrow"><span className="eyebrow">{identity.eyebrow}</span></div>
+        <div className="hero-eyebrow"><span className="eyebrow">{eyebrowText || identity.eyebrow}</span></div>
         <h1 className="hero-title display">
-          {words.map((w, i) => (
+          {titleWords.map((w, i) => (
             <span className="w" key={i}>
-              <span className={'wi' + (w === 'go.' ? ' accent' : '')} style={{ '--d': (0.12 + i * 0.11) + 's' }}>{w}</span>
+              <span className={'wi' + (w === accentWord ? ' accent' : '')} style={{ '--d': (0.12 + i * 0.11) + 's' }}>{w}</span>
             </span>
           ))}
         </h1>
-        <p className="hero-sub">{identity.heroSub}</p>
+        <p className="hero-sub">{subtitleText || identity.heroSub}</p>
         <div className="hero-cta">
-          <button className="btn btn-solid" ref={magA} onClick={() => goSection(router, '/', '#gallery')}>Explore the gallery <span className="dot"></span></button>
-          <button className="btn" ref={magB} onClick={() => goSection(router, '/', '#iod')}>Today&apos;s image</button>
+          <Link className="btn btn-solid" href={primaryHref}>{primaryLabel} <span className="dot"></span></Link>
+          <Link className="btn" href={secondaryHref}>{secondaryLabel}</Link>
         </div>
       </div>
       <div className="hero-slides-meta">
         {slides.map((s, i) => (
-          <div className={'slide-tab' + (i === active ? ' active' : '')} key={s.id} onClick={() => setActive(i)}>
+          <button type="button" className={'slide-tab' + (i === active ? ' active' : '')} key={s.id} onClick={() => setActive(i)}>
             <span className="t">{s.t}</span>
             <span className="bar">{i === active ? <i key={'b' + active}></i> : null}</span>
-          </div>
+          </button>
         ))}
       </div>
-      <div className="scroll-cue"><span>scroll</span><span className="line"></span></div>
+      <Link className="scroll-cue" href={scrollTarget}><span>discover</span><span className="line"></span></Link>
     </section>
   );
 }

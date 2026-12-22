@@ -1,26 +1,23 @@
 'use client';
 /* App chrome: fonts rehydrate, Lenis smooth scroll, preloader,
    body scroll lock, and the global overlays (drawers, lightbox,
-   toasts, loupe, command palette, maintenance gate). */
-import { useEffect, useState, useCallback } from 'react';
+   toasts, command palette, maintenance gate). */
+import { useEffect, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import Lenis from 'lenis';
 import { useApp } from '@/store/useAppStore';
 import { useCart } from '@/store/useCartStore';
 import { useWish } from '@/store/useWishStore';
+import { useCoinStore } from '@/store/useCoinStore';
 import { useUI } from '@/store/useUIStore';
 import Preloader from '@/components/Preloader';
-import Loupe from '@/components/Loupe';
 import Toasts from '@/components/Toasts';
-import ScrollProgress from '@/components/ScrollProgress';
 import CartDrawer from '@/components/CartDrawer';
 import WishDrawer from '@/components/WishDrawer';
 import Lightbox from '@/components/Lightbox';
 import CommandPalette from '@/components/CommandPalette';
 import WayDots from '@/components/WayDots';
-import Cursor from '@/components/Cursor';
 import DuetOverlay from '@/components/DuetOverlay';
-import LoupePicker from '@/components/LoupePicker';
 import ProductCard from '@/components/ProductCard';
 import Concierge from '@/components/Concierge';
 
@@ -34,6 +31,7 @@ export default function Providers({ children }) {
     useApp.persist.rehydrate();
     useCart.persist.rehydrate();
     useWish.persist.rehydrate();
+    useCoinStore.persist.rehydrate();
   }, []);
 
   /* preloader: once per session, home first visit */
@@ -77,8 +75,9 @@ export default function Providers({ children }) {
   const paletteOpen = useUI((s) => s.paletteOpen);
   const duetOpen = useUI((s) => s.duetOpen);
   const peekId = useUI((s) => s.peekId);
+  const starcastId = useUI((s) => s.starcastId);
   const conciergeOpen = useUI((s) => s.conciergeOpen);
-  const lock = !booted || cartOpen || wishOpen || !!lbId || menuOpen || paletteOpen || duetOpen || !!peekId || conciergeOpen;
+  const lock = !booted || cartOpen || wishOpen || !!lbId || menuOpen || paletteOpen || duetOpen || !!peekId || !!starcastId || conciergeOpen;
   useEffect(() => {
     if (window.__lenis) { lock ? window.__lenis.stop() : window.__lenis.start(); }
     document.body.style.overflow = lock ? 'hidden' : '';
@@ -87,8 +86,6 @@ export default function Providers({ children }) {
   return (
     <>
       {!booted && <Preloader onDone={() => { sessionStorage.setItem('gl-booted', '1'); setBooted(true); }} />}
-      <Loupe />
-      <ScrollProgress />
       <WayDots />
       {children}
       <CartDrawer />
@@ -99,8 +96,6 @@ export default function Providers({ children }) {
       <ProductCard />
       <Toasts />
       <div className="grain" />
-      <Cursor />
-      <LoupePicker />
       <Concierge />
     </>
   );

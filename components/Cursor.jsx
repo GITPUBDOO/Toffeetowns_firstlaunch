@@ -3,20 +3,21 @@
    follows a breath behind. Over artwork cards it opens into
    a small "View" seal; over links it breathes wider.
    Precision pointers only; never under reduced motion. */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 
 export default function Cursor() {
-  const [on, setOn] = useState(false);
   const dotRef = useRef(null);
   const ringRef = useRef(null);
 
   useEffect(() => {
     if (!window.matchMedia('(pointer: fine)').matches) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    setOn(true);
-    document.documentElement.classList.add('cursor-on');
+
     const dot = dotRef.current;
     const ring = ringRef.current;
+    if (!dot || !ring) return;
+
+    document.documentElement.classList.add('cursor-on');
     let x = window.innerWidth / 2, y = window.innerHeight / 2, rx = x, ry = y, raf;
     let mode = 'default';
 
@@ -59,7 +60,6 @@ export default function Cursor() {
     };
   }, []);
 
-  if (!on) return null;
   return (
     <>
       <div className="gl-cursor-dot" ref={dotRef} aria-hidden="true"><i /></div>

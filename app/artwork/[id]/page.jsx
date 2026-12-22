@@ -3,6 +3,7 @@
    gets its own statically generated page; the experience itself
    is fully client-side (see components/ArtworkPageClient). */
 import ArtworkPageClient from '@/components/ArtworkPageClient';
+import DeveloperRoute from '@/components/dev/DeveloperRoute';
 import { CATALOG } from '@/content/artworks';
 import { STORY_WORKS } from '@/content/story';
 
@@ -11,5 +12,5 @@ export function generateStaticParams() {
 }
 
 export default function Page() {
-  return <ArtworkPageClient />;
+  return <DeveloperRoute><ArtworkPageClient /></DeveloperRoute>;
 }

@@ -45,9 +45,14 @@ export default function CommandPalette() {
     /* pages */
     [
       ['/', 'Home', I.home],
-      ['/gallery', 'Gallery', I.grid],
-      ['/offerings', 'House offerings', I.layers],
-      ['/studio', 'Studio — command center', I.command],
+      ['/town-treasury', 'Town Treasury', I.bag],
+      ['/town-playhouse', 'Town Playhouse', I.book],
+      ['/town-center', 'Town Center', I.grid],
+      ['/town-newspaper', 'Town Newspaper', I.layers],
+      ['/gallery', 'Private · Story shelf', I.grid],
+      ['/offerings', 'Private · Offerings', I.layers],
+      ['/checkout', 'Private · Checkout rehearsal', I.bag],
+      ['/studio', 'Private · Developer studio', I.command],
     ].forEach(([href, label, ic]) =>
       A.push({ group: 'Pages', label, icon: ic, hint: 'open', run: () => router.push(href) })
     );
@@ -65,7 +70,7 @@ export default function CommandPalette() {
       A.push({ group: 'Sections', label: 'Scroll to · ' + s.label, icon: I.arrowDown, hint: 'go', run: () => { if (pathname !== '/') router.push('/#' + secHash(s.id)); else goSection(router, pathname, secHash(s.id)); } })
     );
     /* flags */
-    Object.entries(app.flags).forEach(([k, v]) =>
+    Object.entries(app.flags).filter(([k]) => k !== 'loupe').forEach(([k, v]) =>
       A.push({
         group: 'Features',
         label: (v ? 'Switch off' : 'Switch on') + ' · ' + k,
@@ -73,8 +78,6 @@ export default function CommandPalette() {
         run: () => app.setFlag(k, !v),
       })
     );
-    /* the loupe glass */
-    A.push({ group: 'Features', label: 'Loupe glass · switch to the ' + (app.loupeMode === 'lens' ? 'binoculars' : 'camera lens'), icon: app.loupeMode === 'lens' ? I.binocular : I.lens, hint: 'L', run: () => app.setLoupeMode(app.loupeMode === 'lens' ? 'binocular' : 'lens') });
     /* ops */
     A.push({ group: 'Operations', label: app.maintenance ? 'Take the site out of maintenance' : 'Enter maintenance mode', icon: I.warn, hint: app.maintenance ? 'live' : 'amber', run: () => app.setMaintenance(!app.maintenance) });
     A.push({ group: 'Operations', label: 'Export content backup (content.json)', icon: I.download, hint: 'file', run: () => downloadExport(app) });
@@ -91,7 +94,7 @@ export default function CommandPalette() {
 
   useEffect(() => { setSel(0); }, [q]);
 
-  if (!open) return null;
+  if (!open || process.env.NODE_ENV !== 'development') return null;
 
   const fire = (i) => {
     const a = filtered[i];

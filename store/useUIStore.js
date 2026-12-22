@@ -15,6 +15,8 @@ export const useUI = create((set, get) => ({
   duetOpen: false,
   /* the product card — the deep, quick read of any work */
   peekId: null,
+  /* the Caramel Cove character stories */
+  starcastId: null,
   /* the concierge — glassy help; askTopic seeds its first answer */
   conciergeOpen: false,
   askTopic: null,
@@ -25,6 +27,8 @@ export const useUI = create((set, get) => ({
   openPeek: (id) =>
     set({ peekId: id, cartOpen: false, wishOpen: false, menuOpen: false, paletteOpen: false, duetOpen: false }),
   closePeek: () => set({ peekId: null }),
+  openStarcast: (id) => set({ starcastId: id }),
+  closeStarcast: () => set({ starcastId: null }),
   setConciergeOpen: (v) => set({ conciergeOpen: v }),
   setAskTopic: (topic) => set({ askTopic: topic }),
   toggleDuet: (id) =>

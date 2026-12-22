@@ -5,24 +5,16 @@
    reorder it — the change is live and persisted.
    ============================================================ */
 export const DEFAULT_SECTIONS = [
-  { id: 'hero', label: 'Hero — Ken Burns world opening', on: true },
-  { id: 'marquee', label: 'Worlds marquee band', on: true },
-  { id: 'categories', label: 'Curate by world — categories', on: true },
-  { id: 'iod', label: 'Image of the day', on: true },
-  { id: 'offerings', label: 'House offerings — premium', on: true },
-  { id: 'collections', label: 'Collections in focus', on: true },
-  { id: 'gallery', label: 'Gallery preview', on: true },
-  { id: 'story', label: 'The Story Realm — 3D tale art', on: true },
-  { id: 'wildlife', label: 'The wild ones — field reel', on: true },
-  { id: 'spotlight', label: 'Photographer spotlight', on: true },
-  { id: 'testimonials', label: 'Testimonials & house stats', on: true },
-  { id: 'newsletter', label: 'Join the collective', on: true },
+  { id: 'tt-hero', label: 'Public — ChocoBrook home', on: true },
+  { id: 'tt-towns', label: 'Private — explore the ten towns', on: true },
+  { id: 'tt-stories', label: 'Public — featured story preview', on: true },
+  { id: 'tt-places', label: 'Private — postcards from Caramel Cove', on: true },
+  { id: 'starcast', label: 'Private — Caramel Cove Starcast', on: true },
 ];
 
 /* Feature flags — the plug in/out switches for micro-features. */
 export const DEFAULT_FLAGS = {
   titbits: true,
-  loupe: true,
   grain: true,
   kenburns: true,
   lightbox: true,
@@ -34,7 +26,6 @@ export const DEFAULT_FLAGS = {
 
 export const FLAG_META = {
   titbits:   { group: 'Experience', label: 'House titbits', desc: 'The three small talking palettes — the Conservatory, the Pressroom and the Field — each telling its own kind of story.' },
-  loupe:     { group: 'Experience', label: 'The loupe glass', desc: 'The round lens that follows your cursor over any artwork, ringed in its own colour. Two glasses — binocular rangefinder or camera viewfinder — switch at the bottom-right or with L.' },
   grain:     { group: 'Experience', label: 'Film grain', desc: 'The cinematic texture layer over the whole site.' },
   kenburns:  { group: 'Experience', label: 'Ken Burns hero', desc: 'The slow drift and crossfade of the hero slides. Off = a single still frame.' },
   lightbox:  { group: 'Experience', label: 'Quick view lightbox', desc: 'The full-screen story & license viewer opened from cards and detail pages.' },

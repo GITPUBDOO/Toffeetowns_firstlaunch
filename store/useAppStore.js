@@ -19,6 +19,27 @@ import { DEFAULT_SECTIONS, DEFAULT_FLAGS } from '@/content/sections';
 /* the house catalog: photography worlds + the Story Realm */
 const CATALOG_ALL = [...STORY_WORKS, ...CATALOG];
 const CATS_ALL = [...CATS, STORY_CAT];
+const CATEGORY_LABEL_MIGRATIONS = {
+  botanicals: { from: 'Botanicals', to: 'Garden Wonders' },
+  automobiles: { from: 'Automobiles', to: 'Wheels & Whistles' },
+  products: { from: 'Products', to: 'Curious Things' },
+  wallart: { from: 'Wall Art', to: 'Cosy Corners' },
+  landscapes: { from: 'Landscapes', to: 'Faraway Places' },
+  wildlife: { from: 'Wildlife', to: 'Wildwood Friends' },
+  story: { from: 'The Story Realm', to: 'Storybook Tales' },
+};
+const COLLECTION_LABEL_MIGRATIONS = {
+  monsoon: { from: 'Monsoon Greens', to: 'Monsoon Meadow' },
+  chrome: { from: 'Chrome & Steel', to: 'The Tinkerers\u2019 Workshop' },
+  quiet: { from: 'Quiet Corners', to: 'Cosy Nooks' },
+  picks: { from: 'Editor\u2019s Picks', to: 'Storykeepers\u2019 Favourites' },
+};
+const migrateLabel = (item, key, field, migrations) => {
+  const migration = migrations[key];
+  return item && migration && item[field] === migration.from
+    ? { ...item, [field]: migration.to }
+    : item;
+};
 
 const EDITABLE = (s) => ({
   artworks: s.artworks, sections: s.sections, flags: s.flags,
@@ -59,12 +80,11 @@ export const useApp = create(
         testimonials: TESTIMONIALS,
         titbits: TIDBITS,
         identity: {
-          name: 'Greenlight',
-          tagline: 'The World Says Go',
-          eyebrow: 'Curated photography · 140 countries',
-          heroSub:
-            'Botanicals, machines, places and objects — the world\u2019s loveliest images, museum-printed, licensed, and lit green.',
-          email: 'studio@greenlight.photo',
+          name: 'toffeetowns.fun',
+          tagline: 'Little towns. Big stories.',
+          eyebrow: 'A storybook world with room for you',
+          heroSub: 'Pick a place, meet its people, and follow a story wherever it wanders.',
+          email: 'hello@toffeetowns.fun',
         },
         comments: {},
         inbox: [],
@@ -92,7 +112,7 @@ export const useApp = create(
             artworks: [
               {
                 id, t: 'Untitled', by: 'House', loc: 'Unknown', time: '06:00',
-                cam: 'Nikon Z8 · 85mm', cat: 'botanicals', catLabel: 'Botanicals',
+                cam: 'Nikon Z8 · 85mm', cat: 'botanicals', catLabel: 'Garden Wonders',
                 pal: 'Emerald & Gold', img: IMG + '1404df0f25ac.jpg', w: 1500, h: 1000,
                 ed: null, pd: 49, pp: 149, px: 490, c1: '#46d68c', story: '',
                 ...data,
@@ -247,7 +267,14 @@ export const useApp = create(
             spotlight: SPOTLIGHT,
             testimonials: TESTIMONIALS,
             titbits: TIDBITS,
-            identity: { ...s.identity, name: 'Greenlight', tagline: 'The World Says Go' },
+            identity: {
+              ...s.identity,
+              name: 'toffeetowns.fun',
+              tagline: 'Little towns. Big stories.',
+              eyebrow: 'A storybook world with room for you',
+              heroSub: 'Pick a place, meet its people, and follow a story wherever it wanders.',
+              email: 'hello@toffeetowns.fun',
+            },
             maintenance: false,
           }));
         },
@@ -256,6 +283,46 @@ export const useApp = create(
     {
       name: 'greenlight-app-v1',
       skipHydration: true,
+      merge: (persistedState, currentState) => {
+        const saved = persistedState || {};
+        const artworks = Array.isArray(saved.artworks)
+          ? saved.artworks.map((item) => migrateLabel(item, item.cat, 'catLabel', CATEGORY_LABEL_MIGRATIONS))
+          : currentState.artworks;
+        const cats = Array.isArray(saved.cats)
+          ? saved.cats.map((item) => migrateLabel(item, item.id, 'label', CATEGORY_LABEL_MIGRATIONS))
+          : currentState.cats;
+        const collections = Array.isArray(saved.collections)
+          ? saved.collections.map((item) => migrateLabel(item, item.slug, 'name', COLLECTION_LABEL_MIGRATIONS))
+          : currentState.collections;
+        let sections = Array.isArray(saved.sections) ? saved.sections : currentState.sections;
+        const newHomeSections = currentState.sections.filter((section) => section.id.startsWith('tt-') || section.id === 'starcast');
+        const isFirstToffeeHomeLoad = !sections.some((section) => section.id === 'tt-hero');
+        if (isFirstToffeeHomeLoad) {
+          const newHomeIds = new Set(newHomeSections.map((section) => section.id));
+          const legacySections = sections.filter((section) => !newHomeIds.has(section.id)).map((section) => ({ ...section, on: false }));
+          sections = [
+            ...newHomeSections,
+            ...legacySections,
+          ];
+        } else {
+          const existingIds = new Set(sections.map((section) => section.id));
+          const missingSections = newHomeSections.filter((section) => !existingIds.has(section.id));
+          if (missingSections.length) sections = [...missingSections, ...sections];
+        }
+        const savedIdentity = saved.identity || {};
+        const identity = {
+          ...currentState.identity,
+          ...savedIdentity,
+          ...(savedIdentity.name === 'Greenlight' ? {
+            name: 'toffeetowns.fun',
+            tagline: 'Little towns. Big stories.',
+            eyebrow: 'A storybook world with room for you',
+            heroSub: 'Pick a place, meet its people, and follow a story wherever it wanders.',
+            email: 'hello@toffeetowns.fun',
+          } : {}),
+        };
+        return { ...currentState, ...saved, identity, sections, artworks, cats, collections };
+      },
       partialize: (s) => ({
         artworks: s.artworks, sections: s.sections, flags: s.flags,
         loupeMode: s.loupeMode,

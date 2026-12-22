@@ -6,22 +6,22 @@ import { IMG } from './artworks.js';
    The Studio edits the runtime copies of these in the app store.
    ============================================================ */
 const CATS = [
-  { id: 'botanicals', label: 'Botanicals', coverId: 'gl-02', big: true },
-  { id: 'automobiles', label: 'Automobiles', coverId: 'gl-05' },
-  { id: 'products', label: 'Products', coverId: 'gl-09' },
-  { id: 'wallart', label: 'Wall Art', coverId: 'gl-17' },
-  { id: 'landscapes', label: 'Landscapes', coverId: 'gl-11' },
-  { id: 'wildlife', label: 'Wildlife', coverId: 'gl-08' },
+  { id: 'botanicals', label: 'Garden Wonders', coverId: 'gl-02', big: true },
+  { id: 'automobiles', label: 'Wheels & Whistles', coverId: 'gl-05' },
+  { id: 'products', label: 'Curious Things', coverId: 'gl-09' },
+  { id: 'wallart', label: 'Cosy Corners', coverId: 'gl-17' },
+  { id: 'landscapes', label: 'Faraway Places', coverId: 'gl-11' },
+  { id: 'wildlife', label: 'Wildwood Friends', coverId: 'gl-08' },
 ];
 
 const HERO_SLIDES = ['gl-01', 'gl-03', 'gl-04', 'gl-07'];
 const IOD_ID = 'gl-02';
 
 const COLLECTIONS = [
-  { slug: 'monsoon', name: 'Monsoon Greens', coverId: 'gl-04', ids: ['gl-04', 'gl-10', 'gl-06', 'gl-20', 'gl-18', 'gl-23'] },
-  { slug: 'chrome', name: 'Chrome & Steel', coverId: 'gl-05', ids: ['gl-05', 'gl-13', 'gl-22', 'gl-33', 'gl-34'] },
-  { slug: 'quiet', name: 'Quiet Corners', coverId: 'gl-17', ids: ['gl-17', 'gl-25', 'gl-14', 'gl-12'] },
-  { slug: 'picks', name: 'Editor\u2019s Picks', coverId: 'gl-01', ids: ['gl-01', 'gl-02', 'gl-11', 'gl-08'] },
+  { slug: 'monsoon', name: 'Monsoon Meadow', coverId: 'gl-04', ids: ['gl-04', 'gl-10', 'gl-06', 'gl-20', 'gl-18', 'gl-23'] },
+  { slug: 'chrome', name: 'The Tinkerers\u2019 Workshop', coverId: 'gl-05', ids: ['gl-05', 'gl-13', 'gl-22', 'gl-33', 'gl-34'] },
+  { slug: 'quiet', name: 'Cosy Nooks', coverId: 'gl-17', ids: ['gl-17', 'gl-25', 'gl-14', 'gl-12'] },
+  { slug: 'picks', name: 'Storykeepers\u2019 Favourites', coverId: 'gl-01', ids: ['gl-01', 'gl-02', 'gl-11', 'gl-08'] },
 ];
 
 const SPOTLIGHT = {
@@ -122,7 +122,7 @@ const TIDBITS = {
       { c: '#46d68c', name: 'Greenlight', note: 'our signal — it means “go, take this one home”' },
       { c: '#c9a15f', name: 'Gilded gold', note: 'reserved for edition marks and our seal' },
     ],
-    tip: 'Hover any piece to look through the loupe — it follows your cursor, ringed in that artwork’s own colour.',
+    tip: 'Select any piece to open its full-size view and explore the details.',
   },
   spotlight: {
     facts: [
