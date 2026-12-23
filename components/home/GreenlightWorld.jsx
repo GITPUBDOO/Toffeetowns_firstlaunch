@@ -23,6 +23,7 @@ import { TOFFEE_PRODUCT_LINEUP } from '@/content/cocoa-products';
 import { formatToffeeDate, TOFFEE_WEEKDAYS } from '@/content/calendar';
 import CharacterSlider from '@/components/home/CharacterSlider';
 import LiveStatsTicker from '@/components/home/LiveStatsTicker';
+import GLQuickActions from '@/components/greenlight/GLQuickActions';
 
 const ROT_COLORS = ['var(--tt-rot-1)', 'var(--tt-rot-2)', 'var(--tt-rot-3)', 'var(--tt-rot-4)'];
 
@@ -140,11 +141,11 @@ export default function GreenlightWorld() {
               </p>
             </Reveal>
             <Link className="section-link" href="/town-anecdotes">
-              Anecdote Archive {I.arrow({ width: 15, height: 15 })}
+              Town Anecdotes {I.arrow({ width: 15, height: 15 })}
             </Link>
           </div>
 
-          <LiveStatsTicker className="gw-almanac-strip" />
+          <LiveStatsTicker className="gw-almanac-strip gl-editorial-stats" />
 
           <div className="gw-stage-7030" aria-live="polite">
             <div className="gw-stage-media gw-sheen">
@@ -172,9 +173,9 @@ export default function GreenlightWorld() {
               <div className="gw-hero-actions" style={{ marginTop: 8 }}>
                 <Link
                   className="btn btn-solid"
-                  href={activeEntry.town.id === 'caramel-cove' ? '/town-anecdotes' : `/town-center?townId=${activeEntry.town.id}&hour=${activeEntry.moment.hour}`}
+                  href={activeEntry.town.id === 'caramel-cove' ? '/town-anecdotes' : '/town-playhouse'}
                 >
-                  {activeEntry.town.id === 'caramel-cove' ? 'Open Anecdotes' : 'Preview moment'} <span className="dot" />
+                  {activeEntry.town.id === 'caramel-cove' ? 'Open Anecdotes' : 'Enter Playhouse'} <span className="dot" />
                 </Link>
               </div>
             </div>
@@ -204,6 +205,62 @@ export default function GreenlightWorld() {
                     </small>
                   </span>
                 </button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 2B. AUTHENTIC ORIGINAL GREENLIGHT MASONRY PHOTOGRAPHY WALL (.gcard + .frame-draw + .quick) */}
+      <section className="gw-section gl-masonry-section" id="gallery">
+        <div className="gw-inner">
+          <div className="gw-head">
+            <Reveal className="gw-head-copy">
+              <span className="gw-kicker"><i></i> Greenlight Photography Exhibition · 10 Towns</span>
+              <h2>
+                The Commonwealth <span className="gw-rot-3">Gallery</span>
+              </h2>
+              <p>
+                Hover any print to awaken its full colour, inset brass frame, and quick actions —
+                wishlist, share, or step straight into the stories.
+              </p>
+            </Reveal>
+            <Link className="section-link" href="/town-playhouse">
+              Open Playhouse {I.arrow({ width: 15, height: 15 })}
+            </Link>
+          </div>
+
+          <div className="masonry gl-town-masonry">
+            {TOFFEETOWNS.map((town, i) => {
+              const isLive = town.id === 'caramel-cove';
+              return (
+                <article
+                  key={town.id}
+                  className="gcard gl-town-gcard"
+                  style={{ '--dc': isLive ? 'rgba(70, 214, 140, 0.85)' : 'rgba(201, 161, 95, 0.7)' }}
+                >
+                  <Link href={isLive ? '/town-playhouse?townId=caramel-cove' : '/town-newspaper'} className="ph gl-town-ph">
+                    <img
+                      src={`/images/toffeetowns/commonwealth/${town.id}.webp`}
+                      alt={`${town.name} — ${town.mood}`}
+                      loading="lazy"
+                    />
+                    <span className="frame-draw" />
+                    <span className="badge-ed">{isLive ? '● OPEN NOW' : `NO. ${String(i + 1).padStart(2, '0')}`}</span>
+                    <GLQuickActions
+                      itemId={`town:${town.id}`}
+                      title={town.name}
+                      shareUrl={`/#gallery`}
+                    />
+                    <div className="info">
+                      <div>
+                        <div className="t">{town.name}</div>
+                        <div className="s">{town.landmark}</div>
+                      </div>
+                      <div className="p">{isLive ? 'Live' : 'Soon'}</div>
+                    </div>
+                  </Link>
+                </article>
               );
             })}
           </div>

@@ -477,3 +477,99 @@ body[data-tt-theme="greenlight"] .tt-an-card .tt-share-control,
 body[data-tt-theme="greenlight"] .pz-lobby-card .tt-share-control {
   display: none !important;
 }
+
+
+/* ============================================================
+   GREENLIGHT HOME: FINE-ART EDITORIAL STAT BAR (NO COMIC BOXES!)
+   + AUTHENTIC .masonry .gcard PHOTOGRAPHY WALL
+   ============================================================ */
+body[data-tt-theme="greenlight"] .gl-editorial-stats {
+  background: transparent !important;
+  border: none !important;
+  border-top: 1px solid rgba(201, 161, 95, 0.28) !important;
+  border-bottom: 1px solid rgba(201, 161, 95, 0.28) !important;
+  border-radius: 0 !important;
+  padding: 18px 0 !important;
+  box-shadow: none !important;
+}
+body[data-tt-theme="greenlight"] .gl-editorial-stats .tt-stat-head {
+  display: none !important;
+}
+body[data-tt-theme="greenlight"] .gl-editorial-stats .tt-stat-grid {
+  gap: 0 !important;
+}
+body[data-tt-theme="greenlight"] .gl-editorial-stats .tt-stat-card {
+  background: transparent !important;
+  border: none !important;
+  border-right: 1px solid rgba(201, 161, 95, 0.2) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 8px 14px !important;
+}
+body[data-tt-theme="greenlight"] .gl-editorial-stats .tt-stat-card:last-child {
+  border-right: none !important;
+}
+body[data-tt-theme="greenlight"] .gl-editorial-stats .tt-stat-num {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  color: #e9cf96 !important;
+  font-weight: 400 !important;
+  font-size: 2rem !important;
+}
+body[data-tt-theme="greenlight"] .gl-editorial-stats .tt-stat-label {
+  color: #a7b8a9 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  font-size: 10.5px !important;
+}
+body[data-tt-theme="greenlight"] .gl-editorial-stats .tt-stat-icon {
+  display: none !important;
+}
+
+/* Crisp editorial museum framing on 70/30 ChocoBrook Stage */
+body[data-tt-theme="greenlight"] .gw-stage-7030 {
+  border-radius: 4px !important;
+  border: 1px solid rgba(201, 161, 95, 0.28) !important;
+  background: #0a1710 !important;
+}
+
+/* Authentic original Greenlight .masonry + .gcard exhibition wall */
+.gl-town-masonry {
+  margin-top: 22px;
+}
+.gl-town-gcard {
+  margin-bottom: 18px;
+  break-inside: avoid;
+  border-radius: 4px !important;
+  border: 1px solid rgba(201, 161, 95, 0.22) !important;
+  background: #060d09 !important;
+}
+.gl-town-ph {
+  display: block;
+  text-decoration: none;
+  color: #f0ead9;
+}
+.gl-town-ph img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.gl-town-gcard .gl-quick-row {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+.gl-town-gcard:hover .gl-quick-row {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gl-town-gcard .info {
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  background: linear-gradient(transparent, rgba(5, 10, 7, 0.9)) !important;
+}
