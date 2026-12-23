@@ -19,6 +19,7 @@ import ShowFeedbackCard from '@/components/towns/ShowFeedbackCard';
 import TownDispatchBar from '@/components/home/TownDispatchBar';
 import ProductShowcaseBand from '@/components/towns/ProductShowcaseBand';
 import ShareLinkButton from '@/components/home/ShareLinkButton';
+import GLQuickActions from '@/components/greenlight/GLQuickActions';
 import { TOWN_PUZZLES } from '@/content/puzzles';
 import { getToffeeMonth, CONFECTION_YEAR } from '@/content/calendar';
 import { useCoinStore } from '@/store/useCoinStore';
@@ -267,6 +268,12 @@ export default function TownPuzzlesPage() {
                 key={p.id}
                 className={`pz-lobby-card${p.status === 'live' ? ' is-live' : ''}`}
               >
+                <GLQuickActions
+                  itemId={`puzzle:${p.id}`}
+                  title={p.title}
+                  shareUrl={`/town-puzzles?puzzle=${p.id}`}
+                  onView={() => openPuzzleGateway(p)}
+                />
                 <div className="pz-lobby-img">
                   <img src={p.image} alt={p.title} />
                   <span className={`pz-status-pill${p.status === 'live' ? ' is-live' : ''}`}>

@@ -374,3 +374,106 @@ body[data-tt-theme="greenlight"] .tt-dispatch-chip {
     animation: none !important;
   }
 }
+
+
+/* ============================================================
+   EXACT ORIGINAL GREENLIGHT EMERALD LUXE PALETTE, SERIF FONTS
+   & HOVER QUICK-BUTTONS (.gl-quick-row / .qbtn)
+   ============================================================ */
+body[data-tt-theme="greenlight"] {
+  --bg-0: #060d09 !important;
+  --bg-1: #0a1710 !important;
+  --bg-2: #0e2117 !important;
+  --card: #0b1c12 !important;
+  --card-2: #102619 !important;
+  --ivory: #f0ead9 !important;
+  --ivory-dim: #a7b8a9 !important;
+  --ivory-faint: #7d8f81 !important;
+  --gold: #c9a15f !important;
+  --gold-bright: #e9cf96 !important;
+  --signal: #46d68c !important;
+  --signal-deep: #1f9d63 !important;
+  --line: rgba(201, 161, 95, 0.16) !important;
+  --line-strong: rgba(201, 161, 95, 0.34) !important;
+  --serif: Georgia, 'Times New Roman', serif !important;
+}
+
+/* Force classic editorial serif on ALL Greenlight headings (replaces Luckiest Guy ONLY in Greenlight!) */
+body[data-tt-theme="greenlight"] h1,
+body[data-tt-theme="greenlight"] h2,
+body[data-tt-theme="greenlight"] h3,
+body[data-tt-theme="greenlight"] h4,
+body[data-tt-theme="greenlight"] .tt-page-hero h1,
+body[data-tt-theme="greenlight"] .tt-an-card-body h3,
+body[data-tt-theme="greenlight"] .pz-lobby-body h2,
+body[data-tt-theme="greenlight"] .tt-std-head h3,
+body[data-tt-theme="greenlight"] .tt-t92-header h2,
+body[data-tt-theme="greenlight"] .tt-ph-story-row h3 {
+  font-family: Georgia, 'Times New Roman', serif !important;
+  letter-spacing: 0.01em !important;
+}
+
+/* Exact original Emerald Luxe dark-forest page backgrounds */
+body[data-tt-theme="greenlight"] .tt-an-page,
+body[data-tt-theme="greenlight"] .pz-page,
+body[data-tt-theme="greenlight"] .tt-passport-page,
+body[data-tt-theme="greenlight"] .tt-tr-wrap,
+body[data-tt-theme="greenlight"] .cd-page,
+body[data-tt-theme="greenlight"] .tt-ph-browser {
+  background: linear-gradient(180deg, #060d09 0%, #0a1710 48%, #060d09 100%) !important;
+  color: #f0ead9 !important;
+}
+
+/* Hover Quick-Actions Row (Wishlist · Share · View) — hidden in Chocolate! */
+.gl-quick-row {
+  display: none;
+}
+body[data-tt-theme="greenlight"] .gl-quick-row {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 6;
+  display: flex;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+body[data-tt-theme="greenlight"] .tt-an-card:hover .gl-quick-row,
+body[data-tt-theme="greenlight"] .pz-lobby-card:hover .gl-quick-row,
+body[data-tt-theme="greenlight"] .tt-an-card:focus-within .gl-quick-row,
+body[data-tt-theme="greenlight"] .pz-lobby-card:focus-within .gl-quick-row {
+  opacity: 1;
+  transform: translateY(0);
+}
+body[data-tt-theme="greenlight"] .gl-quick-row .qbtn {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(5, 10, 7, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(201, 161, 95, 0.38);
+  color: #f0ead9;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease, transform 0.25s ease;
+}
+body[data-tt-theme="greenlight"] .gl-quick-row .qbtn svg {
+  width: 16px;
+  height: 16px;
+}
+body[data-tt-theme="greenlight"] .gl-quick-row .qbtn:hover,
+body[data-tt-theme="greenlight"] .gl-quick-row .qbtn.on {
+  background: #46d68c;
+  border-color: #46d68c;
+  color: #05231a;
+  transform: scale(1.08);
+}
+
+/* On Greenlight full-bleed cards, hide duplicate inline Share button so the top-right .qbtn bar stays clean */
+body[data-tt-theme="greenlight"] .tt-an-card .tt-share-control,
+body[data-tt-theme="greenlight"] .pz-lobby-card .tt-share-control {
+  display: none !important;
+}

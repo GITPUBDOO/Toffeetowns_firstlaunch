@@ -19,6 +19,7 @@ import TravellersTalk from '@/components/towns/TravellersTalk';
 import ProductShowcaseBand from '@/components/towns/ProductShowcaseBand';
 import ShareLinkButton from '@/components/home/ShareLinkButton';
 import ChoiceStageShell from '@/components/games/ChoiceStageShell';
+import GLQuickActions from '@/components/greenlight/GLQuickActions';
 import { CARAMEL_COVE_STARCAST } from '@/content/caramel-cove-starcast';
 import { useCoinStore } from '@/store/useCoinStore';
 import { useUserStore } from '@/store/useUserStore';
@@ -132,6 +133,12 @@ export default function TownBytesPage() {
             const owned = unlocked.includes(`bytes:${duo.id}`);
             return (
               <article key={duo.id} className="tt-an-card" style={{ '--an-c': '#2563eb' }}>
+                <GLQuickActions
+                  itemId={`bytes:${duo.id}`}
+                  title={duo.title}
+                  shareUrl={`/town-bytes?duo=${duo.id}`}
+                  onView={() => openDuo(duo)}
+                />
                 <div className="tt-an-card-img">
                   <img src={duo.image} alt={duo.title} style={{ objectPosition: 'center 15%' }} />
                   <span className="tt-an-card-date">LAUNCH OFFER · 35 COINS (LIST 50)</span>
