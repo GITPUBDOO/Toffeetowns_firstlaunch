@@ -19,7 +19,6 @@ import TravellersTalk from '@/components/towns/TravellersTalk';
 import ProductShowcaseBand from '@/components/towns/ProductShowcaseBand';
 import ShareLinkButton from '@/components/home/ShareLinkButton';
 import ChoiceStageShell from '@/components/games/ChoiceStageShell';
-import GLQuickActions from '@/components/greenlight/GLQuickActions';
 import { useCoinStore } from '@/store/useCoinStore';
 import { useUserStore } from '@/store/useUserStore';
 
@@ -128,12 +127,6 @@ export default function TownFactionPage() {
             const owned = unlocked.includes(`faction:${file.id}`);
             return (
               <article key={file.id} className="tt-an-card" style={{ '--an-c': '#ec4899' }}>
-                <GLQuickActions
-                  itemId={`faction:${file.id}`}
-                  title={file.title}
-                  shareUrl={`/town-faction?file=${file.id}`}
-                  onView={() => openFile(file)}
-                />
                 <div className="tt-an-card-img">
                   <img src={file.image} alt={file.title} />
                   <span className="tt-an-card-date">12 SCENES · TIE-BREAKER VOTE</span>

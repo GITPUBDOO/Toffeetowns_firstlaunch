@@ -47,9 +47,10 @@ export default function Nav() {
   }, []);
 
   useEffect(() => {
-    const savedTheme = window.localStorage.getItem('toffeetowns-theme');
-    setTownTheme(savedTheme === 'greenlight' ? 'greenlight' : 'chocolate');
+    setTownTheme('chocolate');
     setThemeReady(true);
+    document.body.dataset.ttTheme = 'chocolate';
+    window.localStorage.setItem('toffeetowns-theme', 'chocolate');
   }, []);
 
   useEffect(() => {
@@ -168,27 +169,8 @@ export default function Nav() {
         </Link>
       </nav>
 
-      {/* Right: Exactly 3 balanced, matching pill controls — Theme · Coins · Passport */}
+      {/* Right: Cocoa Coins arc medallion · Passport ▾ */}
       <div className="tt-cn-right">
-        <div className="tt-theme-switch" role="group" aria-label="Choose theme">
-          <button
-            type="button"
-            className={townTheme === 'chocolate' ? 'is-active' : ''}
-            aria-pressed={townTheme === 'chocolate'}
-            onClick={() => switchTheme('chocolate')}
-          >
-            Chocolate
-          </button>
-          <button
-            type="button"
-            className={townTheme === 'greenlight' ? 'is-active' : ''}
-            aria-pressed={townTheme === 'greenlight'}
-            onClick={() => switchTheme('greenlight')}
-          >
-            Greenlight
-          </button>
-        </div>
-
         <Link
           href="/town-treasury"
           className={`tt-cn-coin-medallion${pathname === '/town-treasury' ? ' is-active' : ''}`}

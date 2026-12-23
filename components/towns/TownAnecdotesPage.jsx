@@ -17,7 +17,6 @@ import TravellersTalk from '@/components/towns/TravellersTalk';
 import ProductShowcaseBand from '@/components/towns/ProductShowcaseBand';
 import ShareLinkButton from '@/components/home/ShareLinkButton';
 import TownAnecdotesReader from '@/components/towns/townanecdotes_reader';
-import GLQuickActions from '@/components/greenlight/GLQuickActions';
 import { TOWN_ANECDOTES } from '@/content/town-anecdotes';
 import { TOFFEE_MONTHS, formatToffeeDate, CONFECTION_YEAR } from '@/content/calendar';
 import { COCOA_PRODUCTS } from '@/content/cocoa-products';
@@ -235,12 +234,6 @@ export default function TownAnecdotesPage() {
                 const owned = isUnlocked(item.id);
                 return (
                   <article key={item.id} className="tt-an-card">
-                    <GLQuickActions
-                      itemId={`anecdote:${item.id}`}
-                      title={item.title}
-                      shareUrl={`/town-anecdotes?note=${item.id}`}
-                      onView={() => openAnecdote(item)}
-                    />
                     <div className="tt-an-card-img">
                       <img src={item.image} alt={item.title} loading="lazy" />
                       <span className="tt-an-card-date">{item.monthName} {item.dateObj.getDate()} · {item.townName}</span>
