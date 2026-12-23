@@ -19,6 +19,7 @@ import './tt-04-newspaper-footer.css';
 import './tt-05-passport-puzzles.css';
 import './tt-06-theatre-typography.css';
 import './tt-07-products-legal.css';
+import './tt-08-greenlight-edition.css';
 import '@fontsource/luckiest-guy/400.css';
 import '@fontsource/josefin-sans/300.css';
 import '@fontsource/josefin-sans/400.css';

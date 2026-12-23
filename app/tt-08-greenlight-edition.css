@@ -1,0 +1,333 @@
+/* ============================================================
+   TOFFEETOWNS · app/tt-08-greenlight-edition.css
+   Dedicated GREENLIGHT PHOTOGRAPHY-GALLERY EDITION stylesheet.
+   Scoped strictly to `body[data-tt-theme="greenlight"]` so the
+   Chocolate sunlit storybook edition remains 100% untouched!
+
+   Transforms ALL inner pages + standardized 99.5dvh × 90vw
+   modals into a dramatic, richly animated dark-emerald &
+   antique-gold fine-art photography exhibition.
+   ============================================================ */
+
+body[data-tt-theme="greenlight"] {
+  --gl-bg: #051610;
+  --gl-surface: rgba(11, 38, 28, 0.78);
+  --gl-surface-solid: #0a241b;
+  --gl-surface-elev: rgba(16, 52, 39, 0.9);
+  --gl-gold: #e9cf96;
+  --gl-gold-bright: #ffd97d;
+  --gl-mint: #46d68c;
+  --gl-aqua: #5eead4;
+  --gl-ink: #f7f4ec;
+  --gl-muted: rgba(233, 226, 210, 0.78);
+  --gl-rule: rgba(233, 207, 150, 0.24);
+  background: var(--gl-bg) !important;
+  color: var(--gl-ink) !important;
+}
+
+/* Signature Greenlight photographic dot-matrix gallery backdrop on all inner pages */
+body[data-tt-theme="greenlight"] .tt-an-page,
+body[data-tt-theme="greenlight"] .pz-page,
+body[data-tt-theme="greenlight"] .tt-passport-page,
+body[data-tt-theme="greenlight"] .tt-tr-wrap,
+body[data-tt-theme="greenlight"] .cd-page,
+body[data-tt-theme="greenlight"] .tt-ph-browser {
+  background:
+    radial-gradient(circle at 12% 8%, rgba(70, 214, 140, 0.12) 0%, transparent 42%),
+    radial-gradient(circle at 88% 18%, rgba(233, 207, 150, 0.1) 0%, transparent 40%),
+    radial-gradient(rgba(233, 207, 150, 0.08) 1px, transparent 1px),
+    var(--gl-bg) !important;
+  background-size: auto, auto, 28px 28px, auto !important;
+  color: var(--gl-ink) !important;
+}
+
+/* Frosted editorial photography cards with smooth shutter-lift animation */
+body[data-tt-theme="greenlight"] .tt-an-card,
+body[data-tt-theme="greenlight"] .tt-an-spotlight,
+body[data-tt-theme="greenlight"] .tt-psb-card,
+body[data-tt-theme="greenlight"] .pz-lobby-card,
+body[data-tt-theme="greenlight"] .tt-tr-pack,
+body[data-tt-theme="greenlight"] .tt-legal-card,
+body[data-tt-theme="greenlight"] .tt-legal-meta,
+body[data-tt-theme="greenlight"] .tt-stamp-card,
+body[data-tt-theme="greenlight"] .tt-ph-story-row,
+body[data-tt-theme="greenlight"] .tt-passport-card,
+body[data-tt-theme="greenlight"] .cd-box,
+body[data-tt-theme="greenlight"] .cd-riddle-box {
+  background: var(--gl-surface) !important;
+  border: 1px solid var(--gl-rule) !important;
+  border-radius: 16px !important;
+  backdrop-filter: blur(14px);
+  color: var(--gl-ink) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, box-shadow 0.36s ease !important;
+}
+
+body[data-tt-theme="greenlight"] .tt-an-card:hover,
+body[data-tt-theme="greenlight"] .tt-psb-card:hover,
+body[data-tt-theme="greenlight"] .pz-lobby-card:hover,
+body[data-tt-theme="greenlight"] .tt-tr-pack:hover,
+body[data-tt-theme="greenlight"] .tt-ph-story-row:hover {
+  transform: translateY(-7px) !important;
+  border-color: var(--gl-gold) !important;
+  box-shadow:
+    0 28px 64px rgba(0, 0, 0, 0.56),
+    0 0 0 1px rgba(233, 207, 150, 0.35),
+    0 0 32px rgba(70, 214, 140, 0.14) !important;
+}
+
+/* Photographic film-tone → vivid full-color reveal on hover! */
+body[data-tt-theme="greenlight"] .tt-an-card-img img,
+body[data-tt-theme="greenlight"] .tt-an-spot-media img,
+body[data-tt-theme="greenlight"] .pz-lobby-img img,
+body[data-tt-theme="greenlight"] .tt-ph-story-poster img,
+body[data-tt-theme="greenlight"] .tt-tr-pack-img img {
+  filter: saturate(0.78) contrast(1.06) brightness(0.94);
+  transition: filter 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+body[data-tt-theme="greenlight"] .tt-an-card:hover .tt-an-card-img img,
+body[data-tt-theme="greenlight"] .tt-an-spotlight:hover .tt-an-spot-media img,
+body[data-tt-theme="greenlight"] .pz-lobby-card:hover .pz-lobby-img img,
+body[data-tt-theme="greenlight"] .tt-ph-story-row:hover .tt-ph-story-poster img,
+body[data-tt-theme="greenlight"] .tt-tr-pack:hover .tt-tr-pack-img img {
+  filter: saturate(1.12) contrast(1.08) brightness(1.02);
+  transform: scale(1.06);
+}
+
+/* Headings & text contrast in dark-emerald gallery theme */
+body[data-tt-theme="greenlight"] .tt-an-card-body h3,
+body[data-tt-theme="greenlight"] .tt-an-spot-copy h2,
+body[data-tt-theme="greenlight"] .pz-lobby-body h2,
+body[data-tt-theme="greenlight"] .tt-legal-card h2,
+body[data-tt-theme="greenlight"] .tt-stamp-copy h3,
+body[data-tt-theme="greenlight"] .tt-ph-story-row h3,
+body[data-tt-theme="greenlight"] .cd-riddle-box h3 {
+  color: var(--gl-gold-bright) !important;
+  text-shadow: 0 2px 18px rgba(233, 207, 150, 0.16);
+}
+
+body[data-tt-theme="greenlight"] .tt-an-card-body p,
+body[data-tt-theme="greenlight"] .pz-lobby-body p,
+body[data-tt-theme="greenlight"] .tt-stamp-copy p,
+body[data-tt-theme="greenlight"] .tt-ph-story-row p,
+body[data-tt-theme="greenlight"] .tt-legal-card p,
+body[data-tt-theme="greenlight"] .cd-box p {
+  color: var(--gl-muted) !important;
+}
+
+/* Editorial hairlines & gold pills */
+body[data-tt-theme="greenlight"] .tt-an-card-foot,
+body[data-tt-theme="greenlight"] .pz-lobby-foot {
+  border-top-color: var(--gl-rule) !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-card-date,
+body[data-tt-theme="greenlight"] .tt-an-spot-badge,
+body[data-tt-theme="greenlight"] .pz-status-pill {
+  background: rgba(5, 22, 16, 0.88) !important;
+  color: var(--gl-gold) !important;
+  border: 1px solid rgba(233, 207, 150, 0.45) !important;
+  letter-spacing: 0.12em !important;
+}
+body[data-tt-theme="greenlight"] .pz-status-pill.is-live {
+  background: rgba(22, 163, 74, 0.92) !important;
+  color: #fff !important;
+  border-color: #86efac !important;
+}
+
+/* Greenlight Newspaper broadsheet dark-room editorial makeover */
+body[data-tt-theme="greenlight"] .cd-broadsheet {
+  background: #071e16 !important;
+  border: 1.5px solid var(--gl-rule) !important;
+  color: var(--gl-ink) !important;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55) !important;
+}
+body[data-tt-theme="greenlight"] .cd-masthead h2,
+body[data-tt-theme="greenlight"] .cd-lead-title,
+body[data-tt-theme="greenlight"] .cd-side-head {
+  color: var(--gl-gold-bright) !important;
+}
+body[data-tt-theme="greenlight"] .cd-riddle-tab {
+  background: rgba(11, 38, 28, 0.85) !important;
+  border-color: var(--gl-rule) !important;
+  color: var(--gl-ink) !important;
+}
+body[data-tt-theme="greenlight"] .cd-riddle-tab.is-active {
+  background: var(--gl-mint) !important;
+  border-color: var(--gl-mint) !important;
+  color: #052016 !important;
+}
+body[data-tt-theme="greenlight"] .cd-riddle-options button {
+  background: rgba(10, 36, 27, 0.9) !important;
+  border-color: var(--gl-rule) !important;
+  color: var(--gl-ink) !important;
+}
+body[data-tt-theme="greenlight"] .cd-riddle-options button.is-selected {
+  background: rgba(70, 214, 140, 0.18) !important;
+  border-color: var(--gl-mint) !important;
+  color: var(--gl-gold-bright) !important;
+}
+
+/* ============================================================
+   GREENLIGHT 99.5dvh × 90vw GALLERY MODALS (All 5 Products!)
+   Sleek obsidian-emerald cinema mattes with animated entrance
+   ============================================================ */
+body[data-tt-theme="greenlight"] .tt-reader-backdrop,
+body[data-tt-theme="greenlight"] .tt-theater-92-backdrop,
+body[data-tt-theme="greenlight"] .tt-ph-modal-backdrop,
+body[data-tt-theme="greenlight"] .tt-reg-backdrop,
+body[data-tt-theme="greenlight"] .pz-payconfirm-backdrop {
+  background: rgba(2, 10, 7, 0.9) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+body[data-tt-theme="greenlight"] .tt-std-modal-99,
+body[data-tt-theme="greenlight"] .tt-an-modal-90,
+body[data-tt-theme="greenlight"] .tt-theater-92-frame,
+body[data-tt-theme="greenlight"] .tt-reg-card,
+body[data-tt-theme="greenlight"] .pz-payconfirm-card,
+body[data-tt-theme="greenlight"] .tt-ph-confirm-card {
+  background: linear-gradient(165deg, #0b261c 0%, #061812 100%) !important;
+  border: 1.5px solid rgba(233, 207, 150, 0.55) !important;
+  color: var(--gl-ink) !important;
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.72),
+    0 0 60px rgba(70, 214, 140, 0.12) !important;
+  animation: glFrameReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+@keyframes glFrameReveal {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+body[data-tt-theme="greenlight"] .tt-std-head,
+body[data-tt-theme="greenlight"] .tt-an-90-head,
+body[data-tt-theme="greenlight"] .tt-t92-header {
+  background: linear-gradient(90deg, rgba(16, 52, 39, 0.95) 0%, rgba(7, 27, 20, 0.95) 100%) !important;
+  border-bottom: 1px solid var(--gl-rule) !important;
+}
+body[data-tt-theme="greenlight"] .tt-std-head h3,
+body[data-tt-theme="greenlight"] .tt-an-90-head h3,
+body[data-tt-theme="greenlight"] .tt-t92-header h2,
+body[data-tt-theme="greenlight"] .tt-an-game-box h4,
+body[data-tt-theme="greenlight"] .tt-reg-body h2,
+body[data-tt-theme="greenlight"] .pz-payconfirm-left h2,
+body[data-tt-theme="greenlight"] .tt-t92-pay-copy h3 {
+  color: var(--gl-gold-bright) !important;
+}
+
+/* Inner modal cards, beats, game options & tabs in Greenlight */
+body[data-tt-theme="greenlight"] .tt-an-subtabs {
+  background: rgba(5, 22, 16, 0.75) !important;
+  border-color: var(--gl-rule) !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-subtabs button {
+  color: var(--gl-muted) !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-subtabs button.is-active {
+  background: linear-gradient(135deg, #46d68c, #14b8a6) !important;
+  color: #041d14 !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-beat,
+body[data-tt-theme="greenlight"] .tt-an-game-opt,
+body[data-tt-theme="greenlight"] .tt-gear-tile,
+body[data-tt-theme="greenlight"] .tt-clause-row,
+body[data-tt-theme="greenlight"] .tt-an-check-row,
+body[data-tt-theme="greenlight"] .pz-option-btn,
+body[data-tt-theme="greenlight"] .pz-crisis-brief,
+body[data-tt-theme="greenlight"] .pz-ally-row {
+  background: rgba(12, 42, 31, 0.85) !important;
+  border-color: var(--gl-rule) !important;
+  color: var(--gl-ink) !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-beat p,
+body[data-tt-theme="greenlight"] .pz-ally-info p,
+body[data-tt-theme="greenlight"] .pz-crisis-copy p,
+body[data-tt-theme="greenlight"] .tt-an-clue,
+body[data-tt-theme="greenlight"] .tt-reg-reason,
+body[data-tt-theme="greenlight"] .tt-reg-perks li,
+body[data-tt-theme="greenlight"] .pz-payconfirm-left p,
+body[data-tt-theme="greenlight"] .tt-t92-pay-copy > p {
+  color: var(--gl-ink) !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-beat.is-active {
+  background: rgba(70, 214, 140, 0.14) !important;
+  border-color: var(--gl-mint) !important;
+  border-left-color: var(--gl-gold-bright) !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-clue {
+  background: rgba(233, 207, 150, 0.12) !important;
+  border-left-color: var(--gl-gold-bright) !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-reward-hero,
+body[data-tt-theme="greenlight"] .pz-payconfirm-left {
+  background: linear-gradient(155deg, rgba(16, 56, 42, 0.96) 0%, rgba(7, 27, 20, 0.98) 100%) !important;
+  color: var(--gl-ink) !important;
+  border-right-color: var(--gl-rule) !important;
+}
+body[data-tt-theme="greenlight"] .tt-ph-ledger-box {
+  background: rgba(5, 22, 16, 0.78) !important;
+  border-color: var(--gl-rule) !important;
+  color: var(--gl-ink) !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-game-opt.is-right,
+body[data-tt-theme="greenlight"] .tt-gear-tile.is-right,
+body[data-tt-theme="greenlight"] .tt-an-check-row.is-done {
+  background: rgba(22, 163, 74, 0.24) !important;
+  border-color: #4ade80 !important;
+  color: #ecfdf5 !important;
+}
+body[data-tt-theme="greenlight"] .tt-clause-btns button {
+  background: rgba(5, 22, 16, 0.85) !important;
+  border-color: var(--gl-rule) !important;
+  color: var(--gl-ink) !important;
+}
+body[data-tt-theme="greenlight"] .tt-clause-btns button.is-bosses {
+  background: rgba(37, 99, 235, 0.3) !important;
+  border-color: #60a5fa !important;
+  color: #dbeafe !important;
+}
+body[data-tt-theme="greenlight"] .tt-clause-btns button.is-rebels {
+  background: rgba(236, 72, 153, 0.28) !important;
+  border-color: #f472b6 !important;
+  color: #fce7f3 !important;
+}
+body[data-tt-theme="greenlight"] .tt-t92-footer {
+  background: rgba(5, 22, 16, 0.92) !important;
+  border-top: 1px solid var(--gl-rule) !important;
+}
+body[data-tt-theme="greenlight"] .tt-dispatch-chip {
+  background: rgba(12, 42, 31, 0.85) !important;
+  border-color: var(--gl-rule) !important;
+  color: var(--gl-ink) !important;
+}
+body[data-tt-theme="greenlight"] .tt-dispatch-text {
+  color: var(--gl-muted) !important;
+}
+body[data-tt-theme="greenlight"] .tt-stamp-slot {
+  background: rgba(5, 22, 16, 0.78) !important;
+  border-color: var(--gl-rule) !important;
+  color: var(--gl-muted) !important;
+}
+body[data-tt-theme="greenlight"] .tt-stamp-slot.is-filled {
+  background: rgba(22, 163, 74, 0.28) !important;
+  border-color: var(--gl-mint) !important;
+  color: #bbf7d0 !important;
+}
+
+/* Smooth reduced-motion respect */
+@media (prefers-reduced-motion: reduce) {
+  body[data-tt-theme="greenlight"] .tt-std-modal-99,
+  body[data-tt-theme="greenlight"] .tt-an-modal-90,
+  body[data-tt-theme="greenlight"] .tt-theater-92-frame {
+    animation: none !important;
+  }
+}
+
