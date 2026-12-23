@@ -2,6 +2,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useApp } from '@/store/useAppStore';
+import { MediaExpandButton, MediaImage } from '@/components/MediaViewer';
 
 export default function Hero({
   slides: providedSlides,
@@ -43,11 +44,22 @@ export default function Hero({
       <div className="hero-media">
         {slides.map((s, i) => (
           <div className={`hero-slide${i === active ? ' is-active' : ''}`} key={s.id} style={{ zIndex: i === active ? 2 : 1 }}>
-            <img src={s.img} alt={s.t} style={photoSlides || !flags.kenburns ? { animation: 'none', transform: 'none' } : undefined} />
+            <MediaImage
+              src={s.img}
+              alt={s.t}
+              placeholderTitle={`${s.t} artwork is being prepared`}
+              style={photoSlides || !flags.kenburns ? { animation: 'none', transform: 'none' } : undefined}
+            />
           </div>
         ))}
       </div>
       <div className="hero-veil"></div>
+      <MediaExpandButton
+        src={slides[active].img}
+        alt={slides[active].t}
+        label={slides[active].t}
+        className="tt-photo-hero-expand"
+      />
       {flags.kenburns && !photoSlides && <div className="hero-beam"></div>}
       <div className="hero-content">
         <div className="hero-eyebrow"><span className="eyebrow">{eyebrowText || identity.eyebrow}</span></div>

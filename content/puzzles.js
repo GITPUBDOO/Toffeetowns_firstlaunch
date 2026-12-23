@@ -1,0 +1,193 @@
+/* ============================================================
+   TOFFEETOWNS · content/puzzles.js
+   Pure data schema for interactive 3-stage Town Puzzles.
+   No UI logic here — ready to move 1-to-1 into Firestore:
+   apps/toffeetowns/puzzles/{puzzleId}
+   ============================================================ */
+
+export const TOWN_PUZZLES = [
+  {
+    id: 'runaway-pie-barge',
+    townId: 'caramel-cove',
+    townName: 'Caramel Cove',
+    status: 'live',
+    entryCost: 150,
+    switchCost: 30,
+    title: 'THE BARGE THAT DRIFTED SIDEWAYS',
+    hook: 'Traveller, you are needed at Lock Four! A wooden barge stacked with 200 warm sea-salt caramel pies has wedged itself sideways across the canal. Three neighbours have completely different plans—whose idea will you back?',
+    image: '/images/toffeetowns/commonwealth/caramel-cove-canal.jpg',
+    advocates: [
+      {
+        id: 'pipkin',
+        name: 'Pipkin Nutterby',
+        role: 'Junior Explorer · Boat Scout',
+        avatar: '/images/caramel-cove/starcast/pipkin-nutterby.webp',
+        pitch: 'Let’s tie a scout rope to the mossy bridge post and gently pivot the bow using the morning current!',
+        accent: '#e6534a',
+        startScore: 3,
+      },
+      {
+        id: 'bella',
+        name: 'Bella Daisy',
+        role: 'Apprentice Lantern Artisan',
+        avatar: '/images/caramel-cove/starcast/bella-daisy.webp',
+        pitch: 'Flash our mint-oil signal lanterns so the upstream tug pauses and we float the barge straight!',
+        accent: '#4d76c8',
+        startScore: 4,
+      },
+      {
+        id: 'winston',
+        name: 'Captain Winston',
+        role: 'Old Harbour Tugboat Master',
+        avatar: '/images/caramel-cove/starcast/captain-winston-brine.webp',
+        pitch: 'Ease Lock Three open by just two inches—steady water beats rushing hands every single time.',
+        accent: '#1f8a5b',
+        startScore: 2,
+      },
+    ],
+    stages: [
+      {
+        stage: 1,
+        prompt: 'The gulls have spotted the drifting pies! What is your first move, Traveller?',
+        hint: 'Clearing the water lane before touching the barge keeps smaller boats safe and gives your ally room to steer calmly.',
+        image: '/images/toffeetowns/caramel-cove/boat-stop.webp',
+        options: [
+          {
+            id: 's1-a',
+            label: 'Signal the harbour bell once to clear curious rowboats',
+            detail: 'One gentle ring warns every small rowboat and canoe to tuck politely beside the stone wall. It takes seconds and instantly opens a calm, wide canal lane. That way nobody bumps into the drifting pie barge while you rescue it.',
+            points: 3,
+            outcome: 'Clever call! The smaller boats tuck politely beside the quay, giving you a wide calm lane to work in.',
+          },
+          {
+            id: 's1-b',
+            label: 'Wave a warm towel to distract the seagulls toward the pier',
+            detail: 'Tossing a fluttering towel pulls attention away from the open warm crusts right on deck. Some hungry gulls may follow the motion toward the empty wooden pier steps. Others, however, might think dinner is starting early!',
+            points: 2,
+            outcome: 'Half the gulls turn around—the other half think it’s a picnic napkin and hover even closer!',
+          },
+          {
+            id: 's1-c',
+            label: 'Shout loudly from the lock gate to push harder',
+            detail: 'Raising your voice tries to rally the crew fast before the tide turns beneath Lock Four. Rushing the push can get everyone moving at once with plenty of energy. Still, quick shoves can easily twist a heavy wooden barge sideways.',
+            points: 0,
+            outcome: 'Oops! The barge spins half an inch more sideways and three cinnamon buns tumble onto the hatch.',
+          },
+        ],
+      },
+      {
+        stage: 2,
+        prompt: 'The canal current picks up! The pie stack tilts toward the left lantern post.',
+        hint: 'Watch the weight on the deck—fixing balance from the inside is always steadier than making sudden loud noises outside.',
+        image: '/images/toffeetowns/caramel-cove/grand-harbour-pier.webp',
+        options: [
+          {
+            id: 's2-a',
+            label: 'Balance the crates by moving two boxes onto the stern',
+            detail: 'Shifting just two heavy pie crates to the back side evens out the weight across the hull. Once the barge floats level again, it stops leaning toward the tall brass lantern. Calm weight control keeps every crust warm and upright.',
+            points: 3,
+            outcome: 'Brilliant balance! The wooden hull levels out smoothly and glides clear of the mossy wall.',
+          },
+          {
+            id: 's2-b',
+            label: 'Hook the rudder gently with a padded boat pole',
+            detail: 'Reaching out with a soft cloth-wrapped pole lets you guide the wooden nose back into line. It gives quick steering help from the dock without stepping onto the tilting deck. Just watch the lantern glass as the stern swings past!',
+            points: 2,
+            outcome: 'Steady thinking—the nose nudges straight, though the brass lantern gives a playful clink.',
+          },
+          {
+            id: 's2-c',
+            label: 'Ring the tugboat whistle three times at full blast',
+            detail: 'A booming triple whistle gets every harbour hand looking straight at Lock Four right away. The loud signal stops upstream boats before they enter the narrow bridge arch. Careful though—sudden blasts can startle the deck crew!',
+            points: 1,
+            outcome: 'Everyone jumps in unison and the pies wobble like jelly before finally settling back down.',
+          },
+        ],
+      },
+      {
+        stage: 3,
+        prompt: 'Final stretch to the bakery dock! How do you bring the barge safely home?',
+        hint: 'Slow and tied beats fast and bouncy—remember there are 200 delicate warm sea-salt caramel pies on board!',
+        image: '/images/toffeetowns/caramel-cove/harbour-bakery.webp',
+        options: [
+          {
+            id: 's3-a',
+            label: 'Coast in slow and tie both ropes to the brass cleats',
+            detail: 'Letting the barge glide gently into the quay takes all the sudden jolt out of docking. Securing both front and back ropes keeps the deck locked tight against the timber steps. Every single pie arrives crisp, warm, and bakery-ready!',
+            points: 4,
+            outcome: 'Perfection! Not a single pie crust cracked, and the whole square erupts in cheering applause!',
+          },
+          {
+            id: 's3-b',
+            label: 'Ask the baker to catch the bow line with an oven mitt',
+            detail: 'Quick teamwork from the bakery doorway slows the front tip before it drifts past the steps. Thick padded mitts protect the baker’s hands while grabbing the damp hemp rope fast. You might lose a sprinkle or two, yet it stops the boat!',
+            points: 2,
+            outcome: 'Hilariously effective! The barge docks safe—with one slightly flattened sugar topping.',
+          },
+          {
+            id: 's3-c',
+            label: 'Let the barge bump the dock cushions at full speed',
+            detail: 'The rope bumpers along the bakery quay are stuffed thick to absorb hurried canal arrivals. Charging straight in saves a full minute when hungry customers are waiting in line. Just pray the top caramel trays survive the big bounce!',
+            points: 0,
+            outcome: 'SPLAT! A giant shower of whipped caramel crowns the dockkeeper’s hat to endless giggles!',
+          },
+        ],
+      },
+    ],
+    endings: {
+      best: {
+        title: 'BEST SOLUTION · HARBOUR HERO!',
+        summary: 'Every single sea-salt caramel pie arrived warm, crisp, and spotless! The Mayor pinned your name beside the Brass Lock Ledger.',
+        lp: 120,
+        rewardCard: 'Golden Canal Scout Card',
+        treat: 'Box of Sea-Salt Caramel Truffles',
+        color: '#16a34a',
+      },
+      neutral: {
+        title: 'NEUTRAL ENDING · SAFE & SILLY!',
+        summary: 'The barge docked safely with just a few tilted toppings—and the gulls declared it the best afternoon in weeks!',
+        lp: 70,
+        rewardCard: 'Brass Whistle Collector Card',
+        treat: 'Warm Mint-Caramel Toffee',
+        color: '#d97706',
+      },
+      bad: {
+        title: 'CHAOTIC ENDING · PIE SPLASH!',
+        summary: 'Well… nobody went hungry, especially the seagulls! Try switching townsfolk or choosing calmer moves for a spotless 10/10!',
+        lp: 35,
+        rewardCard: 'Honorary Pie-Catcher Sticker',
+        treat: 'One Slightly Tilted Cinnamon Bun',
+        color: '#e6534a',
+      },
+    },
+  },
+  {
+    id: 'mint-funicular-riddle',
+    townId: 'peppermint-peaks',
+    townName: 'Peppermint Peaks',
+    status: 'soon',
+    entryCost: 40,
+    switchCost: 30,
+    title: 'THE TRAM THAT STOPPED MID-RIDGE',
+    hook: 'A snowy breeze tangled the wintermint flag across the cogwheel switch! Three alpine friends need your help soon.',
+    image: '/images/toffeetowns/commonwealth/peppermint-peaks-funicular.jpg',
+    advocates: [],
+    stages: [],
+    endings: {},
+  },
+  {
+    id: 'windmill-cream-mystery',
+    townId: 'banoffee-valley',
+    townName: 'Banoffee Valley',
+    status: 'soon',
+    entryCost: 40,
+    switchCost: 30,
+    title: 'THE WINDMILL THAT WHIPPED BACKWARDS',
+    hook: 'The Great Windmill sent a cheerful cloud of banana cream right past the bakery window! Opening soon.',
+    image: '/images/toffeetowns/commonwealth/banoffee-valley-meadow.jpg',
+    advocates: [],
+    stages: [],
+    endings: {},
+  },
+];
+

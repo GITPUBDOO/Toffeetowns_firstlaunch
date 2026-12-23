@@ -1,11 +1,28 @@
 'use client';
-
+/* ============================================================
+   TOFFEETOWNS · components/home/ToffeeStories.jsx
+   Redesigned Town Playhouse:
+   1. Single-row bar: Town Selector + 5 Story Files (Gossip,
+      Politics, Trade, Transport, Health)
+   2. Big heading + 2-line expectation summary for the active file
+   3. Clean horizontal Story Rows (Synopsis & Actions Left ↔ Poster Right)
+      with Bookmark/Wishlist, green Already Watched (90-day validity),
+      Share, and Watch buttons
+   4. Confirmation Card before coin deduction ("Are you sure?")
+   5. 15-second animated Seat Preparation Screen (e.g. Seat H12, 3rd Row)
+   6. Grand 99.5vh × 92vw Cinematic Reading Screen
+   ============================================================ */
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import StoryFilm from '@/components/home/StoryFilm';
 import { TOFFEETOWNS } from '@/content/toffeetowns';
 import CharacterAvatar from '@/components/home/CharacterAvatar';
 import ShareLinkButton from '@/components/home/ShareLinkButton';
+import TravellersTalk from '@/components/towns/TravellersTalk';
+import PauseCardModal from '@/components/towns/PauseCardModal';
+import ShowFeedbackCard from '@/components/towns/ShowFeedbackCard';
+import ProductShowcaseBand from '@/components/towns/ProductShowcaseBand';
+import TownPlayhousePortal from '@/components/home/townplayhouse_portal';
 import { COCOA_PRODUCTS } from '@/content/cocoa-products';
 import { useCoinStore } from '@/store/useCoinStore';
 import {
@@ -17,241 +34,485 @@ import {
 
 validateStoryEngine();
 
-export default function ToffeeStories({ townId = null, initialFileId = STORY_FILES[0].id }) {
-  const [fileId, setFileId] = useState(initialFileId);
+const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
+const BOOKMARK_KEY = 'toffeetowns-playhouse-bookmarks';
+const WATCHED_KEY = 'toffeetowns-playhouse-watched';
+const FILE_GREETINGS = {
+  gossip: 'Step closer, Traveller — Julie Frost pinned fresh whispers from the harbour lanterns onto the noticeboard. Check every clue before the evening bell rings.',
+  politics: 'The Mayor left word at the gate, Traveller — the council chairs are warm and a lively vote awaits inside the hall. Take your seat and weigh both sides.',
+  trade: 'Good morning, Traveller! The morning barge just docked with sweet cane and spices. Open the ledger before the market stalls run out of pies.',
+  transport: 'All aboard, Traveller! The steam tram conductor blew the whistle twice—every route across the fourteen locks has a curious tale today.',
+  health: 'Please visit the Town Physician, Traveller — Dr. Cedric Oakenhart is waiting with a steaming kettle and warm herbal remedies for every weary visitor.',
+};
+const SEATS = ['H12', 'F08', 'D14', 'G05', 'J11', 'C09'];
+const ROWS = ['1st Row', '2nd Row', '3rd Row', '4th Row'];
+
+function makeTicket() {
+  const seat = SEATS[Math.floor(Math.random() * SEATS.length)];
+  const row = ROWS[Math.floor(Math.random() * ROWS.length)];
+  const code = `TT-${Math.floor(100000 + Math.random() * 899999)}`;
+  return { seat, row, code };
+}
+
+export default function ToffeeStories({ townId: initialTownId = null, initialFileId = STORY_FILES[0].id }) {
+  const [selectedTownId, setSelectedTownId] = useState(initialTownId || 'all');
+  const [fileId, setFileId] = useState(
+    STORY_FILES.some((f) => f.id === initialFileId) ? initialFileId : STORY_FILES[0].id
+  );
+  const [bookmarks, setBookmarks] = useState([]);
+  const [watchedMap, setWatchedMap] = useState({});
+  const [walletWarning, setWalletWarning] = useState('');
+
+  /* Modal flow states: confirm → seatPrep (15s) → cinema (99.5vh × 92vw) */
+  const [confirmStory, setConfirmStory] = useState(null);
+  const [prepStory, setPrepStory] = useState(null);
+  const [prepCountdown, setPrepCountdown] = useState(15);
+  const [ticket, setTicket] = useState({ seat: 'H12', row: '3rd Row', code: 'TT-801420' });
   const [activeStoryId, setActiveStoryId] = useState(null);
   const [sceneIndex, setSceneIndex] = useState(0);
   const [showDialogue, setShowDialogue] = useState(true);
   const [imageOnly, setImageOnly] = useState(false);
-  const [walletWarning, setWalletWarning] = useState(false);
+  const [cinemaPaused, setCinemaPaused] = useState(false);
+  const [showComplete, setShowComplete] = useState(false);
+
   const closeButton = useRef(null);
-  const storyTrigger = useRef(null);
-  const activeFile = STORY_FILES.find((file) => file.id === fileId);
+  const activeFile = STORY_FILES.find((file) => file.id === fileId) || STORY_FILES[0];
   const balance = useCoinStore((state) => state.balance);
   const unlocked = useCoinStore((state) => state.unlocked);
   const unlockOnce = useCoinStore((state) => state.unlockOnce);
   const episodePrice = COCOA_PRODUCTS.storyTicket.price;
-  const towns = townId ? TOFFEETOWNS.filter((town) => town.id === townId) : TOFFEETOWNS;
+
+  /* Hydrate local bookmarks & 90-day watched map */
+  useEffect(() => {
+    try {
+      const savedBm = JSON.parse(window.localStorage.getItem(BOOKMARK_KEY) || '[]');
+      if (Array.isArray(savedBm)) setBookmarks(savedBm);
+      const savedWatched = JSON.parse(window.localStorage.getItem(WATCHED_KEY) || '{}');
+      if (savedWatched && typeof savedWatched === 'object') setWatchedMap(savedWatched);
+    } catch {
+      /* ignore corrupt storage */
+    }
+  }, []);
+
+  const visibleTowns = useMemo(
+    () => (selectedTownId === 'all' ? TOFFEETOWNS : TOFFEETOWNS.filter((t) => t.id === selectedTownId)),
+    [selectedTownId]
+  );
+
   const activeStory = useMemo(() => {
     if (!activeStoryId) return null;
     return generateStory(activeStoryId.townId, activeStoryId.fileId);
   }, [activeStoryId]);
   const activeScene = activeStory?.scenes[sceneIndex] ?? null;
 
+  /* 15-second seat prep countdown timer */
   useEffect(() => {
-    if (!activeStory) {
-      storyTrigger.current?.focus();
+    if (!prepStory) return undefined;
+    if (prepCountdown <= 0) {
+      setActiveStoryId({ townId: prepStory.townId, fileId: prepStory.fileId });
+      setSceneIndex(0);
+      setImageOnly(false);
+      setShowDialogue(true);
+      setPrepStory(null);
       return undefined;
     }
+    const t = window.setTimeout(() => setPrepCountdown((c) => c - 1), 1000);
+    return () => window.clearTimeout(t);
+  }, [prepStory, prepCountdown]);
 
-    const previousOverflow = document.body.style.overflow;
+  /* Lock scroll, hide header/footer & handle keyboard controls in cinema modal */
+  useEffect(() => {
+    const anyModal = Boolean(confirmStory || prepStory || activeStory);
+    if (!anyModal) return undefined;
+    const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    closeButton.current?.focus();
+    document.body.dataset.theaterOpen = '1';
+    window.__lenis?.stop();
+    if (activeStory) closeButton.current?.focus();
 
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault();
-        setActiveStoryId(null);
-        setImageOnly(false);
-      } else if (event.key === 'ArrowRight') {
-        event.preventDefault();
-        setSceneIndex((current) => Math.min(current + 1, activeStory.scenes.length - 1));
-      } else if (event.key === 'ArrowLeft') {
-        event.preventDefault();
-        setSceneIndex((current) => Math.max(current - 1, 0));
-      } else if (event.key === 'Tab') {
-        const dialog = closeButton.current?.closest('[role="dialog"]');
-        const focusable = dialog?.querySelectorAll('button:not(:disabled), a[href]');
-        if (!focusable?.length) return;
-        const first = focusable[0];
-        const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) {
-          event.preventDefault();
-          last.focus();
-        } else if (!event.shiftKey && document.activeElement === last) {
-          event.preventDefault();
-          first.focus();
-        }
+    const onKey = (e) => {
+      if (e.key === 'Escape') {
+        if (activeStory) setActiveStoryId(null);
+        else if (confirmStory) setConfirmStory(null);
+      } else if (activeStory && e.key === 'ArrowRight') {
+        setSceneIndex((c) => Math.min(c + 1, activeStory.scenes.length - 1));
+      } else if (activeStory && e.key === 'ArrowLeft') {
+        setSceneIndex((c) => Math.max(c - 1, 0));
       }
     };
-
-    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keydown', onKey);
     return () => {
-      document.body.style.overflow = previousOverflow;
-      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = prev;
+      delete document.body.dataset.theaterOpen;
+      window.__lenis?.start();
+      window.removeEventListener('keydown', onKey);
     };
-  }, [activeStory]);
+  }, [confirmStory, prepStory, activeStory]);
 
-  const openStory = (event, townId) => {
-    const storyKey = `story:${townId}:${fileId}`;
-    const result = unlockOnce(storyKey, episodePrice, `Story Episode · ${generateStory(townId, fileId).title}`);
-    if (!result.ok) {
-      setWalletWarning(true);
+  const toggleBookmark = (storyKey) => {
+    setBookmarks((cur) => {
+      const next = cur.includes(storyKey) ? cur.filter((k) => k !== storyKey) : [...cur, storyKey];
+      window.localStorage.setItem(BOOKMARK_KEY, JSON.stringify(next));
+      return next;
+    });
+  };
+
+  const getWatchedDaysLeft = (storyKey) => {
+    const ts = watchedMap[storyKey];
+    if (!ts) return 0;
+    const remaining = ts + NINETY_DAYS_MS - Date.now();
+    return remaining > 0 ? Math.ceil(remaining / (24 * 60 * 60 * 1000)) : 0;
+  };
+
+  const markWatched = (storyKey) => {
+    setWatchedMap((cur) => {
+      const next = { ...cur, [storyKey]: Date.now() };
+      window.localStorage.setItem(WATCHED_KEY, JSON.stringify(next));
+      return next;
+    });
+  };
+
+  const handleWatchClick = (town, story) => {
+    setWalletWarning('');
+    const storyKey = `story:${town.id}:${fileId}`;
+    const alreadyValid = unlocked.includes(storyKey) || getWatchedDaysLeft(storyKey) > 0;
+    if (alreadyValid) {
+      /* Already paid / within 90-day watch window → go straight to seat prep */
+      setTicket(makeTicket());
+      setPrepCountdown(15);
+      setPrepStory({ townId: town.id, fileId, title: story.title, townName: town.name, image: town.image });
       return;
     }
-    setWalletWarning(false);
-    storyTrigger.current = event.currentTarget;
+    setConfirmStory({ town, story, storyKey });
+  };
+
+  const handleConfirmPayment = () => {
+    if (!confirmStory) return;
+    const { town, story, storyKey } = confirmStory;
+    const result = unlockOnce(storyKey, episodePrice, `Town Airwaves · ${story.title}`);
+    if (!result.ok) {
+      setConfirmStory(null);
+      setWalletWarning(
+        `You need ${episodePrice} Cocoa Coins to watch "${story.title}". Your purse has ${balance} coins.`
+      );
+      return;
+    }
+    markWatched(storyKey);
+    setTicket(makeTicket());
+    setConfirmStory(null);
+    setPrepCountdown(15);
+    setPrepStory({ townId: town.id, fileId, title: story.title, townName: town.name, image: town.image });
+  };
+
+  const startCinemaNow = () => {
+    if (!prepStory) return;
+    setActiveStoryId({ townId: prepStory.townId, fileId: prepStory.fileId });
     setSceneIndex(0);
     setImageOnly(false);
     setShowDialogue(true);
-    setActiveStoryId({ fileId, townId });
+    setPrepStory(null);
   };
 
-  const closeStory = () => {
-    setActiveStoryId(null);
-    setImageOnly(false);
-  };
+  const prepMessage =
+    prepCountdown > 11
+      ? `Preparing your Balcony VIP seat ${ticket.seat}, ${ticket.row} overlooking ${prepStory?.townName || 'the harbour'}...`
+      : prepCountdown > 7
+        ? 'Orchestra pit ensemble tuning flutes & warm brass instruments...'
+        : prepCountdown > 3
+          ? 'Stage footlights glowing amber... Director and cast taking positions!'
+          : 'Camera rolling... Stand by for the grand curtain call!';
 
   return (
     <section className="tt-section tt-stories tt-playhouse" id="tt-stories">
-      <div className="tt-story-head">
-        <div>
-          <span className="tt-kicker"><i></i> Step into the storybook</span>
-          <h2 className="tt-story-library-title">{townId ? `${towns[0]?.name ?? 'Your town'}.` : 'Ten towns.'} <em>Endless cocoa capers.</em></h2>
-        </div>
-        <span className="tt-story-label"><i></i> {STORY_WORLD.province} · {episodePrice} Cocoa Coins per episode</span>
-      </div>
-
       <StoryFilm />
 
-      <div className="tt-story-canon">
-        <span className="tt-canon-stamp">THE COMMONWEALTH ERA · YEAR 801</span>
-        <p>
-          A storybook-medieval Commonwealth with steam trams, radios, dial phones,
-          propeller mailplanes and early calculating engines. Ten towns share ingredients
-          to make chocolate for the whole universe. Market councils, travelling makers and
-          friendly rivals keep the roads busy; when a mix-up happens, neighbours settle it
-          with fair trade, open ledgers and lively votes.
-        </p>
-      </div>
-
-      <div className="tt-story-browser" id="story-files">
-        <div className="tt-story-browser-heading">
-          <div>
-            <span className="tt-story-episode">PICK A FILE, THEN PICK A TOWN</span>
-            <h3>What curious thing happened <em>this time?</em></h3>
-          </div>
-          <span className="tt-story-count">
-            <b>{STORY_FILES.length}</b> story files · <b>{towns.length}</b> {towns.length === 1 ? 'town' : 'towns'} · <b>{episodePrice}</b> coins per episode
-          </span>
-        </div>
-
-        <div className="tt-story-tabs" role="tablist" aria-label="Story file categories">
-          {STORY_FILES.map((file) => (
-            <button
-              type="button"
-              role="tab"
-              id={`story-tab-${file.id}`}
-              aria-selected={file.id === fileId}
-              aria-controls="story-catalogue"
-              className={file.id === fileId ? 'is-active' : ''}
-              key={file.id}
-              onClick={() => setFileId(file.id)}
+      <div className="tt-ph-browser" id="story-files">
+        {/* Single clean row: Town Selector + All 5 Story Files */}
+        <div className="tt-ph-filter-row" role="region" aria-label="Choose town and story file">
+          <label className="tt-ph-town-select">
+            <span>TOWN</span>
+            <select
+              value={selectedTownId}
+              onChange={(e) => setSelectedTownId(e.target.value)}
+              aria-label="Filter episodes by town"
             >
-              <span>{file.label}</span>
-              <small>
-                <b>{towns.length}</b> {towns.length === 1 ? 'episode' : 'episodes'} · <b>{episodePrice}</b> coins each
-              </small>
-            </button>
-          ))}
+              <option value="all">All 10 Towns</option>
+              {TOFFEETOWNS.map((t) => (
+                <option key={t.id} value={t.id}>
+                  {t.name}{t.id === 'caramel-cove' ? ' (LIVE)' : ''}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <div className="tt-ph-file-tabs" role="tablist" aria-label="Story file categories">
+            {STORY_FILES.map((file) => (
+              <button
+                key={file.id}
+                type="button"
+                role="tab"
+                aria-selected={file.id === fileId}
+                className={`tt-ph-file-tab${file.id === fileId ? ' is-active' : ''}`}
+                onClick={() => setFileId(file.id)}
+              >
+                {file.label.replace(' Files', '')}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div
-          className="tt-story-file-note"
-          role="tabpanel"
-          id="story-catalogue"
-          aria-labelledby={`story-tab-${fileId}`}
-        >
-          <div className="tt-story-file-intro">
-            <p>{activeFile.tagline}</p>
-            <span>Pick a town&apos;s episode below. Every ticket opens its complete fourteen-scene story; the same ticket unlocks future visits.</span>
+        {/* Selected File Big Heading + 2-Line Grounded Traveller Welcome */}
+        <header className="tt-ph-file-hero tt-grounded-box">
+          <span className="tt-ph-file-kicker">
+            <i></i> Dispatch for the Traveller · {visibleTowns.length} {visibleTowns.length === 1 ? 'Story' : 'Stories'} · {episodePrice} Cocoa Coins
+          </span>
+          <h2>{activeFile.label}</h2>
+          <p className="tt-ph-file-desc">
+            {FILE_GREETINGS[activeFile.id] || activeFile.tagline}
+          </p>
+        </header>
+
+        {walletWarning ? (
+          <div className="tt-ph-warning" role="status">
+            {walletWarning}{' '}
+            <Link href="/town-treasury">Top up at Town Treasury →</Link>
           </div>
-          <div className="tt-story-grid">
-            {towns.map((town) => {
-              const story = generateStory(town.id, fileId);
-              const isOwned = unlocked.includes(`story:${town.id}:${fileId}`);
-              return (
-                <article className="tt-story-card" key={story.id}>
-                  <div className="tt-story-card-art">
-                    <img src={town.image} alt="" loading="lazy" />
-                    <span className="tt-flip-flap" aria-hidden="true"></span>
-                    <span className="tt-story-card-number">
-                      <span>EPISODE</span>
-                      <strong>14</strong>
-                      <span>SCENES</span>
-                    </span>
-                    <ShareLinkButton
-                      className="tt-story-share"
-                      title={story.title}
-                      text={`Discover ${story.title} from ${town.name} in the ToffeeTowns Playhouse.`}
-                      url={`/town-playhouse?townId=${encodeURIComponent(town.id)}&fileId=${encodeURIComponent(activeFile.id)}#story-files`}
-                    />
+        ) : null}
+
+        {/* Organized Zig-Zag Story Rows + Colorful Accents + Traveller's Talk Strips */}
+        <div className="tt-ph-story-list">
+          {visibleTowns.map((town, rowIdx) => {
+            const story = generateStory(town.id, fileId);
+            const storyKey = `story:${town.id}:${fileId}`;
+            const isBookmarked = bookmarks.includes(storyKey);
+            const daysLeft = getWatchedDaysLeft(storyKey);
+            const isOwned = unlocked.includes(storyKey) || daysLeft > 0;
+            const rowColors = ['#1f8a5b', '#2f5bb8', '#c4880c'];
+            const rowAccent = rowColors[rowIdx % rowColors.length];
+            const isFlip = rowIdx % 2 === 1;
+
+            return (
+              <div key={story.id} className="tt-ph-row-group">
+                <article
+                  className={`tt-ph-story-row${isFlip ? ' is-flip' : ''}`}
+                  style={{ '--ph-accent': rowAccent }}
+                >
+                  <div className="tt-ph-story-info">
+                    <div className="tt-ph-story-meta">
+                      <span className="tt-ph-town-pill">{town.name}</span>
+                      <span className="tt-ph-file-pill">{activeFile.label}</span>
+                      <span className="tt-ph-cast-pill">
+                        {story.localCharacterCount} locals + 1 visitor
+                      </span>
+                      {town.id === 'caramel-cove' ? (
+                        <span className="tt-ph-live-pill">LIVE</span>
+                      ) : null}
+                    </div>
+
+                    <h3 className="tt-ph-colored-title">{story.title}</h3>
+                    <div className="tt-ph-synopsis-box">
+                      <span className="tt-ph-synopsis-tag">✦ Story Synopsis · {town.name}</span>
+                      {(story.synopsisParas || [story.synopsis]).map((para, pIdx) => (
+                        <p className="tt-ph-synopsis" key={pIdx}>{para}</p>
+                      ))}
+                      <span className="tt-ph-word-count">
+                        {story.synopsis.trim().split(/\s+/).length} words
+                      </span>
+                    </div>
+
+                    <div className="tt-ph-actions">
+                      <button
+                        type="button"
+                        className="tt-ph-btn-watch"
+                        onClick={() => handleWatchClick(town, story)}
+                      >
+                        ▶ {isOwned ? 'Watch Again' : `Watch · ${episodePrice} Coins`}
+                      </button>
+
+                      {daysLeft > 0 || isOwned ? (
+                        <span className="tt-ph-btn-watched" title="90-day watch validity active">
+                          ✓ Already Watched ({daysLeft > 0 ? `${daysLeft}d left` : '90d valid'})
+                        </span>
+                      ) : null}
+
+                      <button
+                        type="button"
+                        className={`tt-ph-btn-sec${isBookmarked ? ' is-saved' : ''}`}
+                        onClick={() => toggleBookmark(storyKey)}
+                        aria-pressed={isBookmarked}
+                      >
+                        {isBookmarked ? '★ Bookmarked' : '☆ Bookmark'}
+                      </button>
+
+                      <ShareLinkButton
+                        className="tt-ph-btn-share"
+                        title={story.title}
+                        text={`Watch ${story.title} from ${town.name} at the ToffeeTowns Playhouse!`}
+                        url={`/town-playhouse?townId=${encodeURIComponent(town.id)}&fileId=${encodeURIComponent(activeFile.id)}#story-files`}
+                      />
+                    </div>
                   </div>
-                  <div className="tt-story-card-copy">
-                    <span className="tt-story-card-town">{town.name} · {activeFile.label}</span>
-                    <h4>{story.title}</h4>
-                    <p>{story.synopsis}</p>
-                    <span className="tt-story-cast-count">{story.localCharacterCount} local characters · 1 visiting neighbour</span>
-                    <button
-                      type="button"
-                      className="tt-story-open"
-                      onClick={(event) => openStory(event, town.id)}
-                      aria-haspopup="dialog"
-                      aria-label={`Read ${story.title} from ${town.name}`}
-                    >
-                      {isOwned ? 'Revisit your episode' : `Unlock episode · ${episodePrice} Cocoa Coins`} <span aria-hidden="true">↗</span>
-                    </button>
+
+                  <div className="tt-ph-story-poster">
+                    <img src={town.image} alt={`${story.title} poster`} loading="lazy" />
+                    <div className="tt-ph-poster-scrim" aria-hidden="true" />
+                    <div className="tt-ph-poster-overlay">
+                      <span className="tt-ph-poster-brand">toffeetowns.fun</span>
+                      <strong className="tt-ph-poster-title">{story.title}</strong>
+                      <span className="tt-ph-poster-sub">{town.name} · 14 Scenes</span>
+                    </div>
                   </div>
                 </article>
-              );
-            })}
-          </div>
+
+                {/* Weave topic-scoped single-strip Traveller's Talk between rows */}
+                {(rowIdx === 1 || rowIdx === 4 || rowIdx === 7) && (
+                  <TravellersTalk topic="playhouse" start={rowIdx === 4 ? 1 : 0} />
+                )}
+              </div>
+            );
+          })}
         </div>
       </div>
 
-      {walletWarning ? (
-        <p className="tt-wallet-warning" role="status">
-          This episode costs {episodePrice} Cocoa Coins; your purse has {balance}. Visit the <Link href="/town-treasury">Town Treasury</Link> for more.
-        </p>
-      ) : null}
+      {/* STEP 1: Payment Confirmation Card ("Are you sure?") — mounted via Portal */}
+      {confirmStory && (
+        <TownPlayhousePortal>
+        <div className="tt-ph-modal-backdrop" onClick={() => setConfirmStory(null)}>
+          <div
+            className="tt-ph-confirm-card"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tt-confirm-title"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="tt-ph-confirm-art">
+              <img src={confirmStory.town.image} alt={confirmStory.story.title} />
+              <span className="tt-ph-poster-tag">{confirmStory.town.name}</span>
+            </div>
+            <div className="tt-ph-confirm-body">
+              <span className="tt-ph-file-kicker"><i></i> Confirm Coin Deduction</span>
+              <h3 id="tt-confirm-title">Are you sure you want to pay?</h3>
+              <p className="tt-ph-confirm-story">
+                <strong>{confirmStory.story.title}</strong> ({activeFile.label})
+              </p>
 
-      <p className="tt-video-note">
-        Each story draws its ingredients, routes, landmarks and cast from that town&apos;s DNA.
-        The character roster rotates, so every tale has a different little team.
-      </p>
+              <div className="tt-ph-ledger-box">
+                <div><span>Current Cocoa Coin Balance</span><strong>{balance} coins</strong></div>
+                <div><span>Episode Ticket Cost</span><strong className="is-cost">− {episodePrice} coins</strong></div>
+                <div className="is-total">
+                  <span>Balance After Payment</span>
+                  <strong>{balance - episodePrice} coins</strong>
+                </div>
+              </div>
 
+              <p className="tt-ph-confirm-note">
+                Includes <strong>90 days unlimited rewatch validity</strong>. Your VIP seat will be
+                prepared right after confirmation!
+              </p>
+
+              <div className="tt-ph-confirm-actions">
+                <button type="button" className="tt-ph-btn-watch" onClick={handleConfirmPayment}>
+                  Yes, Pay {episodePrice} Coins &amp; Reserve Seat →
+                </button>
+                <button type="button" className="tt-ph-btn-sec" onClick={() => setConfirmStory(null)}>
+                  Cancel
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+        </TownPlayhousePortal>
+      )}
+
+      {/* STEP 2: 15-Second Seat Preparation Screen — mounted via Portal */}
+      {prepStory && (
+        <TownPlayhousePortal>
+        <div className="tt-ph-modal-backdrop is-cinema">
+          <div className="tt-ph-seat-prep" role="dialog" aria-modal="true" aria-label="Preparing your seat">
+            <div className="tt-ph-prep-bg" aria-hidden="true">
+              <img src={prepStory.image} alt="" />
+            </div>
+            <div className="tt-ph-prep-inner">
+              <span className="tt-ph-prep-badge">🎟️ YOUR SEAT IS CONFIRMED · GET READY!</span>
+              <div className="tt-ph-prep-seat-pill">
+                SEAT <strong>{ticket.seat}</strong> · {ticket.row} · Ticket {ticket.code}
+              </div>
+
+              <h2>Show Starts In <em>{prepCountdown}s</em></h2>
+
+              <div className="tt-ph-prep-ring" aria-label={`${prepCountdown} seconds remaining`}>
+                <span>{prepCountdown}</span>
+              </div>
+
+              <p className="tt-ph-prep-msg">{prepMessage}</p>
+              <p className="tt-ph-prep-title">
+                Now presenting: <strong>{prepStory.title}</strong> ({prepStory.townName})
+              </p>
+
+              <div className="tt-ph-prep-bar" aria-hidden="true">
+                <span style={{ width: `${((15 - prepCountdown) / 15) * 100}%` }} />
+              </div>
+
+              <button type="button" className="tt-ph-btn-sec" onClick={startCinemaNow}>
+                Skip wait &amp; enter cinema now →
+              </button>
+            </div>
+          </div>
+        </div>
+        </TownPlayhousePortal>
+      )}
+
+      {/* STEP 3: Grand 99.5vh × 92vw Cinematic Reading Screen — mounted via Portal */}
       {activeStory && activeScene && (
-        <div className="tt-reader-backdrop" onClick={closeStory}>
+        <TownPlayhousePortal>
+        <div className="tt-reader-backdrop" onClick={() => setActiveStoryId(null)}>
           <section
-            className={`tt-reader ${imageOnly ? 'is-image-only' : ''}`}
+            className={`tt-reader tt-ph-cinema-92${imageOnly ? ' is-image-only' : ''}`}
             role="dialog"
             aria-modal="true"
             aria-labelledby="tt-reader-title"
-            onClick={(event) => event.stopPropagation()}
+            onClick={(e) => e.stopPropagation()}
           >
             <header className="tt-reader-toolbar">
               <div>
-                <span className="tt-reader-world">{STORY_WORLD.province.toUpperCase()} · YEAR {STORY_WORLD.confectionYear}</span>
+                <span className="tt-reader-world">
+                  {STORY_WORLD.province.toUpperCase()} · SEAT {ticket.seat}, {ticket.row.toUpperCase()} · {activeStory.categoryLabel.toUpperCase()}
+                </span>
                 <h2 id="tt-reader-title">{activeStory.title}</h2>
               </div>
               <div className="tt-reader-actions">
                 <button
                   type="button"
                   className={showDialogue ? 'is-active' : ''}
-                  aria-pressed={showDialogue}
-                  onClick={() => setShowDialogue((visible) => !visible)}
+                  onClick={() => setShowDialogue((v) => !v)}
                 >
-                  {showDialogue ? 'Hide dialogue' : 'Show dialogue'}
+                  {showDialogue ? 'Hide Dialogue' : 'Show Dialogue'}
                 </button>
                 <button
                   type="button"
-                  aria-pressed={imageOnly}
-                  onClick={() => setImageOnly((visible) => !visible)}
+                  className={imageOnly ? 'is-active' : ''}
+                  onClick={() => setImageOnly((v) => !v)}
                 >
-                  {imageOnly ? 'Show story text' : 'Image view'}
+                  {imageOnly ? 'Show Story' : 'Image Only'}
                 </button>
-                <button ref={closeButton} type="button" className="tt-reader-close" onClick={closeStory} aria-label="Close story">
-                  <span aria-hidden="true">×</span>
+                <button
+                  type="button"
+                  className="is-luckiest-green"
+                  onClick={() => setCinemaPaused(true)}
+                >
+                  ❚❚ Pause
+                </button>
+                <button
+                  type="button"
+                  className="tt-reader-close is-luckiest-red"
+                  ref={closeButton}
+                  onClick={() => {
+                    setCinemaPaused(false);
+                    setShowComplete(false);
+                    setActiveStoryId(null);
+                  }}
+                >
+                  Exit ✕
                 </button>
               </div>
             </header>
@@ -259,79 +520,114 @@ export default function ToffeeStories({ townId = null, initialFileId = STORY_FIL
             <div className={`tt-reader-stage ${activeScene.layout}`}>
               <div className="tt-reader-art">
                 <img src={activeScene.image} alt={activeScene.imageAlt} />
-                <span className="tt-reader-art-caption">{activeStory.townName} · {activeScene.number} / 14</span>
-                {imageOnly && showDialogue && (
-                  <div className="tt-reader-dialogue tt-reader-dialogue-overlay">
-                    {activeScene.dialogue.map((line) => (
-                      <p key={`${activeScene.number}-${line.speaker}`}>
-                        <b>{line.speaker}</b> {line.text}
-                      </p>
-                    ))}
-                  </div>
-                )}
               </div>
-
               {!imageOnly && (
-                <article className="tt-reader-copy" key={`${activeStory.id}-${activeScene.number}`}>
-                  <div className="tt-reader-scene-meta">
-                    <span>SCENE {String(activeScene.number).padStart(2, '0')}</span>
-                    <span>{activeStory.categoryLabel}</span>
-                  </div>
+                <div className="tt-reader-copy">
+                  <span className="tt-story-episode">
+                    SCENE {activeScene.number} OF {activeStory.scenes.length}
+                  </span>
                   <h3>{activeScene.title}</h3>
                   <p>{activeScene.text}</p>
                   {showDialogue && (
-                    <div className="tt-reader-dialogue" aria-label="Character dialogue">
-                      {activeScene.dialogue.map((line) => (
-                        <div className="tt-reader-speech" key={`${activeScene.number}-${line.speaker}`}>
+                    <div className="tt-reader-dialogue">
+                      {activeScene.dialogue.map((line, i) => (
+                        <div className="tt-reader-speech" key={i}>
                           <CharacterAvatar name={line.speaker} />
-                          <p><b>{line.speaker}</b>{line.text}</p>
+                          <p>
+                            <b>{line.speaker}</b>
+                            {line.text}
+                          </p>
                         </div>
                       ))}
                     </div>
                   )}
-                  <div className="tt-reader-cast" aria-label="Story characters">
-                    {activeScene.participants.map((character) => (
-                      <span key={character.name}>{character.name}</span>
-                    ))}
-                  </div>
-                </article>
+                </div>
               )}
             </div>
 
-            {!imageOnly && (
-              <footer className="tt-reader-footer">
-                <span className="tt-reader-progress" aria-live="polite">
-                  {String(activeScene.number).padStart(2, '0')} <i>/</i> 14 scenes
-                </span>
-                <div className="tt-reader-dots" aria-label={`Scene ${activeScene.number} of 14`}>
-                  {activeStory.scenes.map((scene, index) => (
-                    <button
-                      type="button"
-                      key={scene.number}
-                      aria-label={`Go to scene ${scene.number}`}
-                      aria-current={index === sceneIndex ? 'step' : undefined}
-                      className={index === sceneIndex ? 'is-active' : ''}
-                      onClick={() => setSceneIndex(index)}
-                    />
-                  ))}
-                </div>
-                <div className="tt-reader-pagination">
-                  <button type="button" disabled={sceneIndex === 0} onClick={() => setSceneIndex((current) => current - 1)}>
-                    ← Previous
-                  </button>
+            <footer className="tt-reader-footer">
+              <span className="tt-reader-progress">
+                Scene {activeScene.number} / {activeStory.scenes.length}
+              </span>
+              <div className="tt-reader-dots" role="tablist" aria-label="Jump to scene">
+                {activeStory.scenes.map((scene, i) => (
                   <button
+                    key={scene.number}
                     type="button"
-                    disabled={sceneIndex === activeStory.scenes.length - 1}
-                    onClick={() => setSceneIndex((current) => Math.min(current + 1, activeStory.scenes.length - 1))}
-                  >
-                    Next scene →
-                  </button>
-                </div>
-              </footer>
-            )}
+                    aria-label={`Scene ${scene.number}`}
+                    className={i === sceneIndex ? 'is-active' : ''}
+                    onClick={() => setSceneIndex(i)}
+                  />
+                ))}
+              </div>
+              <div className="tt-reader-pagination">
+                <button
+                  type="button"
+                  disabled={sceneIndex === 0}
+                  onClick={() => setSceneIndex((c) => Math.max(c - 1, 0))}
+                >
+                  ← Back
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (sceneIndex === activeStory.scenes.length - 1) {
+                      setShowComplete(true);
+                    } else {
+                      setSceneIndex((c) => Math.min(c + 1, activeStory.scenes.length - 1));
+                    }
+                  }}
+                >
+                  {sceneIndex === activeStory.scenes.length - 1 ? 'Finish & Rewards ★' : 'Next Scene →'}
+                </button>
+              </div>
+            </footer>
           </section>
         </div>
+        </TownPlayhousePortal>
       )}
+
+      {/* Shared 85×85 Pause Card for Town Airwaves */}
+      {cinemaPaused && activeStory && (
+        <PauseCardModal
+          title={activeStory.title}
+          subtitle="Your Balcony VIP seat is held warm while you step away. Resume right at this scene or save your progress and exit."
+          progressLabel={`Scene ${sceneIndex + 1} of ${activeStory.scenes.length}`}
+          progressPercent={Math.round(((sceneIndex + 1) / activeStory.scenes.length) * 100)}
+          detailLine={`Seat ${ticket.seat}, ${ticket.row} · Ticket ${ticket.code}`}
+          onResume={() => setCinemaPaused(false)}
+          onSaveAndExit={() => {
+            setCinemaPaused(false);
+            setActiveStoryId(null);
+          }}
+        />
+      )}
+
+      {/* Shared Completion + LP + 5-Star Feedback Modal */}
+      {showComplete && activeStory && (
+        <div className="tt-pause-backdrop" onClick={() => { setShowComplete(false); setActiveStoryId(null); }}>
+          <div style={{ width: 'min(820px, 94vw)' }} onClick={(e) => e.stopPropagation()}>
+            <ShowFeedbackCard
+              itemId={activeStory.id}
+              itemTitle={activeStory.title}
+              endingTitle="CURTAIN CALL · SHOW COMPLETE!"
+              endingSummary={`Splendid! You finished all ${activeStory.scenes.length} scenes of this ${activeStory.townName} episode from Seat ${ticket.seat}.`}
+              accentColor="#16a34a"
+              lpEarned={100}
+              rewardCard={`${activeStory.townName} Airwaves Card`}
+              treat="Sea-Salt Caramel Truffle"
+              closeLabel="Return to Playhouse"
+              onClose={() => {
+                setShowComplete(false);
+                setActiveStoryId(null);
+              }}
+            />
+          </div>
+        </div>
+      )}
+      <div style={{ maxWidth: 1280, margin: '36px auto 0', padding: '0 clamp(18px, 4vw, 36px)' }}>
+        <ProductShowcaseBand product="airwaves" />
+      </div>
     </section>
   );
 }

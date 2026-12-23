@@ -1,0 +1,27 @@
+rules_version = '2';
+
+// Scoped strictly under `toffeetowns/` inside GraphInside's shared Storage bucket.
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Public read-only story, town, and treasury media (uploaded by admin/pipeline)
+    match /toffeetowns/public/{allPaths=**} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Citizen Passport avatars: owner can upload/read JPG/PNG/WebP under 2 MB
+    match /toffeetowns/avatars/{userId}/{fileName} {
+      allow read: if true;
+      allow write: if request.auth != null
+        && request.auth.uid == userId
+        && request.resource.size < 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+
+    // Default deny for everything else under toffeetowns/
+    match /toffeetowns/{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
+

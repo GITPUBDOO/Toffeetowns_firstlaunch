@@ -7,6 +7,7 @@ import { COCOA_PRODUCTS } from '@/content/cocoa-products';
 import CharacterAvatar from '@/components/home/CharacterAvatar';
 import ShareLinkButton from '@/components/home/ShareLinkButton';
 import { useCoinStore } from '@/store/useCoinStore';
+import { MediaExpandButton, MediaImage } from '@/components/MediaViewer';
 
 export default function TownMoments({ townId = null, initialHour = null }) {
   const [momentHour, setMomentHour] = useState(initialHour ?? 0);
@@ -106,7 +107,13 @@ export default function TownMoments({ townId = null, initialHour = null }) {
               aria-label={`${isUnlocked(featuredMoment) ? 'Open' : `Unlock for ${ticketPrice} Cocoa Coins`} ${featuredMoment.title} at ${featuredMoment.place}, ${featuredMoment.townName}`}
             >
               <span className="tt-moment-feature-art" aria-hidden="true">
-                <img src={featuredMoment.image} alt="" loading="lazy" decoding="async" />
+                <MediaImage
+                  src={featuredMoment.image}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                  placeholderTitle={`${featuredMoment.townName} moment art is being prepared`}
+                />
                 <span className="tt-flip-flap" aria-hidden="true"></span>
                 <span className="tt-moment-feature-hour">
                   <time dateTime={`${String(featuredMoment.hour).padStart(2, '0')}:00`}>
@@ -143,7 +150,13 @@ export default function TownMoments({ townId = null, initialHour = null }) {
                   aria-label={`Feature ${moment.title} at ${moment.place}, ${moment.townName}`}
                 >
                   <span className="tt-moment-pick-art" aria-hidden="true">
-                    <img src={moment.image} alt="" loading="lazy" decoding="async" />
+                    <MediaImage
+                      src={moment.image}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      placeholderTitle={`${moment.townName} moment art is being prepared`}
+                    />
                     <span className="tt-flip-flap" aria-hidden="true"></span>
                     <time
                       className="tt-moment-pick-hour"
@@ -189,7 +202,17 @@ export default function TownMoments({ townId = null, initialHour = null }) {
         {activeMoment && (
           <article className="tt-moment-detail">
             <div className="tt-moment-detail-art">
-              <img src={activeMoment.image} alt={activeMoment.imageAlt} />
+              <MediaImage
+                src={activeMoment.image}
+                alt={activeMoment.imageAlt}
+                placeholderTitle={`${activeMoment.townName} moment art is being prepared`}
+              />
+              <MediaExpandButton
+                src={activeMoment.image}
+                alt={activeMoment.imageAlt}
+                label={`${activeMoment.townName} · ${activeMoment.place}`}
+                className="tt-moment-art-expand"
+              />
               <span>{String(activeMoment.hour).padStart(2, '0')}:00 · {activeMoment.townName}</span>
             </div>
             <div className="tt-moment-detail-copy">

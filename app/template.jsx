@@ -1,8 +1,8 @@
 'use client';
-/* Every route change is a curtain: the house ink covers the
-   screen for a heartbeat, the mark glows, then the curtain
-   lifts and the new page rises from below. Reduced motion
-   simply gets the page. */
+/* Every route change gets a quick, theme-aware storybook curtain:
+   Chocolate flashes warm cocoa & caramel; Greenlight flashes deep
+   forest & gold. Short enough (~420ms) that young readers stay in
+   the flow, and instant for reduced-motion visitors. */
 import { useEffect, useState } from 'react';
 
 export default function Template({ children }) {
@@ -15,16 +15,23 @@ export default function Template({ children }) {
       setEnter(true);
       return;
     }
-    const t1 = setTimeout(() => setEnter(true), 80);
-    const t2 = setTimeout(() => setVeil(false), 1250);
-    return () => { clearTimeout(t1); clearTimeout(t2); };
+    const t1 = setTimeout(() => setEnter(true), 40);
+    const t2 = setTimeout(() => setVeil(false), 520);
+    return () => {
+      clearTimeout(t1);
+      clearTimeout(t2);
+    };
   }, []);
 
   return (
     <>
       {veil && (
         <div className="route-veil" aria-hidden="true">
-          <span className="rv-mark">Greenlight</span>
+          <div className="rv-inner">
+            <span className="rv-spark">✦</span>
+            <span className="rv-mark">toffeetowns.fun</span>
+            <span className="rv-sub">Little towns · Big stories</span>
+          </div>
         </div>
       )}
       <div className={'route-enter' + (enter ? ' go' : '')}>{children}</div>

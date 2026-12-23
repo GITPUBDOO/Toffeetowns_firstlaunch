@@ -2,8 +2,8 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 
-const STARTING_BALANCE = 200;
-const MINIMUM_RECHARGE = 500;
+const STARTING_BALANCE = process.env.NODE_ENV === 'development' ? 200 : 0;
+const MINIMUM_RECHARGE = 200;
 
 export const useCoinStore = create(
   persist(
@@ -42,6 +42,13 @@ export const useCoinStore = create(
             { id: `recharge-${Date.now()}`, kind: 'recharge', amount, label, at: Date.now() },
             ...current.transactions,
           ].slice(0, 40),
+        }));
+        return { ok: true };
+      },
+      revokeUnlock(key) {
+        if (process.env.NODE_ENV !== 'development') return { ok: false };
+        set((current) => ({
+          unlocked: current.unlocked.filter((k) => k !== key),
         }));
         return { ok: true };
       },

@@ -1,19 +1,20 @@
-import Link from 'next/link';
+'use client';
 
-export default function TownPageHero({ eyebrow, title, accent, description, image, access = 'public', backHref = '/', backLabel = 'Back to the town square' }) {
+/* Full-bleed immersive page hero: edge-to-edge storybook art with a
+   smooth left-side scrim so the title and 3–4 grounded Traveller lines
+   sit cleanly over the scene with zero cramped boxes or clipping. */
+export default function TownPageHero({ eyebrow, title, accent, description, image }) {
   return (
-    <header className="tt-page-hero">
-      {image ? <img className="tt-page-hero-image" src={image} alt="" aria-hidden="true" /> : null}
-      <div className="tt-page-hero-copy">
-        <Link className="tt-page-back" href={backHref}>← {backLabel}</Link>
-        <span className={`tt-access-badge ${access === 'private' ? 'is-private' : 'is-public'}`}>
-          {access === 'private' ? 'PRIVATE · DEVELOPER PREVIEW' : 'PUBLIC · OPEN TO EVERYONE'}
-        </span>
-        <span className="tt-kicker"><i></i> {eyebrow}</span>
-        <h1>{title} <em>{accent}</em></h1>
+    <section className="tt-imm-hero">
+      <img className="tt-imm-hero-img" src={image} alt={`${title} ${accent || ''}`.trim()} />
+      <div className="tt-imm-hero-scrim" aria-hidden="true" />
+      <div className="tt-imm-hero-inner">
+        <span className="tt-imm-hero-kicker"><i></i> {eyebrow}</span>
+        <h1>
+          {title} <em>{accent}</em>
+        </h1>
         <p>{description}</p>
       </div>
-      <span className="tt-page-hero-seal" aria-hidden="true">✦</span>
-    </header>
+    </section>
   );
 }

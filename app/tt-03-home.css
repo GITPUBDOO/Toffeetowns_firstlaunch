@@ -1,0 +1,664 @@
+/* ============================================================
+   GRANDER HERO HEIGHT + ZIG-ZAG COLORFUL ROWS + TRAVELLER'S TALK
+   ============================================================ */
+.tt-imm-hero {
+  min-height: clamp(490px, 64vh, 660px) !important;
+}
+.tt-ph-row-group {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Zig-zag alternation + Chocolate palette rotation */
+.tt-ph-story-row {
+  border-color: var(--ph-accent, #f0c64d) !important;
+  border-left: 7px solid var(--ph-accent, #e6534a) !important;
+}
+.tt-ph-story-row.is-flip {
+  grid-template-columns: minmax(240px, 0.65fr) minmax(0, 1.35fr) !important;
+  border-left: 2px solid var(--ph-accent, #4d76c8) !important;
+  border-right: 7px solid var(--ph-accent, #4d76c8) !important;
+}
+.tt-ph-story-row.is-flip .tt-ph-story-poster { order: 1; }
+.tt-ph-story-row.is-flip .tt-ph-story-info { order: 2; }
+.tt-ph-story-row .tt-ph-synopsis-box {
+  border-left-color: var(--ph-accent, #e9823b) !important;
+}
+.tt-ph-story-row .tt-ph-btn-watch {
+  background: var(--ph-accent, #e6534a) !important;
+}
+@media (max-width: 860px) {
+  .tt-ph-story-row.is-flip {
+    grid-template-columns: 1fr !important;
+  }
+  .tt-ph-story-row.is-flip .tt-ph-story-poster,
+  .tt-ph-story-row.is-flip .tt-ph-story-info {
+    order: initial;
+  }
+}
+
+/* Compact Traveller's Talk Quote Palettes */
+.tt-talk-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.tt-talk-card {
+  position: relative;
+  padding: 16px 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fffdf8, #fff3df);
+  border: 2px solid color-mix(in srgb, var(--talk-accent, #e6534a) 45%, transparent);
+  border-top: 5px solid var(--talk-accent, #e6534a);
+  color: #3a2118;
+  box-shadow: 0 10px 24px rgba(58, 33, 24, 0.14);
+  transition: transform 0.25s ease;
+}
+.tt-talk-card:hover { transform: translateY(-3px); }
+.tt-talk-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--talk-accent, #e6534a);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.tt-talk-card blockquote {
+  font-family: 'Josefin Sans', var(--sans), sans-serif;
+  font-size: 15px;
+  line-height: 1.52;
+  color: #3a2118;
+}
+.tt-hl-yellow {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #fde68a;
+  color: #4f2e00;
+  font-weight: 700;
+}
+.tt-hl-green {
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: #bbf7d0;
+  color: #0b4a26;
+  font-weight: 700;
+}
+.tt-talk-card footer {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed rgba(80, 50, 41, 0.18);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+}
+.tt-talk-card footer strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--talk-accent, #e6534a);
+}
+.tt-talk-card footer small {
+  font-size: 11px;
+  color: #6c4f41;
+}
+body[data-tt-theme="greenlight"] .tt-talk-card {
+  background: rgba(14, 34, 26, 0.94);
+  color: #f7f4ec;
+}
+body[data-tt-theme="greenlight"] .tt-talk-card blockquote { color: #f7f4ec; }
+body[data-tt-theme="greenlight"] .tt-talk-card footer small { color: rgba(233, 207, 150, 0.78); }
+@media (max-width: 720px) {
+  .tt-talk-row { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   BRAND-NEW SUNLIT CHOCOLATE HOME DASHBOARD (ChocolateHome.jsx)
+   Warm cream (#fff8ed), crisp white cards, red/blue/orange/gold/mint
+   accents — 100% distinct from the dark-emerald GreenlightWorld.
+   ============================================================ */
+.ch-home {
+  background:
+    radial-gradient(circle at 8% 22%, rgba(255, 210, 77, 0.2), transparent 28rem),
+    radial-gradient(circle at 92% 48%, rgba(77, 118, 200, 0.12), transparent 30rem),
+    #fff8ed;
+  color: #3a2118;
+  padding-bottom: 72px;
+}
+.ch-hero {
+  position: relative;
+  min-height: clamp(500px, 68vh, 660px);
+  margin-top: 72px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background: #2d1810;
+}
+.ch-hero-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+}
+.ch-hero-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(32, 16, 10, 0.88) 0%,
+    rgba(38, 20, 12, 0.68) 44%,
+    rgba(38, 20, 12, 0.16) 76%,
+    rgba(38, 20, 12, 0.04) 100%
+  );
+  pointer-events: none;
+}
+.ch-hero-inner {
+  position: relative;
+  z-index: 2;
+  max-width: 680px;
+  padding: clamp(36px, 5vw, 72px) clamp(20px, 5vw, 68px);
+  color: #fffaf2;
+  animation: ttSoftRise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.ch-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(230, 83, 74, 0.9);
+  border: 1px solid rgba(255, 210, 77, 0.5);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.ch-hero-kicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffd24d;
+}
+.ch-hero-inner h1 {
+  margin-top: 16px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(2.8rem, 5.8vw, 4.7rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #fffdf8;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
+}
+.ch-hero-inner h1 em {
+  color: #ffd24d;
+  font-style: normal;
+}
+.ch-hero-inner p {
+  margin-top: 16px;
+  font-family: 'Josefin Sans', var(--sans), sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 248, 236, 0.94);
+  max-width: 52ch;
+}
+.ch-hero-pills {
+  margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.ch-pill-btn {
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  color: #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.ch-pill-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3); }
+.ch-pill-btn.is-red { background: #e6534a; }
+.ch-pill-btn.is-gold { background: #e0a81e; color: #3a2118; }
+.ch-pill-btn.is-blue { background: #4d76c8; }
+.ch-pill-btn.is-green { background: #1f9d63; }
+
+.ch-container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 clamp(18px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  gap: 54px;
+}
+.ch-top-talk {
+  margin-top: -28px;
+  position: relative;
+  z-index: 5;
+}
+.ch-section { display: flex; flex-direction: column; gap: 24px; }
+.ch-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+}
+.ch-sec-tag {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #ffecc9;
+  color: #b55414;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ch-sec-head h2 {
+  margin-top: 8px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(2rem, 3.8vw, 3rem);
+  font-weight: 400;
+  color: #3a2118;
+  line-height: 1.05;
+}
+.ch-sec-head h2 em { color: #d9483e; font-style: normal; }
+.ch-sec-head p {
+  margin-top: 6px;
+  max-width: 60ch;
+  font-family: 'Josefin Sans', var(--sans), sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #5b4339;
+}
+.ch-sec-cta {
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #3a2118;
+  color: #ffd24d;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: transform 0.2s ease;
+}
+.ch-sec-cta:hover { transform: translateY(-2px); }
+
+/* 3-Column Colorful Dashboard Grid */
+.ch-dash-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.ch-dash-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 22px;
+  background: #fff;
+  border: 2px solid rgba(80, 50, 41, 0.1);
+  border-top: 6px solid var(--ch-c, #e6534a);
+  color: #3a2118;
+  text-decoration: none;
+  box-shadow: 0 12px 28px rgba(80, 50, 41, 0.08);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease, border-color 0.25s ease;
+}
+.ch-dash-card:hover {
+  transform: translateY(-7px);
+  border-color: var(--ch-c, #e6534a);
+  box-shadow: 0 22px 42px rgba(80, 50, 41, 0.15);
+}
+.ch-dash-media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #f5e8d4;
+}
+.ch-dash-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.ch-dash-media img.is-portrait { object-position: center 18%; }
+.ch-dash-card:hover .ch-dash-media img { transform: scale(1.06); }
+.ch-dash-badge {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(58, 33, 24, 0.9);
+  color: #ffd24d;
+  font-size: 11px;
+  font-weight: 700;
+}
+.ch-dash-badge s { opacity: 0.65; margin-right: 4px; }
+.ch-dash-body {
+  padding: 14px 6px 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.ch-dash-scope {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ch-c, #e6534a);
+}
+.ch-dash-body h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: #3a2118;
+  line-height: 1.08;
+}
+.ch-dash-body p {
+  font-family: 'Josefin Sans', var(--sans), sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  color: #5b4339;
+}
+.ch-dash-go {
+  margin-top: auto;
+  padding-top: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ch-c, #e6534a);
+}
+
+/* Caramel Cove Polaroid Postcards */
+.ch-postcard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.ch-postcard {
+  padding: 10px 10px 16px;
+  border-radius: 18px;
+  background: #fff;
+  border: 2px solid rgba(80, 50, 41, 0.1);
+  border-bottom: 5px solid var(--ch-c, #e9823b);
+  box-shadow: 0 10px 24px rgba(80, 50, 41, 0.08);
+  transition: transform 0.28s ease;
+}
+.ch-postcard:hover { transform: translateY(-5px) rotate(-0.5deg); }
+.ch-postcard-img {
+  aspect-ratio: 3 / 2;
+  border-radius: 12px;
+  overflow: hidden;
+}
+.ch-postcard-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.ch-postcard figcaption {
+  padding: 12px 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ch-postcard figcaption strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: #3a2118;
+}
+.ch-postcard figcaption span {
+  font-size: 13px;
+  line-height: 1.45;
+  color: #63473a;
+}
+
+/* Commonwealth Closing Banner */
+.ch-commonwealth-banner {
+  padding: clamp(24px, 3.6vw, 40px);
+  border-radius: 26px;
+  background: linear-gradient(135deg, #fffdf8, #ffefd3);
+  border: 2px solid rgba(240, 198, 77, 0.55);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ch-commonwealth-banner h2 {
+  margin-top: 8px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  font-weight: 400;
+  color: #3a2118;
+}
+.ch-commonwealth-banner h2 em { color: #1f9d63; font-style: normal; }
+.ch-commonwealth-banner p {
+  margin-top: 6px;
+  max-width: 66ch;
+  font-size: 16px;
+  color: #5b4339;
+}
+.ch-cw-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ch-cw-chip {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid rgba(80, 50, 41, 0.14);
+  font-size: 12px;
+  font-weight: 700;
+  color: #6c4f41;
+}
+.ch-cw-chip.is-live {
+  background: #16a34a;
+  border-color: #16a34a;
+  color: #fff;
+}
+
+@media (max-width: 980px) {
+  .ch-dash-grid,
+  .ch-postcard-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .ch-dash-grid,
+  .ch-postcard-grid {
+    grid-template-columns: 1fr;
+  }
+  .ch-top-talk { margin-top: 16px; }
+}
+
+/* ============================================================
+   SINGLE-STRIP TRAVELLER'S TALK (with Avatar) + SLEEK 70/30
+   ZIG-ZAG COMMONWEALTH TOWN CARDS
+   ============================================================ */
+.tt-talk-strip {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 16px 22px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fffdf8, #fff3df);
+  border: 2px solid color-mix(in srgb, var(--talk-accent, #e6534a) 40%, transparent);
+  border-left: 7px solid var(--talk-accent, #e6534a);
+  color: #3a2118;
+  box-shadow: 0 10px 24px rgba(58, 33, 24, 0.12);
+}
+.tt-talk-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--talk-accent, #e6534a);
+  box-shadow: 0 6px 16px rgba(58, 33, 24, 0.2);
+  background: #f5e5cc;
+  flex-shrink: 0;
+}
+.tt-talk-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+  pointer-events: none;
+}
+.tt-talk-strip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 6px;
+}
+.tt-talk-strip-meta .tt-talk-badge {
+  margin-bottom: 0;
+}
+.tt-talk-strip-meta strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--talk-accent, #e6534a);
+}
+.tt-talk-strip-meta small {
+  font-size: 12px;
+  color: #6c4f41;
+}
+.tt-talk-strip blockquote {
+  font-family: 'Josefin Sans', var(--sans), sans-serif;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: #3a2118;
+}
+.gw-anecdote-talk {
+  max-width: 1280px;
+  margin: 0 auto 24px;
+}
+body[data-tt-theme="greenlight"] .tt-talk-strip {
+  background: rgba(14, 34, 26, 0.94);
+  color: #f7f4ec;
+}
+body[data-tt-theme="greenlight"] .tt-talk-strip blockquote { color: #f7f4ec; }
+body[data-tt-theme="greenlight"] .tt-talk-strip-meta small { color: rgba(233, 207, 150, 0.78); }
+
+/* Sleek 70% / 30% Zig-Zag Commonwealth Town Showcase */
+.ch-cw-zigzag {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.ch-cw-row {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(240px, 3fr);
+  gap: 0;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fff;
+  border: 2px solid color-mix(in srgb, var(--cw-c, #e6534a) 35%, transparent);
+  box-shadow: 0 12px 30px rgba(80, 50, 41, 0.1);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+.ch-cw-row:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px rgba(80, 50, 41, 0.16);
+}
+.ch-cw-row.is-flip {
+  grid-template-columns: minmax(240px, 3fr) minmax(0, 7fr);
+}
+.ch-cw-row.is-flip .ch-cw-row-media { order: 2; }
+.ch-cw-row.is-flip .ch-cw-row-copy { order: 1; }
+.ch-cw-row-media {
+  position: relative;
+  height: auto;
+  background: transparent;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.ch-cw-row-media img {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.6s ease;
+}
+.ch-cw-row:hover .ch-cw-row-media img { transform: scale(1.04); }
+.ch-cw-row-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(24, 14, 10, 0.84);
+  color: #ffd24d;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.ch-cw-row-badge.is-live {
+  background: #16a34a;
+  color: #fff;
+}
+.ch-cw-row-copy {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+.ch-cw-row-copy small {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--cw-c, #e6534a);
+}
+.ch-cw-row-copy h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.45rem, 2.3vw, 1.9rem);
+  font-weight: 400;
+  color: #3a2118;
+  line-height: 1.05;
+}
+.ch-cw-row-copy p {
+  font-family: 'Josefin Sans', var(--sans), sans-serif;
+  font-size: 14.5px;
+  line-height: 1.5;
+  color: #5b4339;
+}
+.ch-cw-row-treat {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cw-c, #e6534a);
+}
+
+@media (max-width: 820px) {
+  .tt-talk-strip {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+  .ch-cw-row,
+  .ch-cw-row.is-flip {
+    grid-template-columns: 1fr;
+  }
+  .ch-cw-row.is-flip .ch-cw-row-media,
+  .ch-cw-row.is-flip .ch-cw-row-copy {
+    order: initial;
+  }
+  .ch-cw-row-media { height: auto; }
+}
+

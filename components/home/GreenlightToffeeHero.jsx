@@ -17,8 +17,8 @@ export default function GreenlightToffeeHero() {
       subtitleText="A vivid world of ten little towns, generous characters and curious stories. Wander through the images, choose an episode, and see where the next chapter leads."
       primaryLabel="Enter the Playhouse"
       primaryHref="/town-playhouse"
-      secondaryLabel="Visit the Town Center"
-      secondaryHref="/town-center"
+      secondaryLabel="Explore Anecdotes"
+      secondaryHref="/town-anecdotes"
       scrollTarget="/#tt-stories"
       photoSlides
     />

@@ -1,0 +1,654 @@
+/* ============================================================
+   TOFFEETOWNS · app/toffeetowns-storybook.css
+   Sunlit Chocolate-theme polish inspired by warm Pixar-storybook
+   UI: parchment Story Reader pane, chat-bubble dialogue, beaded
+   scene stepper, and sparkling Cocoa Coin Treasury pack cards.
+   ============================================================ */
+
+/* ---------- 1. TOWN TREASURY (SUNLIT CHOCOLATE) ---------- */
+.tt-tr-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 28px clamp(18px, 4vw, 48px) 84px;
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+.tt-tr-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: clamp(24px, 4vw, 52px);
+  align-items: center;
+  padding: clamp(22px, 3.5vw, 38px);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 86% 12%, rgba(240, 198, 77, 0.28), transparent 20rem),
+    radial-gradient(circle at 12% 90%, rgba(43, 183, 164, 0.14), transparent 22rem),
+    #fffdf7;
+  border: 2px solid rgba(114, 70, 42, 0.14);
+  box-shadow: 0 22px 54px rgba(80, 50, 41, 0.12);
+  color: #3a2118;
+}
+.tt-tr-chest-frame {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  border: 4px solid #fff;
+  box-shadow: 0 18px 36px rgba(80, 50, 41, 0.18);
+  background: #f5ebd8;
+}
+.tt-tr-chest-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tt-tr-chest-pill {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(15, 118, 99, 0.92);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+.tt-tr-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #0f8a73;
+}
+.tt-tr-kicker i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #f0b429;
+}
+.tt-tr-intro h2 {
+  margin-top: 10px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1;
+  color: #503229;
+}
+.tt-tr-intro h2 em {
+  color: #0f8a73;
+  font-style: normal;
+}
+.tt-tr-intro > p {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: #63473a;
+}
+.tt-tr-purse-chip {
+  margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #fff6df, #ffefc7);
+  border: 2px solid #f0c64d;
+}
+.tt-tr-coin-dot {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #ffd24d, #e99a1e);
+  color: #4f2c09;
+  font-size: 18px;
+  box-shadow: 0 4px 10px rgba(217, 132, 24, 0.35);
+}
+.tt-tr-purse-chip small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #7c5620;
+}
+.tt-tr-purse-chip strong {
+  display: block;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #3a2118;
+}
+.tt-tr-purse-link {
+  margin-left: auto;
+  padding: 9px 15px;
+  border-radius: 999px;
+  background: #e6534a;
+  color: #fff !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tt-tr-trust-row {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.tt-tr-trust-row span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fff6e8;
+  border: 1px solid rgba(80, 50, 41, 0.12);
+  font-size: 12px;
+  font-weight: 700;
+  color: #503229;
+}
+
+.tt-tr-packs-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+.tt-tr-packs-head h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(2rem, 3.8vw, 2.8rem);
+  font-weight: 400;
+  color: #3a2118;
+}
+.tt-tr-packs-head h2 em { color: #0f8a73; font-style: normal; }
+.tt-tr-packs-head p {
+  font-size: 16px;
+  color: #63473a;
+  max-width: 56ch;
+}
+.tt-tr-instant-badge {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fffdf8;
+  border: 1px solid rgba(80, 50, 41, 0.16);
+  font-size: 12px;
+  font-weight: 700;
+  color: #503229;
+}
+.tt-tr-packs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.tt-tr-pack {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 24px 22px 24px;
+  border-radius: 26px;
+  background: #fffdf8;
+  border: 2px solid rgba(114, 70, 42, 0.15);
+  box-shadow: 0 14px 34px rgba(80, 50, 41, 0.1);
+  color: #3a2118;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s;
+}
+.tt-tr-pack:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 22px 44px rgba(80, 50, 41, 0.16);
+}
+.tt-tr-pack.is-popular {
+  border-color: #14a085;
+  border-width: 3px;
+  background: linear-gradient(180deg, #f0fdf9, #fffdf8 45%);
+  box-shadow: 0 20px 46px rgba(15, 138, 115, 0.18);
+  transform: translateY(-6px);
+}
+.tt-tr-pack-badge {
+  position: absolute;
+  top: -13px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: #7c56b8;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.15);
+}
+.tt-tr-pack-badge.is-popular {
+  background: linear-gradient(135deg, #0fa589, #14b898);
+}
+.tt-tr-pack-img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fffdf8;
+  margin-bottom: 14px;
+}
+.tt-tr-pack-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.tt-tr-pack-coins {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  line-height: 1;
+  color: #503229;
+}
+.tt-tr-pack-unit {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #0f8a73;
+  margin-top: 2px;
+}
+.tt-tr-pack-name {
+  margin-top: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #78645a;
+}
+.tt-tr-pack-price {
+  margin: 14px 0 10px;
+  padding: 8px 20px;
+  border-radius: 14px;
+  background: #f8f1e4;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.tt-tr-pack-price span {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: #3a2118;
+}
+.tt-tr-pack-price s {
+  font-size: 14px;
+  color: #9e887a;
+}
+.tt-tr-pack-detail {
+  font-size: 14px;
+  color: #63473a;
+  line-height: 1.5;
+}
+.tt-tr-pack-perks {
+  list-style: none;
+  margin: 14px 0 18px;
+  padding: 12px 0 0;
+  border-top: 1px dashed rgba(80, 50, 41, 0.16);
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  color: #503229;
+}
+.tt-tr-pack-perks li span {
+  color: #0f8a73;
+  font-weight: 700;
+  margin-right: 4px;
+}
+.tt-tr-pack-btn {
+  margin-top: auto;
+  width: 100%;
+  min-height: 46px;
+  border-radius: 999px;
+  border: 2px solid #0f8a73;
+  background: #fff;
+  color: #0f8a73;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.tt-tr-pack-btn:hover:not(:disabled) {
+  background: #0f8a73;
+  color: #fff;
+}
+.tt-tr-pack-btn.is-popular {
+  background: linear-gradient(135deg, #0fa589, #0e826d);
+  border-color: #0e826d;
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(15, 138, 115, 0.28);
+}
+.tt-tr-pack-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.tt-tr-status {
+  margin-top: 18px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #e6f9f4;
+  border: 1px solid #0f8a73;
+  color: #0b5d4e;
+  font-weight: 700;
+  text-align: center;
+}
+.tt-tr-note {
+  margin-top: 16px;
+  text-align: center;
+  font-size: 13px;
+  color: #78645a;
+}
+
+.tt-tr-ledger {
+  padding: clamp(22px, 3vw, 34px);
+  border-radius: 26px;
+  background: #fffdf8;
+  border: 2px solid rgba(80, 50, 41, 0.14);
+  color: #3a2118;
+}
+.tt-tr-ledger-head h2 {
+  margin-top: 6px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  font-weight: 400;
+  color: #3a2118;
+}
+.tt-tr-ledger-head h2 em { color: #e6534a; font-style: normal; }
+.tt-tr-tx-list {
+  list-style: none;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tt-tr-tx {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff6e8;
+  font-size: 13px;
+}
+.tt-tr-tx-kind {
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+.tt-tr-tx-kind.is-credit { background: #d5f5ec; color: #0c705e; }
+.tt-tr-tx-kind.is-debit { background: #ffe2e0; color: #b9382e; }
+.tt-tr-tx strong.is-credit { color: #0c705e; }
+.tt-tr-tx strong.is-debit { color: #b9382e; }
+.tt-tr-empty {
+  margin-top: 14px;
+  font-size: 15px;
+  color: #78645a;
+}
+
+/* Greenlight-theme override so Treasury stays crisp in dark emerald too */
+body[data-tt-theme="greenlight"] .tt-tr-hero,
+body[data-tt-theme="greenlight"] .tt-tr-pack,
+body[data-tt-theme="greenlight"] .tt-tr-ledger {
+  background: rgba(14, 34, 26, 0.94);
+  border-color: rgba(233, 207, 150, 0.2);
+  color: #f7f4ec;
+}
+body[data-tt-theme="greenlight"] .tt-tr-intro h2,
+body[data-tt-theme="greenlight"] .tt-tr-packs-head h2,
+body[data-tt-theme="greenlight"] .tt-tr-ledger-head h2,
+body[data-tt-theme="greenlight"] .tt-tr-pack-coins,
+body[data-tt-theme="greenlight"] .tt-tr-pack-price span { color: #f7f4ec; }
+body[data-tt-theme="greenlight"] .tt-tr-intro > p,
+body[data-tt-theme="greenlight"] .tt-tr-packs-head p,
+body[data-tt-theme="greenlight"] .tt-tr-pack-detail,
+body[data-tt-theme="greenlight"] .tt-tr-pack-perks { color: rgba(240, 234, 217, 0.85); }
+body[data-tt-theme="greenlight"] .tt-tr-pack-price,
+body[data-tt-theme="greenlight"] .tt-tr-tx { background: rgba(255, 255, 255, 0.06); }
+
+/* ---------- 2. SUNLIT PARCHMENT STORY READING PANE (Chocolate theme) ---------- */
+body[data-tt-theme="chocolate"] .tt-reader-backdrop {
+  background: rgba(58, 33, 24, 0.62);
+  backdrop-filter: blur(8px);
+}
+body[data-tt-theme="chocolate"] .tt-reader {
+  background: linear-gradient(145deg, #fffcf5, #fff3dc);
+  border: 3px solid #f0c64d;
+  border-radius: 28px;
+  color: #3a2118;
+  box-shadow: 0 32px 80px rgba(58, 33, 24, 0.34);
+}
+body[data-tt-theme="chocolate"] .tt-reader-toolbar {
+  background: #fff9ec;
+  border-bottom: 2px dashed rgba(217, 154, 43, 0.35);
+}
+body[data-tt-theme="chocolate"] .tt-reader-world { color: #c46a19; }
+body[data-tt-theme="chocolate"] .tt-reader-toolbar h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-weight: 400;
+  color: #3a2118;
+}
+body[data-tt-theme="chocolate"] .tt-reader-actions button {
+  background: #fff;
+  border: 1.5px solid rgba(80, 50, 41, 0.18);
+  color: #503229;
+  border-radius: 999px;
+}
+body[data-tt-theme="chocolate"] .tt-reader-actions button:hover,
+body[data-tt-theme="chocolate"] .tt-reader-actions button.is-active {
+  background: #e6534a;
+  border-color: #e6534a;
+  color: #fff;
+}
+body[data-tt-theme="chocolate"] .tt-reader-art {
+  background: #fff3dc;
+}
+body[data-tt-theme="chocolate"] .tt-reader-art img {
+  border-radius: 20px;
+  border: 5px solid #fff;
+  box-shadow: 0 18px 38px rgba(80, 50, 41, 0.18);
+}
+body[data-tt-theme="chocolate"] .tt-reader-copy {
+  background: #fffdf8;
+  margin: 18px 22px 18px 6px;
+  border-radius: 22px;
+  border: 2px solid rgba(240, 198, 77, 0.48);
+  box-shadow: 0 12px 28px rgba(80, 50, 41, 0.08);
+  color: #3a2118;
+}
+body[data-tt-theme="chocolate"] .tt-reader-copy h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-weight: 400;
+  color: #4f2c1a;
+}
+body[data-tt-theme="chocolate"] .tt-reader-copy > p {
+  font-size: 16px;
+  line-height: 1.65;
+  color: #4f382d;
+}
+body[data-tt-theme="chocolate"] .tt-reader-speech p {
+  background: #fff6d9;
+  border: 1.5px solid #f0c64d;
+  color: #3a2118;
+  font-size: 14px;
+  border-radius: 16px 16px 16px 4px;
+}
+body[data-tt-theme="chocolate"] .tt-reader-speech p b {
+  color: #d9691e;
+}
+body[data-tt-theme="chocolate"] .tt-reader-footer {
+  background: #fff9ec;
+  border-top: 2px dashed rgba(217, 154, 43, 0.35);
+}
+body[data-tt-theme="chocolate"] .tt-reader-dots button.is-active {
+  background: #e99a1e;
+  box-shadow: 0 0 0 4px rgba(240, 198, 77, 0.35);
+}
+body[data-tt-theme="chocolate"] .tt-reader-pagination button {
+  background: linear-gradient(135deg, #f59e0b, #e67e22);
+  border: none;
+  color: #fff;
+  border-radius: 999px;
+  font-weight: 700;
+  padding: 0 18px;
+}
+body[data-tt-theme="chocolate"] .tt-reader-pagination button:disabled {
+  background: #e5d6c5;
+  color: #8c776b;
+}
+
+@media (max-width: 960px) {
+  .tt-tr-hero,
+  .tt-tr-packs-grid {
+    grid-template-columns: 1fr;
+  }
+  .tt-tr-pack.is-popular { transform: none; }
+  .tt-tr-tx {
+    grid-template-columns: 68px minmax(0, 1fr);
+  }
+  body[data-tt-theme="chocolate"] .tt-reader-copy {
+    margin: 12px;
+  }
+}
+
+
+/* ---------- FULL-BLEED CHOCOBROOK TREASURY BANNER ---------- */
+.tt-tr-banner {
+  position: relative;
+  min-height: clamp(390px, 46vw, 520px);
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  border: 3px solid rgba(240, 198, 77, 0.45);
+  box-shadow: 0 26px 64px rgba(58, 33, 24, 0.24);
+  background: #2b1812;
+}
+.tt-tr-banner-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: right center;
+  filter: brightness(0.96) saturate(1.06);
+  display: block;
+}
+.tt-tr-banner-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 15, 10, 0.88) 0%,
+    rgba(36, 20, 13, 0.72) 44%,
+    rgba(36, 20, 13, 0.18) 76%,
+    rgba(36, 20, 13, 0.04) 100%
+  );
+  pointer-events: none;
+}
+.tt-tr-banner-content {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  padding: clamp(28px, 5vw, 56px);
+  color: #fffaf2;
+}
+.tt-tr-banner-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(15, 138, 115, 0.82);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+}
+.tt-tr-banner-kicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ffd24d;
+}
+.tt-tr-banner-content h2 {
+  margin-top: 14px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(2.8rem, 5.4vw, 4.4rem);
+  font-weight: 400;
+  line-height: 0.98;
+  color: #fffdf8;
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+}
+.tt-tr-banner-content h2 em {
+  color: #ffd24d;
+  font-style: normal;
+}
+.tt-tr-banner-content > p {
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: rgba(255, 248, 236, 0.92);
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+.tt-tr-banner-content .tt-tr-purse-chip {
+  background: rgba(255, 250, 238, 0.95);
+  border-color: #ffd24d;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+.tt-tr-banner-trust {
+  margin-top: 18px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tt-tr-banner-trust span {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(6px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  font-size: 12px;
+  font-weight: 700;
+  color: #fffaf2;
+}
+body[data-tt-theme="greenlight"] .tt-tr-banner {
+  border-color: rgba(70, 214, 140, 0.45);
+}
+body[data-tt-theme="greenlight"] .tt-tr-banner-scrim {
+  background: linear-gradient(
+    90deg,
+    rgba(6, 22, 16, 0.92) 0%,
+    rgba(8, 28, 20, 0.74) 44%,
+    rgba(8, 28, 20, 0.18) 76%,
+    rgba(8, 28, 20, 0.04) 100%
+  );
+}
+@media (max-width: 760px) {
+  .tt-tr-banner { min-height: 440px; }
+  .tt-tr-banner-scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(28, 15, 10, 0.86) 0%,
+      rgba(28, 15, 10, 0.68) 65%,
+      rgba(28, 15, 10, 0.36) 100%
+    );
+  }
+}
+

@@ -9,6 +9,8 @@ import { useApp } from '@/store/useAppStore';
 import { useCart } from '@/store/useCartStore';
 import { useWish } from '@/store/useWishStore';
 import { useCoinStore } from '@/store/useCoinStore';
+import { useUserStore } from '@/store/useUserStore';
+import { onCitizenAuthChange } from '@/lib/firebase-auth';
 import { useUI } from '@/store/useUIStore';
 import Preloader from '@/components/Preloader';
 import Toasts from '@/components/Toasts';
@@ -17,21 +19,32 @@ import WishDrawer from '@/components/WishDrawer';
 import Lightbox from '@/components/Lightbox';
 import CommandPalette from '@/components/CommandPalette';
 import WayDots from '@/components/WayDots';
+import AntiCopyShield from '@/components/AntiCopyShield';
 import DuetOverlay from '@/components/DuetOverlay';
 import ProductCard from '@/components/ProductCard';
 import Concierge from '@/components/Concierge';
+import RegisterModal from '@/components/towns/RegisterModal';
+import { MediaViewerProvider } from '@/components/MediaViewer';
 
 export default function Providers({ children }) {
   const pathname = usePathname();
   const isStudio = pathname === '/studio';
   const [booted, setBooted] = useState(false);
 
-  /* hydrate persisted stores once, on the client */
+  /* hydrate persisted stores once, on the client + sync Firebase Auth session */
   useEffect(() => {
     useApp.persist.rehydrate();
     useCart.persist.rehydrate();
     useWish.persist.rehydrate();
     useCoinStore.persist.rehydrate();
+    useUserStore.persist.rehydrate();
+
+    const unsub = onCitizenAuthChange((fbUser) => {
+      if (fbUser) {
+        useUserStore.getState().setFirebaseUser(fbUser);
+      }
+    });
+    return () => unsub?.();
   }, []);
 
   /* preloader: once per session, home first visit */
@@ -84,8 +97,10 @@ export default function Providers({ children }) {
   }, [lock]);
 
   return (
+    <MediaViewerProvider>
     <>
       {!booted && <Preloader onDone={() => { sessionStorage.setItem('gl-booted', '1'); setBooted(true); }} />}
+      <AntiCopyShield />
       <WayDots />
       {children}
       <CartDrawer />
@@ -97,6 +112,8 @@ export default function Providers({ children }) {
       <Toasts />
       <div className="grain" />
       <Concierge />
+      <RegisterModal />
     </>
+    </MediaViewerProvider>
   );
 }

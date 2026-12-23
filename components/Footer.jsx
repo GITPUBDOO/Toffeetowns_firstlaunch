@@ -2,24 +2,83 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="tt-footer">
-      <div className="tt-footer-inner">
-        <div className="tt-footer-brand">
-          <Link className="tt-footer-wordmark" href="/">toffeetowns.fun</Link>
-          <p>Little towns. Big stories. Always another lovely corner to discover.</p>
+    <footer className="tt-grand-footer">
+      {/* Subtle Black & White Left Backdrop: Sheriff's Office */}
+      <div className="tt-gf-bg tt-gf-left" aria-hidden="true">
+        <img
+          src="/images/toffeetowns/caramel-cove/sheriff-office.webp"
+          alt=""
+          loading="lazy"
+          draggable={false}
+        />
+      </div>
+
+      {/* Subtle Black & White Right Backdrop: Mayor / Coastal Governess */}
+      <div className="tt-gf-bg tt-gf-right" aria-hidden="true">
+        <img
+          src="/images/caramel-cove/starcast/caramelia-salt.webp"
+          alt=""
+          loading="lazy"
+          draggable={false}
+        />
+      </div>
+
+      <div className="tt-gf-inner">
+        {/* Top Row: Brand + Official Badges + Sleek Nav Links */}
+        <div className="tt-gf-top">
+          <div className="tt-gf-brand">
+            <Link className="tt-gf-wordmark" href="/">toffeetowns.fun</Link>
+            <p>Little towns. Big stories. Grounded in the Commonwealth of ToffeeTowns.</p>
+          </div>
+
+          <nav className="tt-gf-links" aria-label="Footer navigation">
+            <Link href="/" className="is-c1">ChocoBrook</Link>
+            <Link href="/town-anecdotes" className="is-c2">Anecdotes</Link>
+            <Link href="/town-playhouse" className="is-c3">Playhouse</Link>
+            <Link href="/town-anecdotes" className="is-c4">Anecdotes</Link>
+            <Link href="/town-newspaper" className="is-c1">Newspaper</Link>
+            <Link href="/town-treasury" className="is-c2">Treasury</Link>
+            <Link href="/terms" className="is-c3">Terms</Link>
+            <Link href="/privacy" className="is-c4">Privacy</Link>
+          </nav>
         </div>
-        <nav className="tt-footer-links" aria-label="Footer">
-          <Link href="/town-playhouse">Town Playhouse</Link>
-          <Link href="/town-center">Town Center</Link>
-          <Link href="/town-newspaper">Town Newspaper</Link>
-          <Link href="/town-treasury">Cocoa Coin Treasury</Link>
-          {process.env.NODE_ENV === 'development' ? (
-            <Link className="tt-footer-studio" href="/studio">Private developer preview</Link>
-          ) : null}
-        </nav>
-        <div className="tt-footer-bottom">
-          <span>© {new Date().getFullYear()} toffeetowns.fun</span>
-          <span>A storybook world for curious minds.</span>
+
+        {/* Sleek Official Offices + Copyright Notice Row */}
+        <div className="tt-gf-mid">
+          <div className="tt-gf-office">
+            <span className="tt-gf-seal">🛡️</span>
+            <div>
+              <strong>Sheriff’s Office Notice</strong>
+              <small>Protecting all original town artwork &amp; residents.</small>
+            </div>
+          </div>
+
+          <div className="tt-gf-disclaimer">
+            <strong>Please Support Our Storymakers:</strong> All characters, illustrations,
+            stories, dialogues, audio, and designs on <b>toffeetowns.fun</b> are lovingly crafted
+            originals (all rights reserved). Please support us by not copying, downloading, or
+            redistributing—it helps us keep baking many more joyful stories for you in the days
+            to come! 💛
+          </div>
+
+          <div className="tt-gf-office is-right">
+            <span className="tt-gf-seal">🏛️</span>
+            <div>
+              <strong>Mayor’s Office · Caramel Cove</strong>
+              <small>Confection Year 801 · All Travellers Welcome.</small>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Line */}
+        <div className="tt-gf-bottom">
+          <span>© {new Date().getFullYear()} toffeetowns.fun · All Rights Reserved</span>
+          <span>
+            {process.env.NODE_ENV === 'development' ? (
+              <Link href="/studio" className="tt-gf-studio">Developer preview · </Link>
+            ) : null}
+            Crafted with cocoa &amp; curiosity.
+          </span>
         </div>
       </div>
     </footer>

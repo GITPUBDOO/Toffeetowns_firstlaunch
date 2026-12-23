@@ -1,0 +1,297 @@
+.tt-anecdote-archive {
+  display: grid;
+  gap: 20px;
+}
+
+.tt-anecdote-heading {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 24px;
+  padding: 5px 0 20px;
+  border-bottom: 1px solid var(--tt-frame);
+}
+
+.tt-anecdote-kicker {
+  color: var(--tt-caramel);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+.tt-anecdote-heading h3,
+.tt-anecdote-reading h3 {
+  margin-top: 9px;
+  color: var(--tt-ink);
+  font-family: var(--font-luckiest), "Luckiest Guy", cursive;
+  font-size: clamp(1.7rem, 3.4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.08;
+}
+
+.tt-anecdote-heading h3 em {
+  color: var(--tt-caramel);
+  font-style: normal;
+}
+
+.tt-anecdote-heading > div > p {
+  max-width: 64ch;
+  margin-top: 11px;
+  color: var(--tt-muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+
+.tt-anecdote-filter {
+  display: grid;
+  gap: 6px;
+  min-width: 190px;
+  padding: 9px 11px;
+  border: 1px solid var(--tt-frame);
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.tt-anecdote-filter span {
+  color: var(--tt-muted);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tt-anecdote-filter select {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--tt-ink);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.tt-anecdote-filter option { background: #351b14; color: #fffaf5; }
+
+.tt-anecdote-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 13px;
+}
+
+.tt-anecdote-card {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: clamp(16px, 2vw, 23px);
+  border: 1px solid rgba(89, 49, 28, 0.2);
+  border-left: 4px solid #d9905c;
+  border-radius: 3px 14px 3px 3px;
+  background:
+    linear-gradient(90deg, rgba(217, 144, 92, 0.08) 1px, transparent 1px) 25px 0 / 28px 100%,
+    #fff8eb;
+  color: #34231d;
+  box-shadow: 0 9px 24px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
+}
+
+.tt-anecdote-card:hover,
+.tt-anecdote-card:focus-within {
+  transform: translateY(-3px);
+  border-color: #bd6944;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+}
+
+.tt-anecdote-card-top,
+.tt-anecdote-card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tt-anecdote-index {
+  color: #bd6944;
+  font-family: var(--font-luckiest), "Luckiest Guy", cursive;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.tt-anecdote-category {
+  padding: 5px 8px;
+  border: 1px dashed rgba(139, 86, 54, 0.4);
+  border-radius: 2px 8px 2px 8px;
+  color: #83583e;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.tt-anecdote-town {
+  display: block;
+  margin-top: 15px;
+  color: #9c6040;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.tt-anecdote-card h4 {
+  margin-top: 7px;
+  color: #38241a;
+  font-family: var(--font-josefin), "Josefin Sans", sans-serif;
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tt-anecdote-excerpt {
+  flex: 1;
+  margin-top: 10px;
+  color: #624d42;
+  font-family: var(--font-josefin), "Josefin Sans", sans-serif;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tt-anecdote-card-bottom {
+  align-items: flex-end;
+  margin-top: 17px;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(139, 86, 54, 0.32);
+}
+
+.tt-anecdote-card-bottom > span {
+  color: #75594c;
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+.tt-anecdote-card-bottom b { display: block; color: #41271e; }
+
+.tt-anecdote-card-bottom button,
+.tt-anecdote-return {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid #bd6944;
+  border-radius: 3px 10px 3px 10px;
+  background: #bd6944;
+  color: #fffaf5;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 800;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.tt-anecdote-card-bottom button:hover,
+.tt-anecdote-return:hover {
+  transform: translateY(-2px);
+  background: #9f5034;
+}
+
+.tt-anecdote-pricing-note {
+  color: var(--tt-muted);
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.tt-anecdote-dialog {
+  position: relative;
+  width: min(720px, calc(100vw - 28px));
+  max-width: none;
+  max-height: min(780px, calc(100dvh - 28px));
+  padding: 0;
+  overflow: auto;
+  border: 1px solid rgba(189, 105, 68, 0.45);
+  border-radius: 4px 24px 4px 4px;
+  background: #fff8eb;
+  color: #34231d;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.42);
+}
+
+.tt-anecdote-dialog::backdrop {
+  background: rgba(18, 12, 9, 0.82);
+  backdrop-filter: blur(8px);
+}
+
+.tt-anecdote-reading { position: relative; padding: clamp(28px, 6vw, 58px); }
+.tt-anecdote-reading-mark { color: #bd6944; font-size: 22px; }
+.tt-anecdote-close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(139, 86, 54, 0.35);
+  border-radius: 50%;
+  color: #503229;
+  cursor: pointer;
+  font-size: 23px;
+}
+.tt-anecdote-reading h3 { max-width: 18ch; margin-top: 15px; }
+.tt-anecdote-reading-place { margin-top: 12px; color: #9c6040; font-size: 9px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; }
+.tt-anecdote-reading-story { margin-top: 23px; color: #594338; font-size: 14px; line-height: 1.9; white-space: pre-line; }
+.tt-anecdote-attribution { margin-top: 20px; padding-top: 13px; border-top: 1px dashed rgba(139, 86, 54, 0.32); color: #75594c; font-size: 10px; }
+.tt-anecdote-attribution b { color: #41271e; }
+.tt-anecdote-return { margin-top: 22px; }
+
+body[data-tt-theme="greenlight"] .tt-anecdote-card {
+  border-color: var(--line-strong);
+  border-left-color: var(--signal);
+  border-radius: 2px 18px 2px 2px;
+  background:
+    linear-gradient(90deg, rgba(66, 207, 139, 0.06) 1px, transparent 1px) 25px 0 / 28px 100%,
+    linear-gradient(145deg, rgba(20, 52, 40, 0.92), rgba(7, 25, 18, 0.98));
+  color: var(--ivory);
+}
+
+body[data-tt-theme="greenlight"] .tt-anecdote-card:hover,
+body[data-tt-theme="greenlight"] .tt-anecdote-card:focus-within { border-color: var(--signal); }
+body[data-tt-theme="greenlight"] .tt-anecdote-category { border-color: var(--line-strong); color: var(--ivory-dim); }
+body[data-tt-theme="greenlight"] .tt-anecdote-town,
+body[data-tt-theme="greenlight"] .tt-anecdote-index { color: var(--signal); }
+body[data-tt-theme="greenlight"] .tt-anecdote-card h4 { color: var(--ivory); }
+body[data-tt-theme="greenlight"] .tt-anecdote-excerpt,
+body[data-tt-theme="greenlight"] .tt-anecdote-card-bottom > span,
+body[data-tt-theme="greenlight"] .tt-anecdote-pricing-note { color: var(--ivory-dim); }
+body[data-tt-theme="greenlight"] .tt-anecdote-card-bottom b { color: var(--ivory); }
+body[data-tt-theme="greenlight"] .tt-anecdote-dialog { border-color: var(--line-strong); background: var(--bg-1); color: var(--ivory); }
+body[data-tt-theme="greenlight"] .tt-anecdote-reading h3 { color: var(--ivory); }
+body[data-tt-theme="greenlight"] .tt-anecdote-reading-place,
+body[data-tt-theme="greenlight"] .tt-anecdote-reading-mark { color: var(--signal); }
+body[data-tt-theme="greenlight"] .tt-anecdote-reading-story,
+body[data-tt-theme="greenlight"] .tt-anecdote-attribution { color: var(--ivory-dim); }
+body[data-tt-theme="greenlight"] .tt-anecdote-attribution b,
+body[data-tt-theme="greenlight"] .tt-anecdote-close { color: var(--ivory); }
+body[data-tt-theme="greenlight"] .tt-anecdote-close { border-color: var(--line-strong); }
+body[data-tt-theme="greenlight"] .tt-anecdote-filter select { color: var(--ivory); }
+
+.tt-anecdote-card button:focus-visible,
+.tt-anecdote-close:focus-visible,
+.tt-anecdote-return:focus-visible,
+.tt-anecdote-filter select:focus-visible {
+  outline: 3px solid var(--tt-caramel);
+  outline-offset: 3px;
+}
+
+@media (max-width: 860px) {
+  .tt-anecdote-heading { grid-template-columns: 1fr; align-items: start; }
+  .tt-anecdote-filter { width: min(100%, 360px); }
+}
+
+@media (max-width: 560px) {
+  .tt-anecdote-grid { grid-template-columns: 1fr; }
+  .tt-anecdote-card-bottom { align-items: flex-start; flex-direction: column; }
+  .tt-anecdote-card-bottom button { width: 100%; }
+  .tt-anecdote-reading { padding: 28px 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tt-anecdote-card,
+  .tt-anecdote-card-bottom button,
+  .tt-anecdote-return { transition: none; }
+}

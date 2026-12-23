@@ -15,11 +15,11 @@ export default function TownCenterPage({ searchParams }) {
   return (
     <TownDestination className="tt-center-page">
       <TownPageHero
-        eyebrow="Town Center"
-        title="The town"
-        accent="moments."
-        description="A fresh funny happening is waiting each hour. Browse and preview the ticker for free; stepping into a full moment costs 5 Cocoa Coins."
-        image={getTownMoment(2).image}
+        eyebrow="The Square · Welcome, Traveller"
+        title="The Town"
+        accent="Center."
+        description="Good day, Traveller! The brass clocktower just chimed and the market square is buzzing with trams, bakery carts, and smiling neighbours. Browse the live town clock below freely—whenever a curious happening catches your eye, step inside the full moment for 10 Cocoa Coins."
+        image="/images/toffeetowns/heroes/center-hero.jpg"
       />
       <TownMoments townId={townId} initialHour={initialHour} />
     </TownDestination>

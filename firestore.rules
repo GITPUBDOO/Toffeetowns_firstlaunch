@@ -1,0 +1,86 @@
+rules_version = '2';
+
+// Scoped strictly for the ToffeeTowns namespace inside GraphInside (graphinside-8b85f).
+// IMPORTANT: Before deploying to the shared GraphInside project, MERGE the
+// `match /apps/toffeetowns/...` block below into the project's existing rules
+// so sibling apps (`speederslane`, `graphinside-web`) are untouched!
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /apps/toffeetowns {
+
+      // Public read-only world catalog & daily content (written by Admin SDK / CMS)
+      match /towns/{docId} {
+        allow read: if true;
+        allow write: if false;
+      }
+      match /stories/{docId} {
+        allow read: if true;
+        allow write: if false;
+      }
+      match /anecdotes/{docId} {
+        allow read: if true;
+        allow write: if false;
+      }
+      match /puzzles/{docId} {
+        allow read: if true;
+        allow write: if false;
+      }
+      match /newspaper/{docId} {
+        allow read: if true;
+        allow write: if false;
+      }
+      match /stats/{docId} {
+        allow read: if true;
+        allow write: if false;
+      }
+
+      // Citizen profile: owner can read and update ONLY their own non-financial profile
+      match /users/{userId} {
+        allow read: if request.auth != null && request.auth.uid == userId;
+        allow create: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.uid == userId
+          && request.resource.data.role == 'citizen';
+        allow update: if request.auth != null
+          && request.auth.uid == userId
+          && request.resource.data.role == resource.data.role
+          && request.resource.data.uid == resource.data.uid;
+        allow delete: if false;
+
+        // Bookmarks & reading preferences: owner read/write
+        match /bookmarks/{bookmarkId} {
+          allow read, write: if request.auth != null && request.auth.uid == userId;
+        }
+
+        // FINANCIAL SECURITY: Client CANNOT modify balances, transactions, or paid unlocks!
+        // All coin credits/debits MUST run through server-side Admin SDK / Cloud Functions.
+        match /wallet/{docId} {
+          allow read: if request.auth != null && request.auth.uid == userId;
+          allow write: if false;
+        }
+        match /transactions/{txId} {
+          allow read: if request.auth != null && request.auth.uid == userId;
+          allow write: if false;
+        }
+        match /unlocks/{unlockId} {
+          allow read: if request.auth != null && request.auth.uid == userId;
+          allow write: if false;
+        }
+      }
+
+      // Public reviews / feedback (authenticated create only, immutable)
+      match /reviews/{reviewId} {
+        allow read: if true;
+        allow create: if request.auth != null
+          && request.resource.data.uid == request.auth.uid;
+        allow update, delete: if false;
+      }
+
+      // Default deny everything else inside apps/toffeetowns
+      match /{document=**} {
+        allow read, write: if false;
+      }
+    }
+  }
+}
+

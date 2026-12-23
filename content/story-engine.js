@@ -317,6 +317,8 @@ export function generateStory(townId, fileId) {
     visitor: visitor.name,
   };
 
+  const synopsisParas = buildRichSynopsis(file, town, partnerTown, localCast, visitor);
+
   return {
     id: `${file.id}-${town.id}`,
     townId,
@@ -326,7 +328,8 @@ export function generateStory(townId, fileId) {
     categoryLabel: file.label,
     title: file.titles[townId],
     tagline: file.tagline,
-    synopsis: `${file.tagline} Set in ${town.name}, Confection Year ${STORY_WORLD.confectionYear}, with a neighbourly delivery from ${partnerTown.name}.`,
+    synopsis: `${synopsisParas[0]} ${synopsisParas[1]}`,
+    synopsisParas,
     localCharacterCount,
     cast: localCast,
     guestCast: [visitor],
@@ -354,6 +357,37 @@ export function generateStory(townId, fileId) {
   };
 }
 
+function buildRichSynopsis(file, town, _partnerTown, localCast) {
+  const lead = localCast[0]?.name || 'a young scout';
+  const sidekick = localCast[1]?.name || 'a trusted friend';
+  const elder = localCast[2]?.name || 'the harbour clerk';
+
+  const byFile = {
+    gossip: [
+      `At ${town.landmark}, the morning bell rings with the wildest rumour in ${town.name}: everyone swears the town's ${town.ingredient} has vanished! Yet ${lead} and ${sidekick} spot a notice printed upside down.`,
+      `A curious trail of crumbs winds straight toward the ${town.transport}, while ${elder} guards a very suspicious basket. Who really started the whisper—and what happens when the truth rings out?`,
+    ],
+    politics: [
+      `Inside the crowded hall at ${town.landmark}, one tiny ink blot turns a simple rule into ${town.name}'s funniest council debate! ${lead} brings a tidy list while ${sidekick} waves a bold hand-drawn chart.`,
+      `${elder} throws the brass ledger wide open as both sides argue over the next share of ${town.treat}. Can stubborn neighbours agree before sundown—or will one surprise vote steal the show?`,
+    ],
+    trade: [
+      `A sealed slip lands at ${town.landmark} demanding three barrels of ${town.ingredient}—addressed simply to “wherever the smell is nicest.” ${lead} checks the wax seal while ${sidekick} laughs at a crooked arrow.`,
+      `Even weirder, ${elder} discovers the recipe card and dock ledger completely disagree about where the shipment belongs! Will the cargo reach the right ovens—or hide a pastry surprise inside?`,
+    ],
+    transport: [
+      `Look at the timetable at ${town.landmark}—twice! The station clock insists the ${town.transport} just arrived seven whole minutes BEFORE it ever left! ${lead} and ${sidekick} race to check the rails.`,
+      `A cheeky telegraph dot copied as a dash leaves ${elder} holding two clocks that tell totally different stories. Was it a clever shortcut—or is the schedule playing tricks on ${town.name}?`,
+    ],
+    health: [
+      `Warm steam curls around ${town.landmark} as ${elder} lifts the lid on a bright kettle of ${town.ingredient} tonic. Suddenly, three neighbours yawn in exact unison right outside the door!`,
+      `One accidental breeze drops an extra leaf into the pot, sending ${lead} and ${sidekick} bouncing past the square twice. Can they balance the brew before everyone starts skipping?`,
+    ],
+  };
+
+  return byFile[file.id] || byFile.gossip;
+}
+
 export function validateStoryEngine() {
   const townIds = TOFFEETOWNS.map((town) => town.id);
   if (townIds.length !== 10 || new Set(townIds).size !== townIds.length) {
@@ -378,8 +412,11 @@ export function validateStoryEngine() {
     }
     for (const townId of townIds) {
       if (!file.titles[townId]) throw new Error(`${file.label} has no title for ${townId}.`);
-      if (file.titles[townId] !== file.titles[townId].toUpperCase() || !/[?!]$/.test(file.titles[townId])) {
-        throw new Error(`${file.label} titles must be uppercase and curiosity-led.`);
+      if (
+        file.titles[townId] !== file.titles[townId].toUpperCase() ||
+        file.titles[townId].trim().split(/\s+/).length !== 5
+      ) {
+        throw new Error(`${file.label} titles must be uppercase and strictly 5 words.`);
       }
       const story = generateStory(townId, file.id);
       if (story.localCharacterCount < 6 || story.localCharacterCount > 7) {

@@ -1,0 +1,818 @@
+/* ============================================================
+   HEADER TREASURY BUTTON + PROFILE AVATAR DROPDOWN + /PROFILE PAGE
+   ============================================================ */
+.tt-cn-treasury-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd24d, #e99a1e);
+  color: #3a2118 !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(217, 132, 24, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.tt-cn-treasury-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(217, 132, 24, 0.35);
+}
+
+.tt-cn-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 3px 12px 3px 4px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(80, 50, 41, 0.18);
+  background: #fffdf8;
+  color: #3a2118;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.tt-cn-profile-btn:hover,
+.tt-cn-profile-btn.is-active {
+  border-color: #e6534a;
+  transform: translateY(-1px);
+}
+.tt-cn-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center 18%;
+  border: 2px solid #e6534a;
+  display: block;
+}
+.tt-cn-menu-right {
+  left: auto;
+  right: 0;
+  transform: none;
+}
+body[data-tt-theme="greenlight"] .tt-cn-profile-btn {
+  background: rgba(14, 34, 26, 0.96);
+  border-color: rgba(70, 214, 140, 0.38);
+  color: #f7f4ec;
+}
+body[data-tt-theme="greenlight"] .tt-cn-avatar {
+  border-color: #46d68c;
+}
+
+/* Profile Page */
+.tt-profile-page {
+  background: #fff8ed;
+  color: #3a2118;
+  padding-bottom: 64px;
+}
+body[data-tt-theme="greenlight"] .tt-profile-page {
+  background: #071b14;
+  color: #f7f4ec;
+}
+.pf-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 36px clamp(18px, 4vw, 48px) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+.pf-grid-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(280px, 0.9fr);
+  gap: 22px;
+}
+.pf-card {
+  padding: clamp(20px, 3vw, 30px);
+  border-radius: 24px;
+  background: #fffdf8;
+  border: 2px solid rgba(80, 50, 41, 0.12);
+  box-shadow: 0 14px 32px rgba(80, 50, 41, 0.08);
+}
+body[data-tt-theme="greenlight"] .pf-card {
+  background: rgba(14, 34, 26, 0.94);
+  border-color: rgba(70, 214, 140, 0.25);
+  color: #f7f4ec;
+}
+.pf-id-card {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.pf-avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 4px solid #e6534a;
+  flex-shrink: 0;
+}
+.pf-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 18%;
+}
+.pf-tag {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #ffe8e5;
+  color: #c43c32;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pf-tag.is-green { background: #dcfce7; color: #166534; }
+.pf-tag.is-gold { background: #fef3c7; color: #92400e; }
+.pf-tag.is-blue { background: #dbeafe; color: #1e40af; }
+.pf-id-body h2,
+.pf-sec-head h2 {
+  margin-top: 6px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.pf-id-body p {
+  font-size: 14px;
+  opacity: 0.8;
+  margin-top: 4px;
+}
+.pf-name-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.pf-name-form input {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(80, 50, 41, 0.22);
+  background: #fff;
+  color: #3a2118;
+  font-size: 13px;
+}
+.pf-btn-primary {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: #e6534a;
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pf-saved-msg {
+  display: block;
+  margin-top: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #16a34a;
+}
+.pf-mini-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  text-align: center;
+  align-items: center;
+}
+.pf-mini-stats small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.pf-mini-stats strong {
+  display: block;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: #e6534a;
+}
+.pf-mini-stats span { font-size: 11px; opacity: 0.78; }
+
+.pf-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.pf-link-pill {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #3a2118;
+  color: #ffd24d !important;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pf-items-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.pf-item-card {
+  border-radius: 18px;
+  overflow: hidden;
+  background: #fff6e6;
+  border: 1.5px solid rgba(240, 198, 77, 0.45);
+  color: #3a2118;
+}
+.pf-item-img {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+.pf-item-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pf-valid-pill {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #6b7280;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+}
+.pf-valid-pill.is-active { background: #16a34a; }
+.pf-item-body {
+  padding: 12px 14px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pf-item-body small { font-size: 10.5px; font-weight: 700; color: #b55414; }
+.pf-item-body h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+.pf-item-actions { display: flex; gap: 8px; margin-top: 4px; }
+.pf-btn-small {
+  display: inline-block;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #e6534a;
+  color: #fff !important;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-decoration: none;
+  text-align: center;
+}
+.pf-btn-ghost {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(80, 50, 41, 0.25);
+  background: transparent;
+  color: #5b4339;
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pf-balance-strip {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fef3c7;
+  border: 1.5px solid #f0c64d;
+  color: #3a2118;
+  margin-bottom: 14px;
+}
+.pf-balance-strip strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+.pf-empty {
+  font-size: 15px;
+  opacity: 0.8;
+}
+.pf-info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.pf-info-card h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+.pf-info-card p { font-size: 14.5px; line-height: 1.55; opacity: 0.85; }
+
+@media (max-width: 960px) {
+  .pf-grid-top,
+  .pf-items-grid,
+  .pf-info-grid {
+    grid-template-columns: 1fr;
+  }
+  .tt-cn-treasury-btn,
+  .tt-cn-profile-btn span:not(.tt-cn-caret) { display: none; }
+}
+
+/* ============================================================
+   TOWN PUZZLES + 85×85 PAUSE CARD + LP REWARDS & 5-STAR FEEDBACK
+   ============================================================ */
+.pz-page {
+  background: #fff8ed;
+  color: #3a2118;
+  padding-bottom: 72px;
+}
+body[data-tt-theme="greenlight"] .pz-page {
+  background: #071b14;
+  color: #f7f4ec;
+}
+.pz-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 36px clamp(18px, 4vw, 48px) 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.pz-notice {
+  padding: 13px 18px;
+  border-radius: 14px;
+  background: #fef3c7;
+  border: 1.5px solid #d97706;
+  color: #4f2a00;
+  font-size: 14.5px;
+  font-weight: 700;
+}
+.pz-notice a { color: #b5451b; text-decoration: underline; }
+.pz-resume-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 22px;
+  border-radius: 18px;
+  background: #eafaf1;
+  border: 2px solid #16a34a;
+  color: #0b4a26;
+}
+.pz-lobby-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.pz-lobby-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 2px solid rgba(80, 50, 41, 0.14);
+  box-shadow: 0 14px 32px rgba(80, 50, 41, 0.1);
+  color: #3a2118;
+  transition: transform 0.28s ease;
+}
+.pz-lobby-card:hover { transform: translateY(-6px); }
+.pz-lobby-card.is-live { border-color: #16a34a; }
+body[data-tt-theme="greenlight"] .pz-lobby-card {
+  background: rgba(14, 34, 26, 0.94);
+  color: #f7f4ec;
+}
+.pz-lobby-img {
+  position: relative;
+  aspect-ratio: 3 / 2;
+}
+.pz-lobby-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pz-status-pill {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(34, 22, 18, 0.85);
+  color: #ffd24d;
+  font-size: 10px;
+  font-weight: 700;
+}
+.pz-status-pill.is-live { background: #16a34a; color: #fff; }
+.pz-lobby-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.pz-lobby-body small { font-size: 11px; font-weight: 700; color: #1f8a5b; text-transform: uppercase; }
+.pz-lobby-body h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+}
+.pz-lobby-body p { font-size: 14.5px; line-height: 1.55; opacity: 0.86; }
+.pz-lobby-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px dashed rgba(80, 50, 41, 0.16);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.pz-stage-shell {
+  padding: clamp(22px, 3.2vw, 34px);
+  border-radius: 26px;
+  background: #fffdf8;
+  border: 2.5px solid #f0c64d;
+  box-shadow: 0 22px 54px rgba(80, 50, 41, 0.14);
+  color: #3a2118;
+}
+body[data-tt-theme="greenlight"] .pz-stage-shell {
+  background: rgba(14, 34, 26, 0.96);
+  border-color: rgba(70, 214, 140, 0.45);
+  color: #f7f4ec;
+}
+.pz-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed rgba(240, 198, 77, 0.45);
+}
+.pz-topbar small { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; color: #e6534a; }
+.pz-topbar h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.3rem);
+  font-weight: 400;
+}
+.pz-topbar-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pz-score-pill {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1.5px solid #f0c64d;
+  color: #4f2a00;
+  font-size: 13px;
+  font-weight: 700;
+}
+.pz-switch-btn,
+.pz-pause-btn {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(80, 50, 41, 0.22);
+  background: #fff;
+  color: #3a2118;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pz-switch-btn { border-color: #4d76c8; color: #2f5bb8; }
+.pz-lead { margin: 16px 0 20px; font-size: 16px; line-height: 1.6; max-width: 72ch; }
+
+.pz-advocate-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.pz-advocate-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  padding: 20px 18px;
+  border-radius: 20px;
+  background: #fff6e6;
+  border: 2px solid color-mix(in srgb, var(--adv-c, #e6534a) 45%, transparent);
+  color: #3a2118;
+  cursor: pointer;
+  transition: transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.26s ease;
+}
+.pz-advocate-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px color-mix(in srgb, var(--adv-c, #e6534a) 22%, transparent);
+}
+.pz-adv-avatar {
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--adv-c, #e6534a);
+}
+.pz-adv-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: center 18%; }
+.pz-advocate-card h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--adv-c, #e6534a);
+}
+.pz-advocate-card small { font-size: 11px; font-weight: 700; color: #6c4f41; }
+.pz-advocate-card p { font-size: 14px; line-height: 1.5; font-style: italic; }
+.pz-adv-go {
+  margin-top: auto;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--adv-c, #e6534a);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pz-play-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: 20px;
+}
+.pz-play-img {
+  aspect-ratio: 3 / 2;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 3px solid #fff;
+  box-shadow: 0 16px 32px rgba(80, 50, 41, 0.16);
+}
+.pz-play-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pz-play-copy h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 400;
+  margin-bottom: 14px;
+}
+.pz-options { display: flex; flex-direction: column; gap: 10px; }
+.pz-option-btn {
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 2px solid rgba(80, 50, 41, 0.18);
+  background: #fff6e6;
+  color: #3a2118;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+}
+.pz-option-btn:hover {
+  transform: translateX(4px);
+  border-color: #16a34a;
+  background: #eafaf1;
+}
+.pz-outcome-box {
+  padding: 18px;
+  border-radius: 18px;
+  background: #eafaf1;
+  border: 2px solid #16a34a;
+  color: #0b4a26;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-start;
+}
+.pz-outcome-tag { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; }
+
+/* Reusable 85vw × 85vh Two-Column Pause Card */
+.tt-pause-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 2500;
+  background: rgba(16, 9, 6, 0.8);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.tt-pause-card {
+  width: min(85vw, 1080px);
+  height: min(85vh, 660px);
+  display: grid;
+  grid-template-columns: minmax(260px, 0.9fr) minmax(0, 1.1fr);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 3px solid #f0c64d;
+  color: #3a2118;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
+}
+.tt-pause-left {
+  background: linear-gradient(160deg, #3a2118, #24120c);
+  color: #fffaf2;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 14px;
+}
+.tt-pause-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 210, 77, 0.2);
+  border: 1.5px solid #ffd24d;
+  color: #ffd24d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.tt-pause-ring {
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: conic-gradient(#46d68c var(--pct, 0%), rgba(255, 255, 255, 0.14) 0%);
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+.tt-pause-ring-inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #2b1610;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.tt-pause-ring-inner strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 2.3rem;
+  font-weight: 400;
+  color: #ffd24d;
+  line-height: 1;
+}
+.tt-pause-ring-inner small { font-size: 11px; opacity: 0.8; }
+.tt-pause-left h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.tt-pause-right {
+  padding: clamp(28px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.tt-pause-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #e6534a;
+}
+.tt-pause-right h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.8rem, 3.2vw, 2.5rem);
+  font-weight: 400;
+}
+.tt-pause-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.tt-pause-btn-primary {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #16a34a, #0f8a73);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tt-pause-btn-secondary {
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 2px solid rgba(80, 50, 41, 0.25);
+  background: transparent;
+  color: #3a2118;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tt-pause-note { font-size: 12px; opacity: 0.72; }
+
+/* Reusable Completion Rewards & 5-Star Feedback Card */
+.tt-fb-card {
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 3px solid var(--fb-c, #16a34a);
+  color: #3a2118;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.2);
+}
+.tt-fb-hero {
+  padding: clamp(24px, 4vw, 38px);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--fb-c, #16a34a) 14%, #fff), #fff8ed);
+  text-align: center;
+}
+.tt-fb-badge {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--fb-c, #16a34a);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.tt-fb-hero h2 {
+  margin-top: 10px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.8rem, 3.4vw, 2.7rem);
+  font-weight: 400;
+}
+.tt-fb-hero > p {
+  max-width: 58ch;
+  margin: 8px auto 0;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.tt-fb-rewards {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.tt-fb-reward {
+  padding: 14px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1.5px solid rgba(80, 50, 41, 0.12);
+}
+.tt-fb-reward small { display: block; font-size: 10px; font-weight: 700; text-transform: uppercase; opacity: 0.65; }
+.tt-fb-reward strong { display: block; margin-top: 4px; font-size: 15px; color: var(--fb-c, #16a34a); }
+
+.tt-fb-form-wrap { padding: clamp(22px, 3.5vw, 34px); }
+.tt-fb-form,
+.tt-fb-thanks {
+  max-width: 600px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+}
+.tt-fb-form h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.tt-fb-stars { display: flex; gap: 6px; }
+.tt-fb-star {
+  font-size: 36px;
+  color: #dfd2be;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+.tt-fb-star:hover { transform: scale(1.2); }
+.tt-fb-star.is-lit { color: #f59e0b; }
+.tt-fb-form textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(80, 50, 41, 0.22);
+  background: #fff;
+  color: #3a2118;
+  font-size: 14.5px;
+}
+.tt-fb-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+
+@media (max-width: 960px) {
+  .pz-lobby-grid,
+  .pz-advocate-grid,
+  .pz-play-grid,
+  .tt-pause-card,
+  .tt-fb-rewards {
+    grid-template-columns: 1fr;
+  }
+  .tt-pause-card { height: auto; max-height: 92vh; overflow-y: auto; }
+}
+
+.tt-ph-word-count {
+  display: block;
+  margin-top: 8px;
+  text-align: right;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+

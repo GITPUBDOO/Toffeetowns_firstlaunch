@@ -16,11 +16,11 @@ export default function TownPlayhousePage({ searchParams }) {
   return (
     <TownDestination className="tt-playhouse-page">
       <TownPageHero
-        eyebrow="The storybook theatre"
-        title="Pick a file."
-        accent="Choose your episode."
-        description={`Five story files. Every town gets its own fourteen-scene episode in each file. Read the preview freely; a complete episode ticket costs ${COCOA_PRODUCTS.storyTicket.price} Cocoa Coins, and unlocks repeat visits.`}
-        image={TOFFEETOWNS[0].image}
+        eyebrow="Imperial Playhouse · Welcome, Traveller"
+        title="Take Your"
+        accent="Seat Inside."
+        description="Step beneath the velvet curtains, Traveller—the brass footlights are glowing and the orchestra pit is tuning up. Choose one of five story files below (Gossip, Politics, Trade, Transport, or Health), read every Traveller’s Brief, reserve your VIP seat, and enjoy a 14-scene show with 90-day rewatch validity."
+        image="/images/toffeetowns/heroes/playhouse-hero.jpg"
       />
       <ToffeeStories townId={townId} initialFileId={initialFileId} />
     </TownDestination>

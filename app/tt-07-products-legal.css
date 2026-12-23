@@ -1,0 +1,1944 @@
+body[data-tt-theme="greenlight"] .tt-cn-coin-badge {
+  background: linear-gradient(135deg, #fefce8 0%, #dcfce7 100%);
+  border-color: #46d68c;
+}
+body[data-tt-theme="greenlight"] .tt-cn-coin-num { color: #0f172a; }
+body[data-tt-theme="greenlight"] .tt-cn-coin-word { color: #15803d; }
+
+.pz-recharge-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 2px solid #15803d;
+  background: linear-gradient(135deg, #16a34a, #22c55e);
+  color: #fff !important;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  box-shadow: 0 5px 0 #14532d, 0 10px 20px rgba(22, 163, 74, 0.28);
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.pz-recharge-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #14532d, 0 14px 24px rgba(22, 163, 74, 0.34);
+}
+.pz-dev-reset-btn {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1.5px dashed #b45309;
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pz-dev-reset-btn:hover {
+  background: #fde68a;
+}
+
+
+/* Prevent any right-edge clipping inside the 2-column compact Town Titbits bar */
+.tt-dispatch-bar.is-compact {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+  overflow: hidden !important;
+}
+.tt-dispatch-bar.is-compact .tt-dispatch-chip {
+  min-width: 0 !important;
+  overflow: hidden !important;
+  padding: 9px 16px !important;
+}
+.tt-dispatch-bar.is-compact .tt-dispatch-copy {
+  min-width: 0 !important;
+  flex: 1 1 auto !important;
+}
+.tt-dispatch-bar.is-compact .tt-dispatch-text {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  display: block !important;
+}
+
+
+/* ============================================================
+   70vw × 70vh 2-COLUMN REGISTRATION POP-UP (RegisterModal.jsx)
+   ============================================================ */
+.tt-reg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgba(16, 9, 6, 0.78);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.tt-reg-card {
+  position: relative;
+  width: min(70vw, 960px);
+  height: min(70vh, 620px);
+  display: grid;
+  grid-template-columns: minmax(220px, 0.88fr) minmax(0, 1.12fr);
+  border-radius: 28px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 3px solid #f0c64d;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.58);
+  color: #1c1917;
+  animation: gwStageFade 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tt-reg-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 5;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(58, 33, 24, 0.22);
+  background: #fff;
+  color: #3a2118;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tt-reg-close:hover { background: #fee2e2; color: #b91c1c; }
+
+.tt-reg-art {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #2b1812;
+}
+.tt-reg-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tt-reg-art-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 42%, rgba(20, 10, 6, 0.82) 100%);
+}
+.tt-reg-art-badge {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 20px;
+  color: #fffaf2;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tt-reg-art-badge span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: #ffd24d;
+}
+.tt-reg-art-badge strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+
+.tt-reg-body {
+  padding: clamp(22px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  overflow-y: auto;
+}
+.tt-reg-body h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.75rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+  color: #1d4ed8;
+  line-height: 1.02;
+}
+.tt-reg-reason {
+  font-size: 14.5px !important;
+  line-height: 1.48 !important;
+  color: #3a2118 !important;
+  font-weight: 500 !important;
+}
+.tt-reg-perks {
+  list-style: none;
+  padding: 0;
+  margin: 4px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tt-reg-perks li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #172b4d;
+}
+.tt-reg-perks li span {
+  color: #16a34a;
+  font-weight: 800;
+}
+.tt-reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+}
+.tt-reg-fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.tt-reg-fields input {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(58, 33, 24, 0.25);
+  background: #fff9ee;
+  color: #1c1917;
+  font-family: 'Josefin Sans', var(--font-josefin), sans-serif;
+  font-size: 14.5px;
+  font-weight: 500;
+}
+.tt-reg-fields input:focus {
+  outline: none;
+  border-color: #2563eb;
+  background: #fff;
+}
+.tt-reg-error {
+  font-size: 12.5px !important;
+  color: #b91c1c !important;
+  font-weight: 700 !important;
+}
+.tt-reg-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.tt-reg-submit {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.04em !important;
+}
+.tt-reg-note {
+  font-size: 11px;
+  color: #6b5346;
+}
+.tt-cn-reg-item {
+  width: 100%;
+  text-align: left;
+  border: none;
+  background: #fef3c7 !important;
+  border-bottom: 1px dashed rgba(180, 83, 9, 0.3);
+  cursor: pointer;
+}
+.tt-cn-reg-item strong { color: #92400e !important; }
+
+@media (max-width: 820px) {
+  .tt-reg-card {
+    width: 94vw;
+    height: auto;
+    max-height: 92dvh;
+    grid-template-columns: 1fr;
+  }
+  .tt-reg-art { display: none; }
+  .tt-reg-fields { grid-template-columns: 1fr; }
+}
+
+
+/* Mode toggle & 2-col span for Firebase Auth Register/Sign-In Modal */
+.tt-reg-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.tt-reg-mode-tabs {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #f5ebd6;
+  border: 1.5px solid rgba(58, 33, 24, 0.14);
+}
+.tt-reg-mode-tabs button {
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #5b4339;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.tt-reg-mode-tabs button.is-active {
+  background: #1d4ed8;
+  color: #fff;
+}
+.tt-reg-fields input.is-span-2 {
+  grid-column: span 2;
+}
+@media (max-width: 820px) {
+  .tt-reg-fields input.is-span-2 { grid-column: span 1; }
+}
+
+
+/* ============================================================
+   STEP 3 HINT BUTTON & 3-LINE SMALL OPTION EXPLANATIONS
+   ============================================================ */
+.pz-prompt-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.pz-prompt-head h3 {
+  margin: 0 !important;
+  font-size: clamp(1.3rem, 2.05vw, 1.7rem) !important;
+  line-height: 1.08 !important;
+}
+.pz-hint-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  border: 1.5px solid #d97706;
+  background: #fffbeb;
+  color: #b45309;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.16s ease, background 0.16s ease;
+}
+.pz-hint-btn:hover,
+.pz-hint-btn.is-open {
+  background: #fef3c7;
+  transform: translateY(-1px);
+}
+.pz-hint-box {
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: #fff8db;
+  border: 1.5px solid #f59e0b;
+  border-left: 5px solid #d97706;
+  color: #3a2118;
+  font-size: 12.5px;
+  line-height: 1.42;
+  font-weight: 500;
+  animation: gwStageFade 0.2s ease;
+}
+.pz-options {
+  gap: 9px !important;
+}
+.pz-option-detailed {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 4px !important;
+  padding: 11px 16px !important;
+  text-align: left !important;
+}
+.pz-option-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #1c1917;
+  line-height: 1.25;
+}
+.pz-option-desc {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: #475569;
+  line-height: 1.38;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.pz-option-detailed:hover .pz-option-title {
+  color: #1d4ed8;
+}
+
+
+/* ============================================================
+   CLEAN 3-CONTROL HEADER RIGHT:
+   [ Chocolate | Greenlight ] · [ 60 COINS ] · [ (Avatar) Passport ▾ ]
+   ============================================================ */
+.tt-cn-coin-switch {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #065f46 0%, #047857 100%);
+  border: 2px solid #064e3b;
+  box-shadow: 0 4px 12px rgba(6, 95, 70, 0.24);
+  text-decoration: none;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.tt-cn-coin-switch:hover,
+.tt-cn-coin-switch.is-active {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 18px rgba(6, 95, 70, 0.34);
+}
+.tt-cn-coin-inner {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 6px 15px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #fffef9 0%, #eefcf3 100%);
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  line-height: 1;
+  white-space: nowrap;
+}
+.tt-cn-coin-switch .tt-cn-coin-num {
+  font-size: 18px;
+  font-weight: 400;
+  color: #1d4ed8;
+  letter-spacing: 0.03em;
+}
+.tt-cn-coin-switch .tt-cn-coin-word {
+  font-size: 13px;
+  font-weight: 400;
+  color: #15803d;
+  letter-spacing: 0.05em;
+}
+body[data-tt-theme="greenlight"] .tt-cn-coin-switch {
+  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 100%);
+  border-color: rgba(153, 246, 228, 0.45);
+}
+body[data-tt-theme="greenlight"] .tt-cn-coin-switch .tt-cn-coin-num {
+  color: #0f172a;
+}
+
+.tt-cn-passport-btn {
+  padding: 3px 16px 3px 4px !important;
+  gap: 9px !important;
+  min-height: 46px !important;
+  border-radius: 999px !important;
+  border: 2px solid rgba(58, 33, 24, 0.16) !important;
+  background: linear-gradient(180deg, #fffdf9 0%, #f7efe2 100%) !important;
+  box-shadow: 0 4px 12px rgba(58, 33, 24, 0.1) !important;
+  font-weight: 700 !important;
+}
+.tt-cn-passport-btn:hover {
+  transform: translateY(-2px);
+  border-color: #d97706 !important;
+}
+.tt-cn-avatar-lg {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 999px !important;
+  object-fit: cover !important;
+  object-position: center 12% !important;
+  border: 2.5px solid #e6534a !important;
+  background: #fff !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+}
+body[data-tt-theme="greenlight"] .tt-cn-passport-btn {
+  background: rgba(12, 40, 30, 0.92) !important;
+  border-color: rgba(233, 207, 150, 0.35) !important;
+  color: #f7f4ec !important;
+}
+body[data-tt-theme="greenlight"] .tt-cn-avatar-lg {
+  border-color: #46d68c !important;
+}
+
+
+/* ============================================================
+   LOVELY CIRCULAR ARC MEDALLION + ITALIC "Cocoa / Coins"
+   ============================================================ */
+.tt-cn-coin-medallion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 14px 3px 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #fffdf7 0%, #f0fdf4 100%);
+  border: 1.5px solid rgba(22, 163, 74, 0.35);
+  box-shadow: 0 4px 12px rgba(22, 163, 74, 0.12);
+  text-decoration: none;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.tt-cn-coin-medallion:hover,
+.tt-cn-coin-medallion.is-active {
+  transform: translateY(-2px);
+  border-color: #16a34a;
+  box-shadow: 0 7px 18px rgba(22, 163, 74, 0.2);
+}
+.tt-cn-coin-arc {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.tt-cn-arc-svg {
+  position: absolute;
+  inset: 0;
+  width: 40px;
+  height: 40px;
+  transform: rotate(-110deg);
+}
+.tt-cn-arc-track {
+  fill: #fff9e6;
+  stroke: rgba(217, 119, 6, 0.2);
+  stroke-width: 3;
+}
+.tt-cn-arc-ring {
+  fill: none;
+  stroke: #16a34a;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-dasharray: 92 120;
+  transition: transform 0.4s ease;
+}
+.tt-cn-coin-medallion:hover .tt-cn-arc-svg {
+  transform: rotate(250deg);
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tt-cn-arc-num {
+  position: relative;
+  z-index: 1;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  color: #1d4ed8;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
+.tt-cn-coin-label {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.05;
+  font-family: 'Josefin Sans', var(--font-josefin), sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #15803d;
+}
+.tt-cn-coin-label em {
+  font-style: italic;
+}
+body[data-tt-theme="greenlight"] .tt-cn-coin-medallion {
+  background: rgba(12, 40, 30, 0.92);
+  border-color: rgba(70, 214, 140, 0.45);
+}
+body[data-tt-theme="greenlight"] .tt-cn-arc-track {
+  fill: #fefce8;
+}
+body[data-tt-theme="greenlight"] .tt-cn-arc-num {
+  color: #0f172a;
+}
+body[data-tt-theme="greenlight"] .tt-cn-coin-label {
+  color: #86efac;
+}
+
+
+/* ============================================================
+   HIGH-CONTRAST TOWN ANECDOTES PAGE (/town-anecdotes)
+   ============================================================ */
+.tt-an-page {
+  min-height: 100vh;
+  background: #fbf6ec;
+  color: #1c1917;
+}
+body[data-tt-theme="greenlight"] .tt-an-page {
+  background: #071b14;
+  color: #f7f4ec;
+}
+.tt-an-wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(32px, 4vw, 56px) clamp(18px, 4vw, 36px) 72px;
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+/* 70 / 30 Spotlight Card */
+.tt-an-spotlight {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(300px, 0.9fr);
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 2px solid rgba(58, 33, 24, 0.14);
+  border-left: 8px solid #e6534a;
+  box-shadow: 0 20px 44px rgba(58, 33, 24, 0.1);
+}
+body[data-tt-theme="greenlight"] .tt-an-spotlight {
+  background: #0c261c;
+  border-color: rgba(233, 207, 150, 0.25);
+}
+.tt-an-spot-media {
+  position: relative;
+  min-height: 360px;
+  background: #2b1812;
+  overflow: hidden;
+}
+.tt-an-spot-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tt-an-spot-badge {
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(24, 14, 10, 0.85);
+  color: #ffd24d;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.tt-an-spot-copy {
+  padding: clamp(24px, 3vw, 38px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.tt-an-spot-copy h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 400;
+  color: #e6534a;
+  line-height: 1.05;
+}
+.tt-an-spot-copy p {
+  font-size: 16px !important;
+  line-height: 1.58 !important;
+  color: #172b4d !important;
+  font-weight: 500 !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-spot-copy p {
+  color: rgba(247, 244, 236, 0.88) !important;
+}
+.tt-an-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tt-an-pills span {
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #f5ebd6;
+  color: #3a2118;
+  font-size: 12px;
+  font-weight: 700;
+}
+.tt-an-pills span.is-price {
+  background: #dcfce7;
+  color: #15803d;
+}
+.tt-an-spot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 6px;
+}
+
+/* Section Headers */
+.tt-an-section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.tt-an-section-head h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 400;
+  color: #172b4d;
+  line-height: 1.05;
+}
+.tt-an-section-head h2 em {
+  font-style: normal;
+  color: #e6534a;
+}
+body[data-tt-theme="greenlight"] .tt-an-section-head h2 {
+  color: #f7f4ec;
+}
+.tt-an-section-head p {
+  max-width: 68ch;
+  font-size: 16px !important;
+  line-height: 1.55 !important;
+  color: #2c3036 !important;
+  font-weight: 500 !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-section-head p {
+  color: rgba(247, 244, 236, 0.8) !important;
+}
+
+/* 3-Step Explainer */
+.tt-an-steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+.tt-an-step-card {
+  padding: 24px 22px;
+  border-radius: 22px;
+  background: #fffdf8;
+  border: 2px solid color-mix(in srgb, var(--st-c) 32%, transparent);
+  border-top: 6px solid var(--st-c);
+  box-shadow: 0 12px 28px rgba(58, 33, 24, 0.08);
+  transition: transform 0.24s ease;
+}
+.tt-an-step-card:hover { transform: translateY(-4px); }
+body[data-tt-theme="greenlight"] .tt-an-step-card {
+  background: #0c261c;
+}
+.tt-an-step-card strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--st-c);
+  line-height: 1;
+}
+.tt-an-step-card h3 {
+  margin-top: 10px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: #172b4d;
+}
+body[data-tt-theme="greenlight"] .tt-an-step-card h3 { color: #f7f4ec; }
+.tt-an-step-card p {
+  margin-top: 6px;
+  font-size: 15px !important;
+  line-height: 1.5 !important;
+  color: #2c3036 !important;
+  font-weight: 500 !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-step-card p {
+  color: rgba(247, 244, 236, 0.8) !important;
+}
+
+/* Filters */
+.tt-an-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+.tt-an-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tt-an-chip {
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(58, 33, 24, 0.2);
+  background: #fffdf8;
+  color: #1c1917;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.tt-an-chip:hover { border-color: #e6534a; }
+.tt-an-chip.is-active {
+  background: #e6534a;
+  border-color: #e6534a;
+  color: #fff;
+}
+.tt-an-chip.is-town.is-active {
+  background: #1f8a5b;
+  border-color: #1f8a5b;
+  color: #fff;
+}
+body[data-tt-theme="greenlight"] .tt-an-chip {
+  background: #0c261c;
+  border-color: rgba(233, 207, 150, 0.3);
+  color: #f7f4ec;
+}
+
+/* Cards Grid */
+.tt-an-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.tt-an-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 2px solid color-mix(in srgb, var(--an-c) 30%, transparent);
+  border-bottom: 6px solid var(--an-c);
+  box-shadow: 0 12px 28px rgba(58, 33, 24, 0.08);
+  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tt-an-card:hover { transform: translateY(-5px); }
+body[data-tt-theme="greenlight"] .tt-an-card {
+  background: #0c261c;
+}
+.tt-an-card-img {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: #2b1812;
+}
+.tt-an-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tt-an-card-date {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(24, 14, 10, 0.82);
+  color: #ffd24d;
+  font-size: 11px;
+  font-weight: 700;
+}
+.tt-an-card-body {
+  flex: 1;
+  padding: 18px 18px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tt-an-card-body h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: var(--an-c);
+  line-height: 1.1;
+}
+.tt-an-card-body p {
+  flex: 1;
+  font-size: 14.5px !important;
+  line-height: 1.48 !important;
+  color: #1c1917 !important;
+  font-weight: 500 !important;
+}
+body[data-tt-theme="greenlight"] .tt-an-card-body p {
+  color: rgba(247, 244, 236, 0.82) !important;
+}
+.tt-an-card-foot {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(58, 33, 24, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tt-an-cost-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.tt-an-open-btn {
+  border: none;
+  background: none;
+  color: var(--an-c);
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tt-an-empty {
+  font-size: 15px;
+  color: #2c3036;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fffdf8;
+}
+
+/* Reader Modal */
+.tt-an-modal {
+  width: min(920px, 94vw);
+  max-height: 90dvh;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  border-radius: 26px;
+  background: #fffdf8;
+  border: 3px solid #f0c64d;
+  color: #1c1917;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.55);
+}
+.tt-an-modal-img {
+  position: relative;
+  min-height: 320px;
+  background: #2b1812;
+}
+.tt-an-modal-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tt-an-modal-copy {
+  padding: clamp(22px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+.tt-an-modal-copy h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: #1d4ed8;
+  line-height: 1.08;
+}
+.tt-an-modal-copy p {
+  font-size: 15.5px !important;
+  line-height: 1.58 !important;
+  color: #1c1917 !important;
+  font-weight: 500 !important;
+}
+.tt-an-source {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fff6e5;
+  font-size: 13px;
+  color: #3a2118;
+}
+
+@media (max-width: 960px) {
+  .tt-an-spotlight,
+  .tt-an-modal { grid-template-columns: 1fr; }
+  .tt-an-steps-grid,
+  .tt-an-cards-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ============================================================
+   REUSABLE 3-SECTION EXPANDABLE PRODUCT SHOWCASE BAND
+   (Anecdotes · Airwaves · Puzzles · Bytes)
+   ============================================================ */
+.tt-psb-band {
+  width: 100%;
+  margin-top: 8px;
+}
+.tt-psb-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 18px;
+}
+.tt-psb-head h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+  font-weight: 400;
+  color: #172b4d;
+  line-height: 1.05;
+}
+body[data-tt-theme="greenlight"] .tt-psb-head h2 { color: #f7f4ec; }
+.tt-psb-head p {
+  max-width: 68ch;
+  font-size: 15.5px !important;
+  line-height: 1.5 !important;
+  color: #2c3036 !important;
+  font-weight: 500 !important;
+}
+body[data-tt-theme="greenlight"] .tt-psb-head p { color: rgba(247, 244, 236, 0.8) !important; }
+
+.tt-psb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+.tt-psb-card {
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 2px solid color-mix(in srgb, var(--psb-c) 32%, transparent);
+  border-top: 6px solid var(--psb-c);
+  box-shadow: 0 12px 28px rgba(58, 33, 24, 0.08);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.tt-psb-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 34px color-mix(in srgb, var(--psb-c) 18%, transparent);
+}
+body[data-tt-theme="greenlight"] .tt-psb-card {
+  background: #0c261c;
+  color: #f7f4ec;
+}
+.tt-psb-toggle {
+  width: 100%;
+  text-align: left;
+  padding: 20px 20px 16px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: inherit;
+}
+.tt-psb-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.tt-psb-icon {
+  font-size: 24px;
+  line-height: 1;
+}
+.tt-psb-num {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+  color: var(--psb-c);
+  line-height: 1;
+}
+.tt-psb-toggle h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.32rem;
+  font-weight: 400;
+  color: #172b4d;
+  line-height: 1.1;
+}
+body[data-tt-theme="greenlight"] .tt-psb-toggle h3 { color: #f7f4ec; }
+.tt-psb-toggle p {
+  font-size: 14.5px !important;
+  line-height: 1.48 !important;
+  color: #2c3036 !important;
+  font-weight: 500 !important;
+}
+body[data-tt-theme="greenlight"] .tt-psb-toggle p { color: rgba(247, 244, 236, 0.8) !important; }
+.tt-psb-chevron {
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 800;
+  color: var(--psb-c);
+  letter-spacing: 0.04em;
+}
+.tt-psb-drawer {
+  padding: 14px 20px 20px;
+  border-top: 1.5px dashed color-mix(in srgb, var(--psb-c) 30%, transparent);
+  background: color-mix(in srgb, var(--psb-c) 5%, #fffdf8);
+  animation: gwStageFade 0.22s ease;
+}
+body[data-tt-theme="greenlight"] .tt-psb-drawer {
+  background: rgba(7, 27, 20, 0.65);
+}
+.tt-psb-drawer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.tt-psb-drawer li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 13.5px;
+  line-height: 1.42;
+  color: #1c1917;
+  font-weight: 500;
+}
+body[data-tt-theme="greenlight"] .tt-psb-drawer li { color: rgba(247, 244, 236, 0.9); }
+.tt-psb-drawer li span {
+  color: var(--psb-c);
+  font-weight: 800;
+  flex-shrink: 0;
+}
+.tt-psb-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--psb-c);
+  color: #fff !important;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tt-psb-link:hover { opacity: 0.9; }
+
+.tt-an-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (max-width: 960px) {
+  .tt-psb-grid { grid-template-columns: 1fr; }
+}
+
+
+/* ============================================================
+   BRIGHT, JOYFUL ACTION PALETTE & WHITE-ON-BLUE SHARE BUTTON
+   Blue (Share) · Yellow (Bookmark) · Green (Coins/Watched) · Pink (Playful)
+   ============================================================ */
+:root {
+  --tt-c-blue: #2563eb;
+  --tt-c-blue-light: #3b82f6;
+  --tt-c-yellow: #eab308;
+  --tt-c-yellow-bg: #fef9c3;
+  --tt-c-green: #16a34a;
+  --tt-c-green-bg: #dcfce7;
+  --tt-c-pink: #ec4899;
+  --tt-c-pink-bg: #fce7f3;
+}
+
+/* Vibrant Blue Circle + Pure White Share Icon everywhere */
+.tt-share-button,
+body[data-tt-theme="chocolate"] .tt-moment-share .tt-share-button,
+body[data-tt-theme="chocolate"] .tt-story-share .tt-share-button,
+body[data-tt-theme="greenlight"] .tt-moment-share .tt-share-button,
+body[data-tt-theme="greenlight"] .tt-story-share .tt-share-button {
+  background: linear-gradient(135deg, var(--tt-c-blue) 0%, var(--tt-c-blue-light) 100%) !important;
+  color: #ffffff !important;
+  border: 2px solid #ffffff !important;
+  box-shadow: 0 5px 14px rgba(37, 99, 235, 0.34) !important;
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, background 0.2s ease !important;
+}
+.tt-share-button svg {
+  stroke: #ffffff !important;
+  color: #ffffff !important;
+  stroke-width: 2.3 !important;
+}
+.tt-share-button:hover,
+body[data-tt-theme="chocolate"] .tt-moment-share .tt-share-button:hover,
+body[data-tt-theme="chocolate"] .tt-story-share .tt-share-button:hover,
+body[data-tt-theme="greenlight"] .tt-moment-share .tt-share-button:hover,
+body[data-tt-theme="greenlight"] .tt-story-share .tt-share-button:hover {
+  transform: translateY(-3px) scale(1.08) !important;
+  background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+  border-color: var(--tt-c-yellow) !important;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42) !important;
+}
+
+/* Rotate Blue · Yellow · Green · Pink beautifully across Anecdote Cards & Feature Bands */
+.tt-an-card:nth-child(4n+1) { --an-c: var(--tt-c-pink); }
+.tt-an-card:nth-child(4n+2) { --an-c: var(--tt-c-blue); }
+.tt-an-card:nth-child(4n+3) { --an-c: var(--tt-c-green); }
+.tt-an-card:nth-child(4n+4) { --an-c: #d97706; }
+
+.tt-psb-card:nth-child(3n+1) { --psb-c: var(--tt-c-pink); }
+.tt-psb-card:nth-child(3n+2) { --psb-c: var(--tt-c-blue); }
+.tt-psb-card:nth-child(3n+3) { --psb-c: var(--tt-c-green); }
+
+/* Sunny Yellow Bookmark Button */
+.tt-ph-btn-sec:not(.is-saved) {
+  border-color: rgba(234, 179, 8, 0.55);
+}
+.tt-ph-btn-sec.is-saved {
+  background: var(--tt-c-yellow-bg) !important;
+  border-color: var(--tt-c-yellow) !important;
+  color: #854d0e !important;
+}
+
+/* Bright Green Status Pills */
+.tt-an-cost-pill {
+  background: var(--tt-c-green-bg) !important;
+  color: #15803d !important;
+  border: 1px solid rgba(22, 163, 74, 0.3);
+}
+.tt-an-pills span:not(.is-price) {
+  background: var(--tt-c-pink-bg) !important;
+  color: #be185d !important;
+}
+
+
+/* ============================================================
+   CRISP BRIGHT TEAL KICKERS (replaces dull pale yellow on cream)
+   ============================================================ */
+.tt-ph-file-kicker,
+.ch-sec-tag {
+  color: #0d9488 !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.11em !important;
+}
+.tt-ph-file-kicker i {
+  background: #0284c7 !important;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.18) !important;
+}
+body[data-tt-theme="greenlight"] .tt-ph-file-kicker,
+body[data-tt-theme="greenlight"] .ch-sec-tag {
+  color: #2dd4bf !important;
+}
+body[data-tt-theme="greenlight"] .tt-ph-file-kicker i {
+  background: #38bdf8 !important;
+}
+
+
+/* Friendly Coin Deduction & No-Refund Notice + Centered Reader Backdrop */
+.tt-coin-policy-note {
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: #fff8e6;
+  border: 1.5px dashed rgba(217, 119, 6, 0.45);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #3a2118;
+  font-weight: 500;
+}
+.tt-coin-policy-note a {
+  color: #1d4ed8;
+  font-weight: 700;
+  text-decoration: underline;
+}
+body[data-tt-theme="greenlight"] .tt-coin-policy-note {
+  background: rgba(12, 40, 30, 0.85);
+  border-color: rgba(233, 207, 150, 0.35);
+  color: rgba(247, 244, 236, 0.9);
+}
+body[data-tt-theme="greenlight"] .tt-coin-policy-note a {
+  color: #7dd3fc;
+}
+.tt-reader-backdrop {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 4500 !important;
+  display: grid !important;
+  place-items: center !important;
+  padding: 20px !important;
+  background: rgba(16, 9, 6, 0.78) !important;
+  backdrop-filter: blur(8px) !important;
+}
+
+
+/* ============================================================
+   90vw × 90vh 3-SCENE INTERACTIVE ANECDOTE MODAL
+   ============================================================ */
+.tt-an-modal-90 {
+  width: min(90vw, 1320px);
+  height: min(90vh, 780px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 3px solid #f0c64d;
+  color: #1c1917;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.58);
+  animation: gwStageFade 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tt-an-90-head {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 22px;
+  background: linear-gradient(90deg, #fff5dc 0%, #f0fdfa 100%);
+  border-bottom: 2px dashed rgba(13, 148, 136, 0.28);
+}
+.tt-an-90-head h3 {
+  margin-top: 2px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  color: #1d4ed8;
+  line-height: 1.05;
+}
+.tt-an-90-head-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.tt-an-90-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.95fr);
+  gap: 0;
+}
+.tt-an-90-media {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  background: #1c120e;
+  overflow: hidden;
+}
+.tt-an-90-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tt-an-90-nav {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(20, 12, 8, 0.78);
+  backdrop-filter: blur(8px);
+}
+.tt-an-90-nav > button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tt-an-90-nav > button:hover { background: #2563eb; border-color: #2563eb; }
+.tt-an-90-dots {
+  display: flex;
+  gap: 6px;
+}
+.tt-an-90-dots button {
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: none;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 13px;
+  cursor: pointer;
+}
+.tt-an-90-dots button.is-active {
+  background: #facc15;
+  color: #1c1917;
+}
+
+.tt-an-90-copy {
+  padding: 18px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+.tt-an-beats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tt-an-beat {
+  width: 100%;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(58, 33, 24, 0.14);
+  border-left: 5px solid #94a3b8;
+  background: #faf6ee;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.tt-an-beat.is-active {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  border-left-color: #2563eb;
+  box-shadow: 0 6px 16px rgba(37, 99, 235, 0.12);
+}
+.tt-an-beat small {
+  display: block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #0d9488;
+  margin-bottom: 4px;
+}
+.tt-an-beat.is-active small { color: #1d4ed8; }
+.tt-an-beat p {
+  font-size: 14px !important;
+  line-height: 1.46 !important;
+  color: #1c1917 !important;
+  font-weight: 500 !important;
+}
+
+.tt-an-activity {
+  padding: 14px;
+  border-radius: 16px;
+  background: #fdf2f8;
+  border: 1.5px solid rgba(236, 72, 153, 0.35);
+}
+.tt-an-activity-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 13px;
+  color: #831843;
+}
+.tt-an-activity-head span {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #15803d;
+  font-size: 11px;
+  font-weight: 800;
+}
+.tt-an-reactions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.tt-an-react-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  padding: 9px 6px;
+  border-radius: 12px;
+  border: 1.5px solid rgba(58, 33, 24, 0.16);
+  background: #fff;
+  color: #1c1917;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.tt-an-react-btn:hover { transform: translateY(-2px); border-color: var(--rx-c); }
+.tt-an-react-btn.is-selected {
+  background: var(--rx-c);
+  border-color: var(--rx-c);
+  color: #fff;
+}
+.tt-an-react-btn b {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+.tt-an-stamp-note {
+  margin-top: 8px;
+  font-size: 12px !important;
+  color: #15803d !important;
+  font-weight: 700 !important;
+}
+
+@media (max-width: 900px) {
+  .tt-an-modal-90 { width: 95vw; height: 92dvh; }
+  .tt-an-90-body { grid-template-columns: 1fr; overflow-y: auto; }
+  .tt-an-90-media { min-height: 240px; }
+}
+
+
+/* ============================================================
+   90×90 ANECDOTE SUBPAGES: 3-SCENE STORY · MINI-GAME · REWARDS
+   ============================================================ */
+.tt-an-subtabs {
+  display: inline-flex;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid rgba(13, 148, 136, 0.28);
+}
+.tt-an-subtabs button {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #3a2118;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.16s ease;
+}
+.tt-an-subtabs button.is-active {
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+  color: #fff;
+}
+.tt-an-next-row {
+  margin-top: 8px;
+}
+.tt-an-goto-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #ec4899, #e6534a);
+  color: #fff !important;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 14.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: 0 5px 14px rgba(236, 72, 153, 0.25);
+}
+.tt-an-goto-btn.is-green { background: linear-gradient(135deg, #16a34a, #0d9488); }
+.tt-an-goto-btn.is-blue { background: linear-gradient(135deg, #2563eb, #3b82f6); }
+
+/* Mini-Game Column */
+.tt-an-game-box {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tt-an-game-box h4 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.65rem);
+  font-weight: 400;
+  color: #172b4d;
+  line-height: 1.12;
+}
+.tt-an-clue {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #fef9c3;
+  border-left: 5px solid #eab308;
+  font-size: 13.5px !important;
+  color: #3a2118 !important;
+}
+.tt-an-game-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.tt-an-game-opt {
+  text-align: left;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border: 2px solid rgba(58, 33, 24, 0.16);
+  background: #fff;
+  color: #1c1917;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.tt-an-game-opt:hover { transform: translateX(4px); border-color: #2563eb; }
+.tt-an-game-opt.is-right { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+.tt-an-game-opt.is-wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+.tt-an-game-reply {
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 13.5px;
+}
+.tt-an-game-reply.is-right { background: #dcfce7; border: 1.5px solid #16a34a; color: #14532d; }
+.tt-an-game-reply.is-try { background: #fef3c7; border: 1.5px solid #d97706; color: #78350f; }
+
+/* Rewards Hero Column */
+.tt-an-reward-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 32px;
+  background: linear-gradient(155deg, #fff5d6 0%, #fce7f3 52%, #dcfce7 100%);
+  color: #1c1917;
+}
+.tt-an-reward-medal { font-size: 4.5rem; line-height: 1; }
+.tt-an-reward-hero small {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #0d9488;
+}
+.tt-an-reward-hero strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 400;
+  color: #1d4ed8;
+  line-height: 1;
+}
+.tt-an-reward-hero p {
+  max-width: 34ch;
+  font-size: 15px !important;
+  color: #3a2118 !important;
+  font-weight: 500 !important;
+}
+.tt-an-reward-treats {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+.tt-an-reward-treats span {
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid rgba(22, 163, 74, 0.35);
+  color: #15803d;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.tt-an-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tt-an-check-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: #faf6ee;
+  border: 1.5px solid rgba(58, 33, 24, 0.14);
+}
+.tt-an-check-row.is-done {
+  background: #f0fdf4;
+  border-color: rgba(22, 163, 74, 0.35);
+}
+.tt-an-check-row > div { flex: 1; }
+.tt-an-check-row strong { display: block; font-size: 14.5px; color: #172b4d; }
+.tt-an-check-row small { font-size: 12.5px; color: #475569; }
+.tt-an-check-row button {
+  padding: 6px 14px;
+  border-radius: 999px;
+  border: none;
+  background: #2563eb;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 980px) {
+  .tt-an-90-head { flex-wrap: wrap; }
+  .tt-an-subtabs { order: 3; width: 100%; justify-content: center; overflow-x: auto; }
+}
+
+
+/* ============================================================
+   HIDDEN PROP GAME · RUMOUR QUIZ POLL · WEEKLY 5-STAMP CARD
+   ============================================================ */
+.tt-hidden-prop {
+  position: absolute;
+  right: 18%;
+  top: 44%;
+  z-index: 5;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 2px solid #facc15;
+  background: rgba(236, 72, 153, 0.92);
+  color: #fff;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 0 0 6px rgba(250, 204, 21, 0.3), 0 8px 20px rgba(0, 0, 0, 0.35);
+  animation: ttPropPulse 1.8s ease-in-out infinite;
+}
+.tt-hidden-prop.is-found {
+  animation: none;
+  background: #16a34a;
+  border-color: #fff;
+  box-shadow: 0 6px 16px rgba(22, 163, 74, 0.45);
+}
+@keyframes ttPropPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.09); }
+}
+
+.tt-rumour-poll {
+  margin-top: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border: 1.5px solid rgba(37, 99, 235, 0.28);
+}
+.tt-rumour-opts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.tt-rumour-opts button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 7px 12px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(37, 99, 235, 0.22);
+  background: #fff;
+  color: #172b4d;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.tt-rumour-opts button.is-picked {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+.tt-stamp-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 24px 28px;
+  border-radius: 24px;
+  background: linear-gradient(125deg, #fff8e6 0%, #fce7f3 55%, #f0fdf4 100%);
+  border: 2px solid rgba(236, 72, 153, 0.35);
+  box-shadow: 0 14px 32px rgba(58, 33, 24, 0.08);
+}
+.tt-stamp-copy { flex: 1 1 320px; }
+.tt-stamp-copy h3 {
+  margin-top: 4px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.8rem);
+  font-weight: 400;
+  color: #172b4d;
+}
+.tt-stamp-copy p {
+  margin-top: 4px;
+  font-size: 14.5px !important;
+  color: #3a2118 !important;
+  font-weight: 500 !important;
+}
+.tt-stamp-slots {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tt-stamp-slot {
+  width: 68px;
+  height: 76px;
+  border-radius: 16px;
+  border: 2px dashed rgba(217, 72, 62, 0.35);
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  color: #94a3b8;
+}
+.tt-stamp-slot span {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  line-height: 1;
+}
+.tt-stamp-slot small {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+.tt-stamp-slot.is-filled {
+  border-style: solid;
+  border-color: #16a34a;
+  background: #dcfce7;
+  color: #15803d;
+  box-shadow: 0 5px 12px rgba(22, 163, 74, 0.22);
+}
+
+
+/* ============================================================
+   STANDARDIZED 99.5dvh × 90vw STAGE FRAME (ALL 5 PRODUCTS!)
+   Default buttons: ← Back · ❚❚ Pause · Exit ✕
+   ============================================================ */
+.tt-std-modal-99,
+.tt-an-modal-90,
+.tt-theater-92-frame {
+  width: min(90vw, 1380px) !important;
+  height: min(99.5dvh, 960px) !important;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 3px solid #f0c64d;
+  color: #1c1917;
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.58);
+}
+.tt-std-head {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 12px 20px;
+  background: linear-gradient(90deg, #fff5dc 0%, #f0fdfa 100%);
+  border-bottom: 2px dashed rgba(13, 148, 136, 0.28);
+}
+.tt-std-head h3 {
+  margin-top: 2px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.7rem);
+  font-weight: 400;
+  color: #1d4ed8;
+  line-height: 1.05;
+}
+
+/* Town Bytes Stats & Backpack Game */
+.tt-byte-stats { display: flex; flex-direction: column; gap: 10px; margin-top: 6px; }
+.tt-byte-stat > div:first-child { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; color: #172b4d; margin-bottom: 4px; }
+.tt-byte-track { height: 10px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+.tt-byte-track i { display: block; height: 100%; border-radius: 999px; }
+
+.tt-gear-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.tt-gear-tile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 2px solid rgba(58, 33, 24, 0.16);
+  background: #fff;
+  color: #172b4d;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.tt-gear-tile span { font-size: 22px; }
+.tt-gear-tile:hover { transform: translateY(-2px); border-color: #2563eb; }
+.tt-gear-tile.is-right { background: #dcfce7; border-color: #16a34a; color: #14532d; }
+.tt-gear-tile.is-wrong { background: #fee2e2; border-color: #dc2626; color: #7f1d1d; }
+
+/* Town Faction Tie-Breaker Clauses */
+.tt-faction-clauses { display: flex; flex-direction: column; gap: 14px; }
+.tt-clause-row {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #faf6ee;
+  border: 1.5px solid rgba(58, 33, 24, 0.14);
+}
+.tt-clause-row strong { display: block; font-size: 14px; color: #172b4d; margin-bottom: 10px; }
+.tt-clause-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tt-clause-btns button {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 2px solid rgba(58, 33, 24, 0.16);
+  background: #fff;
+  color: #1c1917;
+  font-size: 13.5px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.tt-clause-btns button.is-bosses { background: #dbeafe; border-color: #2563eb; color: #1e3a8a; }
+.tt-clause-btns button.is-rebels { background: #fce7f3; border-color: #ec4899; color: #831843; }
+
+@media (max-width: 780px) {
+  .tt-gear-grid, .tt-clause-btns { grid-template-columns: 1fr; }
+}
+
+
+/* ============================================================
+   6-RIDDLE PICKER TABS INSIDE THE CHOCOLATE DAILY
+   ============================================================ */
+.cd-riddle-picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 14px;
+}
+.cd-riddle-tab {
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(58, 33, 24, 0.2);
+  background: #fffdf8;
+  color: #172b4d;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.cd-riddle-tab.is-done {
+  background: #dcfce7;
+  border-color: #16a34a;
+  color: #15803d;
+}
+.cd-riddle-tab.is-active {
+  background: #2563eb;
+  border-color: #2563eb;
+  color: #fff;
+}
+
+
+/* ============================================================
+   CLEAN LEGAL PAGES (/terms · /privacy · /refunds)
+   ============================================================ */
+.tt-legal-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 20px;
+  border-radius: 16px;
+  background: #fffdf8;
+  border: 1.5px solid rgba(13, 148, 136, 0.25);
+  font-size: 14px;
+  color: #172b4d;
+}
+.tt-legal-nav { display: flex; gap: 10px; flex-wrap: wrap; }
+.tt-legal-nav a {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.tt-legal-nav a:hover { background: #2563eb; color: #fff; }
+.tt-legal-list { display: flex; flex-direction: column; gap: 16px; }
+.tt-legal-card {
+  padding: 24px 26px;
+  border-radius: 20px;
+  background: #fffdf8;
+  border: 1.5px solid rgba(58, 33, 24, 0.14);
+  border-left: 6px solid #0d9488;
+  box-shadow: 0 10px 24px rgba(58, 33, 24, 0.06);
+}
+.tt-legal-card h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: #1d4ed8;
+  margin-bottom: 10px;
+}
+.tt-legal-card p {
+  font-size: 15.5px !important;
+  line-height: 1.62 !important;
+  color: #1c1917 !important;
+  font-weight: 500 !important;
+  margin-top: 8px;
+}
+body[data-tt-theme="greenlight"] .tt-legal-meta,
+body[data-tt-theme="greenlight"] .tt-legal-card {
+  background: #0c261c;
+  color: #f7f4ec;
+}
+body[data-tt-theme="greenlight"] .tt-legal-card p {
+  color: rgba(247, 244, 236, 0.88) !important;
+}
