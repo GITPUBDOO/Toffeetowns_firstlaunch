@@ -3,7 +3,7 @@ export default {
   label: 'Trade Files',
   tagline: 'A delicious ingredient trail linking neighbours across the Commonwealth.',
   titles: {
-    'caramel-cove': 'THE BARREL THAT BEAT BOATS',
+    'caramel-cove': 'THE CRATE THAT BEAT STEAMERS',
     'peppermint-peaks': 'THE CRATE THAT KEPT TIME',
     'banoffee-valley': 'THE CART THAT CHOSE SCENERY',
     'brownie-crossroads': 'THE SALT THAT FOUND SHORTCUTS',

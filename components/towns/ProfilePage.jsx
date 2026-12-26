@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import TownPageHero from '@/components/towns/TownPageHero';
 import { useCoinStore } from '@/store/useCoinStore';
+import ProfileHometownHome from '@/components/towns/profile_hometown_home';
 import { generateStory, STORY_FILES } from '@/content/story-engine';
 import { TOFFEETOWNS } from '@/content/toffeetowns';
 
@@ -35,6 +36,10 @@ function resolveStory(storyKey) {
 
 export default function ProfilePage() {
   const balance = useCoinStore((s) => s.balance);
+  const passCoins = useCoinStore((s) => s.passCoins);
+  const topUpCoins = useCoinStore((s) => s.topUpCoins);
+  const activePass = useCoinStore((s) => s.activePass);
+  const queuedPasses = useCoinStore((s) => s.queuedPasses);
   const hasHydrated = useCoinStore((s) => s.hasHydrated);
   const unlocked = useCoinStore((s) => s.unlocked);
   const transactions = useCoinStore((s) => s.transactions);
@@ -133,7 +138,7 @@ export default function ProfilePage() {
             <div>
               <small>Coin Balance</small>
               <strong>{hasHydrated ? balance : '…'}</strong>
-              <span>Cocoa Coins</span>
+              <span>Cocoa Coins · No expiry</span>
             </div>
             <div>
               <small>Bookmarked</small>
@@ -148,7 +153,13 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        {/* 2. Watched Products & 90-Day Validity */}
+        {/* 2. My Hometown Home (Choose 1 of 3 towns · Upgrades with LP & Badges!) */}
+        <ProfileHometownHome
+          lp={unlocked.length * 50 + watchedItems.length * 25}
+          badgeCount={Math.max(1, watchedItems.length)}
+        />
+
+        {/* 3. Watched Products & 90-Day Validity */}
         <section className="pf-card" id="watched">
           <div className="pf-sec-head">
             <div>

@@ -80,18 +80,18 @@ export default function ChoiceStageShell({
           <div className="tt-t92-controls">
             {extraControls}
             {onBack && (
-              <button type="button" className="pz-back-btn is-luckiest-blue" onClick={onBack}>
+              <button type="button" className="tt-ctrl-btn is-back" onClick={onBack}>
                 ← Back
               </button>
             )}
             {onPause && (
-              <button type="button" className="pz-pause-btn is-luckiest-green" onClick={onPause}>
+              <button type="button" className="tt-ctrl-btn is-pause" onClick={onPause}>
                 ❚❚ Pause
               </button>
             )}
             {onExit && (
-              <button type="button" className="pz-exit-btn is-luckiest-red" onClick={onExit}>
-                Exit ✕
+              <button type="button" className="tt-ctrl-btn is-exit" onClick={onExit}>
+                EXIT ✕
               </button>
             )}
           </div>

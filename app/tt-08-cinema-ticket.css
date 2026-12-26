@@ -1,0 +1,1171 @@
+
+/* ============================================================
+   FEATURED PREMIERE POSTER (HOME + AIRWAVES) & 70/30 CINEMA
+   ============================================================ */
+.tt-premiere-home,
+.tt-real-ep-card {
+  display: grid;
+  grid-template-columns: minmax(0, 62%) minmax(300px, 38%);
+  align-items: stretch;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 2.5px solid #f0c64d;
+  border-left: 8px solid #e6534a;
+  box-shadow: 0 22px 50px rgba(58, 33, 24, 0.14);
+  margin: 24px 0;
+}
+.tt-premiere-img,
+.tt-real-ep-poster {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a100c;
+  overflow: hidden;
+}
+.tt-premiere-img img,
+.tt-real-ep-poster img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  display: block;
+}
+.tt-real-ep-badge {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: #e6534a;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+.tt-premiere-copy,
+.tt-real-ep-copy {
+  padding: clamp(22px, 3vw, 34px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 11px;
+}
+.tt-premiere-copy h2,
+.tt-real-ep-copy h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.65rem, 2.7vw, 2.3rem);
+  font-weight: 400;
+  color: #1d4ed8;
+  line-height: 1.05;
+}
+.tt-premiere-copy h2 em { font-style: normal; color: #e6534a; }
+.tt-premiere-copy p,
+.tt-real-ep-copy p {
+  font-size: 15px !important;
+  line-height: 1.54 !important;
+  color: #172b4d !important;
+  font-weight: 500 !important;
+}
+.tt-real-ep-cast {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-size: 12.5px;
+  color: #3a2118;
+}
+.tt-real-ep-cast span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* 99.5dvh Ãƒâ€” 92vw 70/30 REAL EPISODE CINEMA */
+.tt-ep-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4900;
+  background: rgba(14, 8, 5, 0.92);
+  backdrop-filter: blur(12px);
+  display: grid;
+  place-items: center;
+}
+.tt-ep-frame {
+  width: 92vw;
+  height: 99.5dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 3px solid #f0c64d;
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.65);
+}
+.tt-ep-head {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 20px;
+  background: linear-gradient(90deg, #fff5dc 0%, #f0fdfa 100%);
+  border-bottom: 2px dashed rgba(13, 148, 136, 0.28);
+}
+.tt-ep-head-title { min-width: 0; }
+.tt-ep-head h2 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  font-weight: 400;
+  color: #1d4ed8;
+  line-height: 1.05;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-ep-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.tt-ep-pct-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: #fef9c3;
+  border: 1.5px solid #eab308;
+  color: #854d0e;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 13.5px;
+  white-space: nowrap;
+}
+.tt-ep-toggle-btn {
+  padding: 8px 15px;
+  border-radius: 999px;
+  border: 1.5px solid #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tt-ep-toggle-btn.is-full {
+  background: #2563eb;
+  color: #fff;
+}
+
+.tt-ep-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(300px, 3fr);
+  background: #140c08;
+}
+.tt-ep-stage.is-full-image {
+  grid-template-columns: 1fr;
+}
+.tt-ep-media {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background: #0d0705;
+  overflow: hidden;
+}
+.tt-ep-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+.tt-ep-scene-tag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(16, 10, 7, 0.84);
+  color: #ffd24d;
+  font-size: 11.5px;
+  font-weight: 800;
+}
+.tt-ep-sidebar {
+  height: 100%;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 18px 20px;
+  background: #fffdf8;
+  border-left: 3px solid #f0c64d;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tt-ep-scene-head small {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0d9488;
+  letter-spacing: 0.1em;
+}
+.tt-ep-scene-head h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #e6534a;
+  line-height: 1.1;
+}
+.tt-ep-narration {
+  font-size: 14px !important;
+  line-height: 1.54 !important;
+  color: #1c1917 !important;
+  font-weight: 500 !important;
+}
+.tt-ep-dialogues {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.tt-ep-bubble {
+  padding: 10px 13px;
+  border-radius: 14px;
+  background: #eff6ff;
+  border-left: 4px solid #2563eb;
+}
+.tt-ep-bubble.is-c1 { background: #fdf2f8; border-left-color: #ec4899; }
+.tt-ep-bubble.is-c2 { background: #f0fdf4; border-left-color: #16a34a; }
+.tt-ep-bubble strong {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  color: #172b4d;
+  margin-bottom: 2px;
+}
+.tt-ep-bubble p {
+  font-size: 13.5px !important;
+  line-height: 1.42 !important;
+  color: #1c1917 !important;
+  font-style: italic;
+}
+
+.tt-ep-foot {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 20px;
+  background: #faf6ee;
+  border-top: 1.5px solid rgba(58, 33, 24, 0.14);
+}
+.tt-ep-progress-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+.tt-ep-progress-bar {
+  width: 100%;
+  max-width: 420px;
+  height: 9px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  overflow: hidden;
+}
+.tt-ep-progress-bar span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2563eb, #16a34a);
+  transition: width 0.3s ease;
+}
+.tt-ep-progress-wrap small {
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #0d9488;
+}
+
+@media (max-width: 960px) {
+  .tt-premiere-home, .tt-real-ep-card { grid-template-columns: 1fr; }
+  .tt-ep-stage { grid-template-columns: 1fr; grid-template-rows: 1fr auto; }
+  .tt-ep-sidebar { border-left: none; border-top: 3px solid #f0c64d; max-height: 36vh; }
+}
+
+
+/* Fix unreadable dark-navy heading on dark-brown Playhouse background */
+.tt-playhouse .tt-psb-band {
+  padding: 32px 28px;
+  border-radius: 26px;
+  background: #fff9ee;
+  border: 2px solid rgba(240, 198, 77, 0.55);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.25);
+}
+.tt-playhouse .tt-psb-head h2 {
+  color: #1d4ed8 !important;
+}
+.tt-playhouse .tt-psb-head p {
+  color: #2c3036 !important;
+}
+
+/* Crisp readable Bookmark button on cream premiere/episode cards */
+.tt-real-ep-copy .tt-ph-btn-sec,
+.tt-premiere-copy .tt-ph-btn-sec {
+  color: #1c1917 !important;
+  background: #fff9e6 !important;
+  border: 2px solid rgba(217, 119, 6, 0.55) !important;
+}
+.tt-real-ep-copy .tt-ph-btn-sec:hover,
+.tt-premiere-copy .tt-ph-btn-sec:hover {
+  background: #fef3c7 !important;
+  border-color: #d97706 !important;
+}
+
+
+/* ============================================================
+   ZERO-CROP, ZERO-SCROLL TICKET BOOTH PAYMENT GATEWAY
+   (92vw x 99.5dvh · 62% Uncropped Poster / 38% Compact Copy)
+   ============================================================ */
+.tt-pay-booth {
+  width: 92vw;
+  height: 99.5dvh;
+  max-height: 99.5dvh;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 3px solid #f0c64d;
+  box-shadow: 0 28px 70px rgba(72, 42, 24, 0.28);
+  color: #1c1917;
+}
+.tt-pay-booth-head {
+  flex-shrink: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 20px;
+  background: linear-gradient(90deg, #fff5dc 0%, #f0fdfa 100%);
+  border-bottom: 2px dashed rgba(13, 148, 136, 0.28);
+}
+.tt-pay-booth-head .tt-t92-exit-red {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 2px solid #991b1b;
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  color: #fff !important;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  box-shadow: 0 3px 0 #7f1d1d;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+.tt-pay-booth-head .tt-t92-exit-red:hover {
+  transform: translateY(-1px);
+  background: linear-gradient(135deg, #f87171 0%, #dc2626 100%);
+}
+.tt-pay-booth-head-left h2 {
+  margin-top: 2px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.15rem, 1.8vw, 1.5rem);
+  font-weight: 400;
+  color: #0d9488;
+  line-height: 1.05;
+}
+.tt-pay-booth-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 62%) minmax(340px, 38%);
+}
+.tt-pay-booth-art {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255, 224, 150, 0.28) 0%, transparent 68%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 210, 120, 0.07) 0 12px,
+      transparent 12px 24px
+    ),
+    #23140e;
+  padding: 12px;
+  overflow: hidden;
+}
+.tt-pay-booth-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.42);
+  display: block;
+}
+.tt-pay-booth-tag {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: rgba(16, 10, 7, 0.88);
+  border: 1.5px solid #f0c64d;
+  color: #ffd24d;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.tt-pay-booth-copy {
+  padding: 14px 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+  background: linear-gradient(180deg, #fffdf8 0%, #fff8eb 100%);
+  border-left: 3px solid #f0c64d;
+}
+.tt-pay-booth-title {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.38rem, 2.15vw, 1.9rem);
+  font-weight: 400;
+  color: #1d4ed8;
+  line-height: 1.04;
+}
+.tt-pay-booth-sub {
+  font-size: 13.5px !important;
+  line-height: 1.36 !important;
+  color: #2c3036 !important;
+  font-weight: 500 !important;
+}
+.tt-pay-booth-starring {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  color: #3a2118;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tt-pay-booth-starring small {
+  font-weight: 800;
+  margin-right: 1px;
+  flex-shrink: 0;
+}
+.tt-pay-booth-starring span {
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-weight: 700;
+  font-size: 11px;
+  white-space: nowrap;
+}
+.tt-pay-booth-ledger {
+  padding: 10px 15px;
+  border-radius: 16px;
+  background: #fff4d6;
+  border: 2px solid #f0c64d;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tt-pay-booth-ledger > div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 600;
+  color: #3a2118;
+}
+.tt-pay-booth-ledger > div.is-total {
+  padding-top: 6px;
+  border-top: 2px dashed rgba(180, 83, 9, 0.35);
+  font-weight: 800;
+}
+.tt-pay-booth-ledger .is-num {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 17.5px;
+  font-weight: 400;
+  color: #1d4ed8;
+  letter-spacing: 0.03em;
+}
+.tt-pay-booth-ledger .is-num em {
+  font-family: 'Josefin Sans', var(--font-josefin), sans-serif;
+  font-size: 11.5px;
+  font-style: italic;
+  font-weight: 700;
+}
+.tt-pay-booth-ledger .is-num.is-cost { color: #dc2626; }
+.tt-pay-booth-ledger .is-num.is-after { color: #16a34a; }
+
+.tt-pay-booth-perks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 7px;
+}
+.tt-pay-booth-perks > div {
+  padding: 7px 6px;
+  border-radius: 12px;
+  text-align: center;
+  border: 1.5px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.tt-pay-booth-perks strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.05;
+}
+.tt-pay-booth-perks span {
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.tt-pay-booth-perks .is-p1 { background: #eff6ff; border-color: #93c5fd; color: #1d4ed8; }
+.tt-pay-booth-perks .is-p2 { background: #f0fdf4; border-color: #86efac; color: #15803d; }
+.tt-pay-booth-perks .is-p3 { background: #fdf2f8; border-color: #f9a8d4; color: #be185d; }
+
+.tt-pay-booth-note {
+  font-size: 11.5px !important;
+  line-height: 1.32 !important;
+  color: #4b5563 !important;
+  font-weight: 600 !important;
+}
+.tt-pay-booth-actions {
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 8px;
+}
+.tt-pay-booth-go {
+  width: 100%;
+  padding: 11px 12px;
+  border-radius: 999px;
+  border: 2px solid #15803d;
+  background: linear-gradient(135deg, #16a34a 0%, #22c55e 100%);
+  color: #fff;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 0 #14532d;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform 0.16s ease;
+}
+.tt-pay-booth-go:hover { transform: translateY(-2px); }
+.tt-pay-booth-back {
+  width: 100%;
+  padding: 10px 10px;
+  border-radius: 999px;
+  border: 2px solid rgba(58, 33, 24, 0.25);
+  background: #fff;
+  color: #1c1917;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.16s ease;
+}
+.tt-pay-booth-back:hover { background: #fef3c7; border-color: #d97706; }
+
+@media (max-width: 960px) {
+  .tt-pay-booth { width: 96vw; height: 96dvh; }
+  .tt-pay-booth-body { grid-template-columns: 1fr; grid-template-rows: 42% 58%; }
+  .tt-pay-booth-copy { border-left: none; border-top: 3px solid #f0c64d; overflow-y: auto; }
+  .tt-pay-booth-actions { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   GLOBAL SLEEK SCROLLBAR: CHROME 121+ SAFE
+   Removes `scrollbar-color` override so Chrome renders our slim
+   5px dark-grey track + crisp short red needle handle (NO giant bar!).
+   ============================================================ */
+@supports not selector(::-webkit-scrollbar) {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #ef4444 #1f2937;
+  }
+}
+*::-webkit-scrollbar {
+  width: 9px !important;
+  height: 9px !important;
+}
+*::-webkit-scrollbar-button {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+*::-webkit-scrollbar-track {
+  background: #1f2937 !important;
+  border-radius: 999px !important;
+}
+*::-webkit-scrollbar-thumb {
+  background: #ef4444 !important;
+  background-clip: content-box !important;
+  border-radius: 999px !important;
+  border: 2px solid #1f2937 !important;
+  min-height: 36px !important;
+  min-width: 36px !important;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #f87171 !important;
+  background-clip: content-box !important;
+}
+*::-webkit-scrollbar-corner {
+  background: #1f2937 !important;
+}
+
+/* ============================================================
+   LOVELY LIGHT TEXTURED BACKDROP FOR ALL 99.5dvh x 92vw MODALS
+   (Replaces dark blank void on both sides with warm art deco)
+   ============================================================ */
+.tt-ph-modal-backdrop,
+.tt-reader-backdrop,
+.tt-ep-backdrop {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 224, 150, 0.55) 0%, transparent 45%),
+    radial-gradient(circle at 80% 80%, rgba(167, 243, 208, 0.45) 0%, transparent 45%),
+    radial-gradient(rgba(180, 120, 60, 0.16) 1.5px, transparent 1.5px),
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 248, 232, 0.92) 0px,
+      rgba(255, 248, 232, 0.92) 14px,
+      rgba(248, 232, 198, 0.92) 14px,
+      rgba(248, 232, 198, 0.92) 28px
+    ) !important;
+  background-size: 100% 100%, 100% 100%, 22px 22px, 100% 100% !important;
+  backdrop-filter: blur(6px) !important;
+}
+
+/* ============================================================
+   UNIFIED MODAL CONTROL BUTTONS (IDENTICAL LUCKIEST GUY SIZE)
+   ← BACK (Green) · ❚❚ PAUSE (Blue) · EXIT ✕ (Red)
+   ============================================================ */
+.tt-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 18px !important;
+  border-radius: 999px !important;
+  border: 2px solid transparent !important;
+  color: #ffffff !important;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.05em !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.tt-ctrl-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.tt-ctrl-btn.is-back {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+  border-color: #15803d !important;
+  box-shadow: 0 3px 0 #14532d !important;
+}
+.tt-ctrl-btn.is-pause {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 3px 0 #1e3a8a !important;
+}
+.tt-ctrl-btn.is-exit {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  border-color: #991b1b !important;
+  box-shadow: 0 3px 0 #7f1d1d !important;
+}
+
+/* ============================================================
+   UNIFIED MODAL CONTROL BUTTONS (IDENTICAL LUCKIEST GUY SIZE)
+   ← BACK (Green) · ❚❚ PAUSE (Blue) · EXIT ✕ (Red)
+   ============================================================ */
+.tt-ctrl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 8px 18px !important;
+  border-radius: 999px !important;
+  border: 2px solid transparent !important;
+  color: #ffffff !important;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif !important;
+  font-size: 14.5px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.05em !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+  cursor: pointer;
+  transition: transform 0.14s ease, filter 0.14s ease;
+}
+.tt-ctrl-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+.tt-ctrl-btn.is-back {
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+  border-color: #15803d !important;
+  box-shadow: 0 3px 0 #14532d !important;
+}
+.tt-ctrl-btn.is-pause {
+  background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%) !important;
+  border-color: #1d4ed8 !important;
+  box-shadow: 0 3px 0 #1e3a8a !important;
+}
+.tt-ctrl-btn.is-exit {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+  border-color: #991b1b !important;
+  box-shadow: 0 3px 0 #7f1d1d !important;
+}
+
+/* ============================================================
+   UNIFORM CARD HEADER (SHARE TOP-RIGHT) + EQUAL 50/50 BUTTONS
+   ============================================================ */
+.tt-card-kicker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tt-card-kicker-row .tt-ph-file-kicker {
+  min-width: 0;
+}
+.tt-card-kicker-row .tt-share-btn,
+.tt-card-kicker-row button {
+  flex-shrink: 0;
+}
+
+.tt-real-ep-cast {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 5px !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+}
+.tt-real-ep-cast strong {
+  flex-shrink: 0;
+}
+.tt-real-ep-cast span {
+  white-space: nowrap !important;
+  padding: 3px 9px !important;
+  font-size: 11px !important;
+}
+
+.tt-real-ep-copy .tt-ph-row-actions,
+.tt-premiere-copy .tt-an-spot-actions {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100% !important;
+  margin-top: 6px !important;
+}
+.tt-real-ep-copy .tt-ph-btn-watch,
+.tt-real-ep-copy .tt-ph-btn-sec,
+.tt-premiere-copy .tt-ph-btn-watch,
+.tt-premiere-copy .tt-ph-btn-sec {
+  width: 100% !important;
+  min-height: 46px !important;
+  padding: 10px 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  border-radius: 999px !important;
+  font-size: 14px !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+}
+.tt-real-ep-copy .tt-ph-btn-watch,
+.tt-premiere-copy .tt-ph-btn-watch {
+  border: 2px solid #c2410c !important;
+  background: linear-gradient(135deg, #f97316 0%, #ef4444 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 0 #9a3412 !important;
+}
+.tt-real-ep-copy .tt-ph-btn-sec,
+.tt-premiere-copy .tt-ph-btn-sec {
+  border: 2px solid #0f766e !important;
+  background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 0 #115e59 !important;
+}
+.tt-real-ep-copy .tt-ph-btn-sec:hover,
+.tt-premiere-copy .tt-ph-btn-sec:hover {
+  background: linear-gradient(135deg, #2dd4bf 0%, #0d9488 100%) !important;
+  transform: translateY(-1px);
+}
+.tt-real-ep-copy .tt-ph-btn-sec.is-saved {
+  border-color: #15803d !important;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%) !important;
+  box-shadow: 0 4px 0 #14532d !important;
+}
+
+/* ============================================================
+   REALISTIC VINTAGE CINEMA TICKET WITH BARCODE (15s Seat Prep)
+   ============================================================ */
+.tt-cinema-ticket {
+  position: relative;
+  width: min(760px, 92%);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2px 190px;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #fffdf5 0%, #fff3d1 100%);
+  border: 2.5px solid #d97706;
+  box-shadow: 0 26px 64px rgba(0, 0, 0, 0.55), inset 0 0 0 4px rgba(255, 255, 255, 0.65);
+  color: #1c1917;
+  text-align: left;
+  overflow: visible;
+}
+.tt-ct-main {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.tt-ct-brand {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 10px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+}
+.tt-ct-brand span { color: #0d9488; }
+.tt-ct-brand b {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #dc2626;
+  color: #fff;
+  font-size: 9.5px;
+  white-space: nowrap;
+}
+.tt-ct-title {
+  margin: 0 !important;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif !important;
+  font-size: clamp(1.5rem, 2.6vw, 2.15rem) !important;
+  font-weight: 400 !important;
+  color: #1d4ed8 !important;
+  line-height: 1.04 !important;
+  text-shadow: none !important;
+}
+.tt-ct-sub {
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #4b5563 !important;
+  text-shadow: none !important;
+}
+.tt-ct-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1.5px dashed rgba(180, 83, 9, 0.45);
+}
+.tt-ct-meta > div {
+  min-width: 0;
+  overflow: hidden;
+}
+.tt-ct-meta small {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 800;
+  color: #78716c;
+  letter-spacing: 0.08em;
+}
+.tt-ct-meta strong {
+  display: block;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: #1c1917;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-ct-meta strong.is-paid { color: #16a34a; }
+.tt-ct-bar-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.tt-ct-bar-wrap .tt-ph-prep-bar {
+  width: 100% !important;
+  max-width: none !important;
+  background: rgba(58, 33, 24, 0.14) !important;
+}
+.tt-ct-bar-wrap small {
+  font-size: 12px;
+  font-weight: 700;
+  color: #3a2118;
+}
+
+.tt-ct-perf {
+  position: relative;
+  border-left: 2.5px dashed rgba(180, 83, 9, 0.55);
+}
+.tt-ct-notch {
+  position: absolute;
+  left: -13px;
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #1a120d;
+  border: 2.5px solid #d97706;
+}
+.tt-ct-notch.is-top { top: -14px; }
+.tt-ct-notch.is-bot { bottom: -14px; }
+
+.tt-ct-stub {
+  padding: 16px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  background: rgba(255, 255, 255, 0.55);
+  border-radius: 0 18px 18px 0;
+}
+.tt-ct-starts {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #b45309;
+}
+.tt-ct-ring {
+  width: 58px;
+  height: 58px;
+  border-radius: 999px;
+  border: 4px solid #dc2626;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
+}
+.tt-ct-ring span {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 20px;
+  color: #dc2626;
+  line-height: 1;
+}
+.tt-ct-barcode {
+  width: 100%;
+  height: 44px;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #1c1917 0px, #1c1917 2px,
+      transparent 2px, transparent 5px,
+      #1c1917 5px, #1c1917 9px,
+      transparent 9px, transparent 11px,
+      #1c1917 11px, #1c1917 12px,
+      transparent 12px, transparent 15px,
+      #1c1917 15px, #1c1917 18px,
+      transparent 18px, transparent 20px
+    );
+}
+.tt-ct-code {
+  font-family: monospace;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #1c1917;
+}
+.tt-ct-stamp {
+  padding: 2px 10px;
+  border-radius: 6px;
+  border: 2px solid #16a34a;
+  color: #16a34a;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 12px;
+  transform: rotate(-4deg);
+}
+.tt-ct-skip-btn {
+  margin-top: 14px;
+  padding: 11px 26px;
+  border-radius: 999px;
+  border: 2px solid #15803d;
+  background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+  color: #fff;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  box-shadow: 0 4px 0 #14532d;
+  cursor: pointer;
+}
+.tt-ct-skip-btn:hover { transform: translateY(-1px); }
+
+@media (max-width: 760px) {
+  .tt-cinema-ticket { grid-template-columns: 1fr; }
+  .tt-ct-perf { border-left: none; border-top: 2.5px dashed rgba(180, 83, 9, 0.55); }
+  .tt-ct-notch { display: none; }
+  .tt-ct-meta { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ============================================================
+   2-COLUMN SEAT PREP STAGE: VINTAGE TICKET + BIG STANDALONE TIMER
+   ============================================================ */
+.tt-prep-stage-wrap {
+  width: min(1140px, 95%) !important;
+  gap: 18px !important;
+}
+.tt-prep-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1.48fr) minmax(260px, 0.72fr);
+  gap: 24px;
+  align-items: center;
+}
+.tt-prep-grid .tt-cinema-ticket {
+  width: 100% !important;
+  grid-template-columns: minmax(0, 1fr) 2px 158px !important;
+}
+.tt-ct-brand span,
+.tt-ct-brand b {
+  white-space: nowrap !important;
+}
+.tt-ct-cast {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 11px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.tt-ct-cast small {
+  font-weight: 800;
+  color: #78716c;
+  flex-shrink: 0;
+}
+.tt-ct-cast span {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #eff6ff;
+  border: 1px solid #bfdbfe;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+.tt-ct-meta strong.is-code {
+  font-size: 13.5px !important;
+  white-space: nowrap !important;
+}
+.tt-ct-checklist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: #9ca3af;
+}
+.tt-ct-checklist span.is-ok {
+  color: #15803d;
+}
+.tt-ct-stub-seat {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 28px;
+  color: #1d4ed8;
+  line-height: 1;
+}
+
+.tt-big-timer-card {
+  padding: 24px 20px;
+  border-radius: 26px;
+  background: rgba(18, 12, 9, 0.78);
+  border: 2.5px solid rgba(255, 210, 77, 0.7);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.48);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+.tt-bt-kicker {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: #ffd24d;
+}
+.tt-bt-ring {
+  width: 142px;
+  height: 142px;
+  border-radius: 999px;
+  border: 7px solid #f59e0b;
+  background: radial-gradient(circle, rgba(255, 210, 77, 0.22) 0%, rgba(16, 10, 7, 0.9) 70%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 38px rgba(245, 158, 11, 0.42);
+}
+.tt-bt-ring strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 56px;
+  font-weight: 400;
+  color: #ffffff;
+  line-height: 0.95;
+}
+.tt-bt-ring span {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.14em;
+  color: #ffd24d;
+}
+.tt-bt-status {
+  margin: 0 !important;
+  font-size: 13.5px !important;
+  font-weight: 600 !important;
+  color: #fff8e7 !important;
+  line-height: 1.35 !important;
+}
+.tt-bt-tip {
+  padding: 8px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 210, 77, 0.35);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #fef3c7;
+}
+.tt-prep-bottom {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.tt-prep-wide-bar {
+  width: 100% !important;
+  max-width: 720px !important;
+}
+@media (max-width: 960px) {
+  .tt-prep-grid { grid-template-columns: 1fr; }
+  .tt-prep-grid .tt-cinema-ticket { grid-template-columns: 1fr !important; }
+}
+

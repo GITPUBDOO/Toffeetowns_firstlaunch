@@ -19,6 +19,11 @@ import './tt-04-newspaper-footer.css';
 import './tt-05-passport-puzzles.css';
 import './tt-06-theatre-typography.css';
 import './tt-07-products-legal.css';
+import './tt-08-cinema-ticket.css';
+import './tt-09-episode-reader.css';
+import './tt-10-home-matchmaker.css';
+import './tt-11-mobile-magic.css';
+import './tt-12-step-into-town.css';
 import '@fontsource/luckiest-guy/400.css';
 import '@fontsource/josefin-sans/300.css';
 import '@fontsource/josefin-sans/400.css';
@@ -28,6 +33,8 @@ import '@fontsource/josefin-sans/700.css';
 import Providers from '@/components/Providers';
 import Nav from '@/components/Nav';
 import MobileMenu from '@/components/MobileMenu';
+import MobileBottomNav from '@/components/common/mobile_bottom_nav';
+import EntryFlowGuard from '@/components/common/entry_flow_guard';
 import Footer from '@/components/Footer';
 
 export const metadata = {
@@ -38,9 +45,10 @@ export const metadata = {
 };
 
 export const viewport = {
-  themeColor: '#28140f',
+  themeColor: '#0d1e3c',
   width: 'device-width',
   initialScale: 1,
+  viewportFit: 'cover',
 };
 
 export default function RootLayout({ children }) {
@@ -52,6 +60,8 @@ export default function RootLayout({ children }) {
           <MobileMenu />
           {children}
           <Footer />
+          <MobileBottomNav />
+          <EntryFlowGuard />
         </Providers>
       </body>
     </html>

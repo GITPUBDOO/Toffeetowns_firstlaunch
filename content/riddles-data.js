@@ -71,7 +71,7 @@ export const RIDDLE_TEMPLATES = [
     options: [
       { id: 'a', label: 'Mail Balloon', correct: true, reply: 'Sky-high accuracy! That balloon never misses a rooftop drop.' },
       { id: 'b', label: 'Caramel Barrel', correct: false, reply: 'Far too heavy to float on a morning breeze!' },
-      { id: 'c', label: 'Lantern Post', correct: false, reply: 'Lantern posts stay firmly bolted along the pier.' },
+      { id: 'c', label: 'Signal Tower', correct: false, reply: 'Signal towers stay firmly bolted along the pier.' },
     ],
   },
 ];

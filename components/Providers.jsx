@@ -29,7 +29,8 @@ import { MediaViewerProvider } from '@/components/MediaViewer';
 export default function Providers({ children }) {
   const pathname = usePathname();
   const isStudio = pathname === '/studio';
-  const [booted, setBooted] = useState(false);
+  const isWelcome = pathname === '/welcome';
+  const [booted, setBooted] = useState(true);
 
   /* hydrate persisted stores once, on the client + sync Firebase Auth session */
   useEffect(() => {
@@ -101,7 +102,7 @@ export default function Providers({ children }) {
     <>
       {!booted && <Preloader onDone={() => { sessionStorage.setItem('gl-booted', '1'); setBooted(true); }} />}
       <AntiCopyShield />
-      <WayDots />
+      {!isWelcome && <WayDots />}
       {children}
       <CartDrawer />
       <WishDrawer />
@@ -111,7 +112,7 @@ export default function Providers({ children }) {
       <ProductCard />
       <Toasts />
       <div className="grain" />
-      <Concierge />
+      {!isWelcome && <Concierge />}
       <RegisterModal />
     </>
     </MediaViewerProvider>

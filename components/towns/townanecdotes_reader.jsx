@@ -31,7 +31,7 @@ const MINI_GAMES = [
     clue: 'Hint: Whoever keeps the warmest ovens along the timber pier!',
     options: [
       { id: 'a', label: 'The Harbour Baker waving a wooden paddle', correct: true, reply: 'Bullseye! Not a single sea-salt caramel crust gets left waiting!' },
-      { id: 'b', label: 'The tallest street lantern on the corner', correct: false, reply: 'Lanterns glow brightly, though they aren’t great at ringing bells!' },
+      { id: 'b', label: 'The tallest electric streetlamp on the corner', correct: false, reply: 'Streetlamps shine brightly, though they aren’t great at ringing bells!' },
       { id: 'c', label: 'A polite row of crossing canal ducks', correct: false, reply: 'They only pause traffic — never speed it up!' },
     ],
   },
@@ -96,7 +96,6 @@ export default function TownAnecdotesReader({
       activeTab={modalTab}
       onTabChange={setModalTab}
       onBack={handleBack}
-      onPause={onPause}
       onExit={onExit}
       tabs={[
         { id: 'story', label: '📖 3-Scene Story' },

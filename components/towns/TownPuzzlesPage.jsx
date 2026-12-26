@@ -19,6 +19,8 @@ import ShowFeedbackCard from '@/components/towns/ShowFeedbackCard';
 import TownDispatchBar from '@/components/home/TownDispatchBar';
 import ProductShowcaseBand from '@/components/towns/ProductShowcaseBand';
 import ShareLinkButton from '@/components/home/ShareLinkButton';
+import TownFilterDropdown from '@/components/towns/town_filter_dropdown';
+import ChoiceStageShell from '@/components/games/ChoiceStageShell';
 import { TOWN_PUZZLES } from '@/content/puzzles';
 import { getToffeeMonth, CONFECTION_YEAR } from '@/content/calendar';
 import { useCoinStore } from '@/store/useCoinStore';
@@ -36,6 +38,7 @@ export default function TownPuzzlesPage() {
   const displayName = isRegistered && userName ? userName : '';
   const say = (text) => personalizeCopy(text, displayName);
 
+  const [townFilter, setTownFilter] = useState('all');
   const [activePuzzle, setActivePuzzle] = useState(null);
   const [step, setStep] = useState('lobby'); // lobby | pay | choose | play | ending
   const [advocate, setAdvocate] = useState(null);
@@ -228,15 +231,25 @@ export default function TownPuzzlesPage() {
   return (
     <main className="pz-page">
       <TownPageHero
-        eyebrow="Town Puzzles · You Are Needed Here, Traveller"
-        title="Step In &"
-        accent="Solve the Mystery."
-        description="Three neighbours are waiting with completely different ideas, Traveller—and only your decisions can save the day! Enter the 99.5vh puzzle theatre, confirm your ticket, pick your ally, navigate three branching rounds, and earn Legacy Points and collectible cards."
+        eyebrow="Town Twist · You Are Needed Here, Traveller"
+        title="Pick an Ally &"
+        accent="Solve the Twist."
+        description="Three neighbours are waiting with completely different ideas, Traveller—and only your decisions can save the day! Enter the 99.5vh Town Twist stage, confirm your 100-coin ticket, navigate three branching rounds, and earn Legacy Points and collectible cards."
         image="/images/toffeetowns/commonwealth/caramel-cove-canal.jpg"
       />
 
       {/* CLEAN LOBBY ON THE PAGE */}
       <div className="pz-wrap">
+        <TownFilterDropdown
+          id="twist-town-filter"
+          value={townFilter}
+          onChange={setTownFilter}
+          liveTownIds={['caramel-cove']}
+          heading="Filter Mysteries by"
+          accent="Town"
+          hint="Pick a Commonwealth town to jump into its branching mystery case."
+        />
+
         {notice ? (
           <div className="pz-notice" role="status">
             {notice}{' '}
@@ -259,44 +272,90 @@ export default function TownPuzzlesPage() {
           </div>
         )}
 
-        <div className="pz-lobby-grid">
-          {TOWN_PUZZLES.map((p) => {
+        <div className="tt-dab-stack" style={{ marginTop: 18, marginBottom: 28 }}>
+          {(townFilter === 'all' ? TOWN_PUZZLES : TOWN_PUZZLES.filter((p) => p.townId === townFilter)).map((p, idx) => {
             const owned = unlocked.includes(`puzzle:${p.id}`);
+            const isRev = idx % 2 === 1;
+            const mediaPane = (
+              <div className="tt-dab-media">
+                <img src={p.image} alt={p.title} />
+                <span className="tt-dab-counter">
+                  {p.status === 'live' ? (owned ? 'UNLOCKED ✓' : '● LIVE NOW') : 'OPENING SOON'}
+                </span>
+              </div>
+            );
+            const copyPane = (
+              <div className="tt-dab-copy">
+                <div className="tt-dab-fixed-top">
+                  <div className="tt-dab-top" style={{ flexWrap: 'nowrap', gap: 6 }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'nowrap', minWidth: 0 }}>
+                      <span className="tt-dab-pill" style={{ whiteSpace: 'nowrap' }}>
+                        🧩 Mystery Files
+                      </span>
+                      <span
+                        style={{
+                          padding: '4px 10px',
+                          borderRadius: 999,
+                          background: '#fef3c7',
+                          border: '1.5px solid #e7c56a',
+                          color: '#92400e',
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          letterSpacing: '0.05em',
+                          textTransform: 'uppercase',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        📍 {p.townName}
+                      </span>
+                    </div>
+                  </div>
+                  <h3>{p.title}</h3>
+                  <div className="tt-dab-meta">
+                    <span><strong>Format:</strong> 3-Stage Branching Decision Mystery</span>
+                    <span><strong>Entry:</strong> {owned ? 'Unlocked ✓' : `${p.entryCost} Coins`} · Alt path: +{p.switchCost} Coins</span>
+                  </div>
+                </div>
+
+                <div className="tt-dab-scroll-body">
+                  <p className="tt-dab-text">{p.hook}</p>
+                  <p className="tt-dab-text">
+                    Pick one of three townsfolk with wildly competing ideas, navigate three cheeky decision rounds, and unlock alternate endings — every previously unlocked path stays free to replay anytime!
+                  </p>
+                </div>
+
+                <div className="tt-dab-foot">
+                  <div className="tt-dab-nav">
+                    <button
+                      type="button"
+                      className="tt-dab-nav-btn"
+                      onClick={() => openPuzzleGateway(p)}
+                      disabled={p.status !== 'live'}
+                    >
+                      {p.status === 'live' ? (owned ? 'Enter Mystery →' : 'Help Solve This →') : 'Coming Soon'}
+                    </button>
+                  </div>
+                  <ShareLinkButton url={`/town-puzzles?puzzle=${p.id}`} title={p.title} compact />
+                </div>
+              </div>
+            );
             return (
               <article
                 key={p.id}
-                className={`pz-lobby-card${p.status === 'live' ? ' is-live' : ''}`}
+                className={`tt-dab-band${isRev ? ' is-reverse' : ''}`}
+                style={{ '--dab-c': idx % 2 === 0 ? '#0d9488' : '#2563eb' }}
               >
-                <div className="pz-lobby-img">
-                  <img src={p.image} alt={p.title} />
-                  <span className={`pz-status-pill${p.status === 'live' ? ' is-live' : ''}`}>
-                    {p.status === 'live' ? (owned ? '● UNLOCKED' : '● LIVE NOW') : 'OPENING SOON'}
-                  </span>
-                </div>
-                <div className="pz-lobby-body">
-                  <small>{p.townName} · 3-Stage Decision Mystery</small>
-                  <h2>{p.title}</h2>
-                  <p>{p.hook}</p>
-                  <div className="pz-lobby-foot">
-                    <span>
-                      Entry: <b>{p.entryCost} Coins</b> · Switch: <b>+{p.switchCost}</b>
-                    </span>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                      <ShareLinkButton
-                        url={`/town-puzzles?puzzle=${p.id}`}
-                        title={p.title}
-                        compact
-                      />
-                      <button
-                        type="button"
-                        className="tt-ph-btn-watch"
-                        onClick={() => openPuzzleGateway(p)}
-                      >
-                        {p.status === 'live' ? (owned ? 'Enter Puzzle →' : 'Help Solve This →') : 'Coming Soon'}
-                      </button>
-                    </div>
-                  </div>
-                </div>
+                {isRev ? (
+                  <>
+                    {copyPane}
+                    {mediaPane}
+                  </>
+                ) : (
+                  <>
+                    {mediaPane}
+                    {copyPane}
+                  </>
+                )}
               </article>
             );
           })}
@@ -305,246 +364,220 @@ export default function TownPuzzlesPage() {
         <ProductShowcaseBand product="puzzles" />
       </div>
 
-      {/* ============================================================
-          99.5dvh × 92vw IMMERSIVE PUZZLE THEATRE MODAL (via Portal!)
-          Mounted directly on document.body so NO parent transform can
-          ever shift or crop its height.
-          ============================================================ */}
-      {mounted && step !== 'lobby' && activePuzzle && createPortal(
-        <div className="tt-theater-92-backdrop" role="dialog" aria-modal="true" aria-label={activePuzzle.title}>
-          <div className="tt-theater-92-frame">
-            {/* Shared Header Bar */}
-            <header className="tt-t92-header">
-              <div>
-                <small>
-                  {activePuzzle.townName.toUpperCase()} ·{' '}
-                  {step === 'pay' && 'STEP 1 OF 4 · HARBOUR BRIEFING'}
-                  {step === 'choose' && 'STEP 2 OF 4 · CHOOSE YOUR ALLY'}
-                  {step === 'play' && `STEP 3 OF 4 · STAGE ${stageIdx + 1} OF ${activePuzzle.stages.length}`}
-                  {step === 'ending' && 'STEP 4 OF 4 · FINAL OUTCOME & REWARDS'}
-                </small>
-                <h2>{activePuzzle.title}</h2>
-              </div>
-
-              <div className="tt-t92-controls">
-                {step === 'play' && (
-                  <span className="pz-score-pill">SCORE: <b>{score} / 10</b></span>
-                )}
-                {step === 'play' && score < 9 && !switchUsed && (
-                  <button
-                    type="button"
-                    className="pz-switch-btn"
-                    onClick={() => setShowSwitchModal(true)}
-                  >
-                    ↻ Switch Ally (+{activePuzzle.switchCost})
-                  </button>
-                )}
-                {step === 'choose' && (
-                  <button
-                    type="button"
-                    className="pz-back-btn is-luckiest-blue"
-                    onClick={() => setStep('pay')}
-                  >
-                    ← Back
-                  </button>
-                )}
-                {step === 'play' && (
-                  <button type="button" className="pz-pause-btn is-luckiest-green" onClick={() => setPaused(true)}>
-                    ❚❚ Pause
-                  </button>
-                )}
-                <button type="button" className="pz-exit-btn is-luckiest-red" onClick={exitClean}>
-                  Exit ✕
+      {/* STANDARDIZED 99.5dvh × 92vw STAGE — reuses <ChoiceStageShell>! */}
+      <ChoiceStageShell
+        open={Boolean(mounted && step !== 'lobby' && activePuzzle)}
+        eyebrow={
+          activePuzzle
+            ? `${activePuzzle.townName.toUpperCase()} · ${step === 'pay'
+              ? 'STEP 1 OF 4 · HARBOUR BRIEFING'
+              : step === 'choose'
+                ? 'STEP 2 OF 4 · CHOOSE YOUR ALLY'
+                : step === 'play'
+                  ? `STEP 3 OF 4 · STAGE ${stageIdx + 1} OF ${activePuzzle.stages.length}`
+                  : 'STEP 4 OF 4 · FINAL OUTCOME & REWARDS'
+            }`
+            : ''
+        }
+        title={activePuzzle?.title || ''}
+        onBack={step === 'choose' ? () => setStep('pay') : undefined}
+        onPause={step === 'play' ? () => setPaused(true) : undefined}
+        onExit={exitClean}
+        footer={<TownDispatchBar compact />}
+        extraControls={
+          activePuzzle && step === 'play' ? (
+            <>
+              <span className="pz-score-pill">SCORE: <b>{score} / 10</b></span>
+              {score < 9 && !switchUsed && (
+                <button
+                  type="button"
+                  className="pz-switch-btn"
+                  onClick={() => setShowSwitchModal(true)}
+                >
+                  ↻ Switch Ally (+{activePuzzle.switchCost})
                 </button>
+              )}
+            </>
+          ) : null
+        }
+      >
+        <div className="tt-t92-body">
+          {/* STEP 1: PAYMENT GATEWAY / DEDUCTION CONFIRM */}
+          {step === 'pay' && (
+            <div className="tt-t92-pay-grid">
+              <div className="tt-t92-pay-art">
+                <img src={activePuzzle.image} alt={activePuzzle.title} />
               </div>
-            </header>
-
-            {/* Scrollable Inner Content */}
-            <div className="tt-t92-body">
-              {/* STEP 1: PAYMENT GATEWAY / DEDUCTION CONFIRM */}
-              {step === 'pay' && (
-                <div className="tt-t92-pay-grid">
-                  <div className="tt-t92-pay-art">
-                    <img src={activePuzzle.image} alt={activePuzzle.title} />
+              <div className="tt-t92-pay-copy">
+                <span className="tt-ph-file-kicker"><i></i> Emergency Harbour Briefing · {activePuzzle.townName}</span>
+                <h3>Lock Four Needs Your Help{displayName ? `, ${displayName}` : ''}!</h3>
+                <p>{say(activePuzzle.hook)}</p>
+                <div className="tt-ph-ledger-box">
+                  <div><span>Current Cocoa Coin Balance</span><strong>{balance} coins</strong></div>
+                  <div>
+                    <span>Town Puzzle Ticket Cost</span>
+                    <strong className="is-cost">
+                      {unlocked.includes(`puzzle:${activePuzzle.id}`)
+                        ? '0 coins (Pass Active!)'
+                        : `− ${activePuzzle.entryCost} coins`}
+                    </strong>
                   </div>
-                  <div className="tt-t92-pay-copy">
-                    <span className="tt-ph-file-kicker"><i></i> Emergency Harbour Briefing · {activePuzzle.townName}</span>
-                    <h3>Lock Four Needs Your Help{displayName ? `, ${displayName}` : ''}!</h3>
-                    <p>{say(activePuzzle.hook)}</p>
-                    <div className="tt-ph-ledger-box">
-                      <div><span>Current Cocoa Coin Balance</span><strong>{balance} coins</strong></div>
-                      <div>
-                        <span>Town Puzzle Ticket Cost</span>
-                        <strong className="is-cost">
-                          {unlocked.includes(`puzzle:${activePuzzle.id}`)
-                            ? '0 coins (Pass Active!)'
-                            : `− ${activePuzzle.entryCost} coins`}
-                        </strong>
-                      </div>
-                      <div className="is-total">
-                        <span>Balance After Entry</span>
-                        <strong>
-                          {unlocked.includes(`puzzle:${activePuzzle.id}`)
-                            ? `${balance} coins`
-                            : `${Math.max(0, balance - activePuzzle.entryCost)} coins`}
-                        </strong>
-                      </div>
-                    </div>
-                    <p className="tt-ph-confirm-note">
-                      Your neighbours are waiting at the dock, Traveller! Step through three lively
-                      decisions at your own pace, pause whenever you like, and earn <strong>Legacy Points</strong> plus a keepsake card for your Passport.
-                    </p>
-                    <div className="tt-ph-confirm-actions">
-                      {!unlocked.includes(`puzzle:${activePuzzle.id}`) && balance < activePuzzle.entryCost ? (
-                        <Link href="/town-treasury" className="pz-recharge-btn" onClick={exitClean}>
-                          🪙 Want to Recharge? ({balance}/{activePuzzle.entryCost}) →
-                        </Link>
-                      ) : (
-                        <button type="button" className="tt-ph-btn-watch" onClick={openPayConfirm}>
-                          Step Inside the Harbour →
-                        </button>
-                      )}
-                      <button type="button" className="tt-ph-btn-sec" onClick={exitClean}>
-                        Maybe Later
-                      </button>
-                      {process.env.NODE_ENV === 'development' && unlocked.includes(`puzzle:${activePuzzle.id}`) && (
-                        <button
-                          type="button"
-                          className="pz-dev-reset-btn"
-                          onClick={() => revokeUnlock(`puzzle:${activePuzzle.id}`)}
-                          title="Developer helper: clear this pass to re-test the 150-coin gate & recharge flow"
-                        >
-                          ↻ Reset Pass (Dev)
-                        </button>
-                      )}
-                    </div>
+                  <div className="is-total">
+                    <span>Balance After Entry</span>
+                    <strong>
+                      {unlocked.includes(`puzzle:${activePuzzle.id}`)
+                        ? `${balance} coins`
+                        : `${Math.max(0, balance - activePuzzle.entryCost)} coins`}
+                    </strong>
                   </div>
                 </div>
-              )}
+                <p className="tt-ph-confirm-note">
+                  Your neighbours are waiting at the dock, Traveller! Step through three lively
+                  decisions at your own pace, pause whenever you like, and earn <strong>Legacy Points</strong> plus a keepsake card for your Passport.
+                </p>
+                <div className="tt-ph-confirm-actions">
+                  {!unlocked.includes(`puzzle:${activePuzzle.id}`) && balance < activePuzzle.entryCost ? (
+                    <Link href="/town-treasury" className="pz-recharge-btn" onClick={exitClean}>
+                      🪙 Want to Recharge? ({balance}/{activePuzzle.entryCost}) →
+                    </Link>
+                  ) : (
+                    <button type="button" className="tt-ph-btn-watch" onClick={openPayConfirm}>
+                      Step Inside the Harbour →
+                    </button>
+                  )}
+                  <button type="button" className="tt-ph-btn-sec" onClick={exitClean}>
+                    Maybe Later
+                  </button>
+                  {process.env.NODE_ENV === 'development' && unlocked.includes(`puzzle:${activePuzzle.id}`) && (
+                    <button
+                      type="button"
+                      className="pz-dev-reset-btn"
+                      onClick={() => revokeUnlock(`puzzle:${activePuzzle.id}`)}
+                      title="Developer helper: clear this pass to re-test the 150-coin gate & recharge flow"
+                    >
+                      ↻ Reset Pass (Dev)
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          )}
 
-              {/* STEP 2: FULL-WIDTH CRISIS BRIEF + BIG HORIZONTAL ALLY CARDS */}
-              {step === 'choose' && (
-                <div className="pz-choose-full">
-                  <div className="pz-crisis-brief">
-                    <div className="pz-crisis-copy">
-                      <span className="tt-ph-file-kicker"><i></i> Emergency Dispatch · {activePuzzle.townName}</span>
-                      <p>{say(activePuzzle.hook)}</p>
+          {/* STEP 2: FULL-WIDTH CRISIS BRIEF + BIG HORIZONTAL ALLY CARDS */}
+          {step === 'choose' && (
+            <div className="pz-choose-full">
+              <div className="pz-crisis-brief">
+                <div className="pz-crisis-copy">
+                  <span className="tt-ph-file-kicker"><i></i> Emergency Dispatch · {activePuzzle.townName}</span>
+                  <p>{say(activePuzzle.hook)}</p>
+                </div>
+                <div className="pz-crisis-stats">
+                  <span><strong>200</strong> Warm Pies</span>
+                  <span><strong>3</strong> Rounds</span>
+                  <span><strong>10/10</strong> Goal Score</span>
+                </div>
+              </div>
+
+              <div className="pz-ally-stack">
+                {activePuzzle.advocates.map((adv) => (
+                  <button
+                    key={adv.id}
+                    type="button"
+                    className="pz-ally-row"
+                    style={{ '--adv-c': adv.accent }}
+                    onClick={() => pickAdvocate(adv)}
+                  >
+                    <div className="pz-ally-portrait">
+                      <img src={adv.avatar} alt={adv.name} draggable={false} />
                     </div>
-                    <div className="pz-crisis-stats">
-                      <span><strong>200</strong> Warm Pies</span>
-                      <span><strong>3</strong> Rounds</span>
-                      <span><strong>10/10</strong> Goal Score</span>
+                    <div className="pz-ally-info">
+                      <div className="pz-ally-head">
+                        <h3>{adv.name}</h3>
+                        <span className="pz-ally-bonus">Starts +{adv.startScore}/10</span>
+                      </div>
+                      <small>{adv.role}</small>
+                      <p>“{adv.pitch}”</p>
+                      <span className="pz-adv-go">Back {adv.name.split(' ')[0]}’s Plan →</span>
                     </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* STEP 3: 3 DECISION STAGES */}
+          {step === 'play' && stage && (
+            <div className="pz-play-grid">
+              <div className="pz-play-img">
+                <img src={stage.image} alt={stage.prompt} />
+              </div>
+              <div className="pz-play-copy">
+                <div className="pz-prompt-head">
+                  <h3>{say(stage.prompt)}</h3>
+                  {stage.hint && !lastOutcome && (
+                    <button
+                      type="button"
+                      className={`pz-hint-btn${showHint ? ' is-open' : ''}`}
+                      onClick={() => setShowHint((h) => !h)}
+                    >
+                      💡 {showHint ? 'Hide Hint' : 'Need a Hint?'}
+                    </button>
+                  )}
+                </div>
+                {showHint && stage.hint && !lastOutcome && (
+                  <div className="pz-hint-box" role="note">
+                    <strong>💡 {advocate ? `${advocate.name.split(' ')[0]}’s Tip` : 'Harbour Hint'}:</strong>{' '}
+                    {say(stage.hint)}
                   </div>
-
-                  <div className="pz-ally-stack">
-                    {activePuzzle.advocates.map((adv) => (
+                )}
+                {!lastOutcome ? (
+                  <div className="pz-options">
+                    {stage.options.map((opt) => (
                       <button
-                        key={adv.id}
+                        key={opt.id}
                         type="button"
-                        className="pz-ally-row"
-                        style={{ '--adv-c': adv.accent }}
-                        onClick={() => pickAdvocate(adv)}
+                        className="pz-option-btn pz-option-detailed"
+                        onClick={() => pickOption(opt)}
                       >
-                        <div className="pz-ally-portrait">
-                          <img src={adv.avatar} alt={adv.name} draggable={false} />
-                        </div>
-                        <div className="pz-ally-info">
-                          <div className="pz-ally-head">
-                            <h3>{adv.name}</h3>
-                            <span className="pz-ally-bonus">Starts +{adv.startScore}/10</span>
-                          </div>
-                          <small>{adv.role}</small>
-                          <p>“{adv.pitch}”</p>
-                          <span className="pz-adv-go">Back {adv.name.split(' ')[0]}’s Plan →</span>
-                        </div>
+                        <span className="pz-option-title">{opt.label}</span>
+                        {opt.detail && (
+                          <span className="pz-option-desc">{opt.detail}</span>
+                        )}
                       </button>
                     ))}
                   </div>
-                </div>
-              )}
-
-              {/* STEP 3: 3 DECISION STAGES */}
-              {step === 'play' && stage && (
-                <div className="pz-play-grid">
-                  <div className="pz-play-img">
-                    <img src={stage.image} alt={stage.prompt} />
+                ) : (
+                  <div className="pz-outcome-box">
+                    <span className="pz-outcome-tag">+{lastOutcome.points} pts · OUTCOME</span>
+                    <p>{lastOutcome.outcome}</p>
+                    <button type="button" className="tt-ph-btn-watch" onClick={advanceStage}>
+                      {stageIdx + 1 >= activePuzzle.stages.length
+                        ? 'See Final Outcome & Rewards →'
+                        : 'Next Decision Stage →'}
+                    </button>
                   </div>
-                  <div className="pz-play-copy">
-                    <div className="pz-prompt-head">
-                      <h3>{say(stage.prompt)}</h3>
-                      {stage.hint && !lastOutcome && (
-                        <button
-                          type="button"
-                          className={`pz-hint-btn${showHint ? ' is-open' : ''}`}
-                          onClick={() => setShowHint((h) => !h)}
-                        >
-                          💡 {showHint ? 'Hide Hint' : 'Need a Hint?'}
-                        </button>
-                      )}
-                    </div>
-                    {showHint && stage.hint && !lastOutcome && (
-                      <div className="pz-hint-box" role="note">
-                        <strong>💡 {advocate ? `${advocate.name.split(' ')[0]}’s Tip` : 'Harbour Hint'}:</strong>{' '}
-                        {say(stage.hint)}
-                      </div>
-                    )}
-                    {!lastOutcome ? (
-                      <div className="pz-options">
-                        {stage.options.map((opt) => (
-                          <button
-                            key={opt.id}
-                            type="button"
-                            className="pz-option-btn pz-option-detailed"
-                            onClick={() => pickOption(opt)}
-                          >
-                            <span className="pz-option-title">{opt.label}</span>
-                            {opt.detail && (
-                              <span className="pz-option-desc">{opt.detail}</span>
-                            )}
-                          </button>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="pz-outcome-box">
-                        <span className="pz-outcome-tag">+{lastOutcome.points} pts · OUTCOME</span>
-                        <p>{lastOutcome.outcome}</p>
-                        <button type="button" className="tt-ph-btn-watch" onClick={advanceStage}>
-                          {stageIdx + 1 >= activePuzzle.stages.length
-                            ? 'See Final Outcome & Rewards →'
-                            : 'Next Decision Stage →'}
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              )}
-
-              {/* STEP 4: OUTCOME + LP + COLLECTIBLE + 5-STAR FEEDBACK */}
-              {step === 'ending' && ending && (
-                <ShowFeedbackCard
-                  itemId={activePuzzle.id}
-                  itemTitle={activePuzzle.title}
-                  endingTitle={`${ending.title} · ${score}/10`}
-                  endingSummary={ending.summary}
-                  accentColor={ending.color}
-                  lpEarned={ending.lp}
-                  rewardCard={ending.rewardCard}
-                  treat={ending.treat}
-                  closeLabel="Exit to Puzzles Lobby"
-                  onClose={exitClean}
-                />
-              )}
+                )}
+              </div>
             </div>
+          )}
 
-            {/* Bottom Live Inter-Town Dispatches Strip (fills space warmly!) */}
-            <footer className="tt-t92-footer">
-              <TownDispatchBar compact />
-            </footer>
-          </div>
-        </div>,
-        document.body
-      )}
+          {/* STEP 4: OUTCOME + LP + COLLECTIBLE + 5-STAR FEEDBACK */}
+          {step === 'ending' && ending && (
+            <ShowFeedbackCard
+              itemId={activePuzzle.id}
+              itemTitle={activePuzzle.title}
+              endingTitle={`${ending.title} · ${score}/10`}
+              endingSummary={ending.summary}
+              accentColor={ending.color}
+              lpEarned={ending.lp}
+              rewardCard={ending.rewardCard}
+              treat={ending.treat}
+              closeLabel="Exit to Puzzles Lobby"
+              onClose={exitClean}
+            />
+          )}
+        </div>
+      </ChoiceStageShell>
 
       {/* 2-Column Payment Confirmation Card (opens only on clicking Step Inside the Harbour) */}
       {mounted && showPayConfirm && activePuzzle && createPortal(

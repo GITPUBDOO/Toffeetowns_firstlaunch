@@ -10,10 +10,14 @@
    ============================================================ */
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { generateStory, getTownMoment, STORY_FILES } from '@/content/story-engine';
+import { getTownMoment, STORY_FILES } from '@/content/story-engine';
 import { TOFFEETOWNS } from '@/content/toffeetowns';
-import { formatToffeeDate, CONFECTION_YEAR } from '@/content/calendar';
-import { getSectionEdition, SECTION_POLLS } from '@/content/news-engine';
+import { formatToffeeDate } from '@/content/calendar';
+import {
+  getSectionEdition,
+  getLastFourDaysEvents,
+  SECTION_POLLS,
+} from '@/content/news-engine';
 import { buildRiddleSet } from '@/content/riddles-data';
 import RiddleBox from '@/components/games/RiddleBox';
 
@@ -99,9 +103,82 @@ export default function TownNewspaper() {
   const allMoments = useMemo(() => Array.from({ length: 24 }, (_, h) => getTownMoment(h)), []);
   const wireItems = allMoments.slice(0, 5);
 
-  const activeFile = STORY_FILES.find((f) => f.id === activeKey) || STORY_FILES[0];
-  const leadStory = useMemo(() => generateStory(town.id, activeFile.id), [town.id, activeFile.id]);
+  const todayEvents = useMemo(
+    () => getLastFourDaysEvents(today).filter((e) => e.dayOffset === 0),
+    [today]
+  );
   const editionBeats = useMemo(() => getSectionEdition(activeKey, today), [activeKey, today]);
+
+  // Single live source of truth:
+  // - Front Page leads with today's #1 live event (same story expanded into 2–3 scenes in Town Anecdotes)
+  // - Section tabs lead with today's rotated/generated lead beat for that section
+  const leadDispatch = useMemo(() => {
+    if (sectionId === 'front') {
+      const ev = todayEvents[0] || null;
+      if (ev) {
+        return {
+          kicker: `TODAY’S LIVE DISPATCH · ${ev.townName.toUpperCase()}`,
+          badge: `${ev.source.toUpperCase()} · SYNCED WITH ANECDOTES`,
+          title: ev.title,
+          img: ev.image,
+          isPortrait: Boolean(ev.isPortrait),
+          copy: flashRead(ev.summary, 80),
+          byline: `By Gazette Desk · ${ev.dateKey} · Who: ${ev.actorName || ev.townName}`,
+          href: `/town-anecdotes?event=${ev.id}`,
+          cta: 'Read Full 3:2 Story →',
+          ctaClass: 'is-anecdotes',
+        };
+      }
+    }
+    const topBeat = editionBeats[0];
+    if (topBeat) {
+      return {
+        kicker: topBeat.product,
+        badge: `${topBeat.badge} · UNDER 100 WORDS`,
+        title: topBeat.title,
+        img: topBeat.img,
+        isPortrait: Boolean(topBeat.isPortrait),
+        copy: flashRead(`${topBeat.text} ${topBeat.angle}`, 80),
+        byline: `By Gazette Desk · ${topBeat.townTag || town.name} · ${topBeat.dateKey}`,
+        href: topBeat.href,
+        cta: 'Open Full Story →',
+        ctaClass: topBeat.productClass || 'is-airwaves',
+      };
+    }
+    return {
+      kicker: `GAZETTE DESK · ${town.name.toUpperCase()}`,
+      badge: 'FRESH TODAY',
+      title: `${town.name} Morning Bulletin`,
+      img: town.image,
+      isPortrait: false,
+      copy: `Fresh morning dispatch from ${town.name}.`,
+      byline: `By Gazette Desk · ${town.name}`,
+      href: '/town-anecdotes',
+      cta: 'Read 2–3 Scene Anecdote →',
+      ctaClass: 'is-anecdotes',
+    };
+  }, [sectionId, todayEvents, editionBeats, town.name, town.image]);
+
+  const gridBeats = useMemo(() => {
+    if (sectionId === 'front') {
+      // Show today's remaining live events first, then top rotated beats so Front Page feels completely alive today
+      const extraToday = todayEvents.slice(1).map((ev) => ({
+        id: ev.id,
+        beat: ev.source.toUpperCase(),
+        title: ev.title,
+        product: `TODAY · ${ev.domain.toUpperCase()}`,
+        productClass: ev.domain === 'politics' ? 'is-faction' : 'is-anecdotes',
+        href: ev.href || '/town-anecdotes',
+        img: ev.image,
+        isPortrait: Boolean(ev.isPortrait),
+        badge: 'FRESH TODAY',
+        text: ev.summary,
+        angle: `Expanded into 2–3 illustrated scenes inside Things Happening Every Day.`,
+      }));
+      return [...extraToday, ...editionBeats.slice(0, 1)].slice(0, 4);
+    }
+    return editionBeats.slice(1, 5);
+  }, [sectionId, todayEvents, editionBeats]);
 
   const totalVotes = activePoll.options.reduce(
     (sum, o) => sum + o.base + (myVote === o.id ? 1 : 0),
@@ -174,8 +251,6 @@ export default function TownNewspaper() {
             <span>{dateLabel.toUpperCase()}</span>
             <span>✦</span>
             <span>{town.name.toUpperCase()} EDITION</span>
-            <span>✦</span>
-            <span>YEAR {CONFECTION_YEAR}</span>
           </div>
         </header>
 
@@ -283,26 +358,30 @@ export default function TownNewspaper() {
             <div className="cd-main-col">
               <article className="cd-lead">
                 <div className="cd-tag-row">
-                  <span className="cd-prod-tag is-airwaves">
-                    PART OF TOWN AIRWAVES · {leadStory.categoryLabel.toUpperCase()} · 100 COINS
+                  <span className={`cd-prod-tag ${leadDispatch.ctaClass}`}>
+                    {leadDispatch.kicker}
                   </span>
                   <span className="cd-word-cap">
-                    {editionBeats[0]?.badge || 'FRESH TODAY'} · UNDER 100 WORDS
+                    {leadDispatch.badge}
                   </span>
                 </div>
-                <h3>{leadStory.title}</h3>
+                <h3>{leadDispatch.title}</h3>
                 <div className="cd-lead-grid">
                   <div className="cd-lead-img">
-                    <img src={town.image} alt={leadStory.title} />
+                    <img
+                      src={leadDispatch.img}
+                      alt={leadDispatch.title}
+                      className={leadDispatch.isPortrait ? 'is-portrait' : ''}
+                    />
                   </div>
                   <div className="cd-lead-copy">
-                    <p>{flashRead(`${leadStory.scenes[0].text} ${leadStory.scenes[1].text}`, 72)}</p>
-                    <div className="cd-byline">By Gazette Desk · {town.name}</div>
+                    <p>{leadDispatch.copy}</p>
+                    <div className="cd-byline">{leadDispatch.byline}</div>
                     <Link
-                      href={`/town-playhouse?fileId=${activeFile.id}&townId=${town.id}`}
-                      className="cd-cta is-airwaves"
+                      href={leadDispatch.href}
+                      className={`cd-cta ${leadDispatch.ctaClass}`}
                     >
-                      Pay &amp; Watch Full Show →
+                      {leadDispatch.cta}
                     </Link>
                   </div>
                 </div>
@@ -310,7 +389,7 @@ export default function TownNewspaper() {
 
               {/* 4 Rotating Sub-Beat Flash Cards (Boat, Balloon, Train, Tram, etc.) */}
               <div className="cd-brief-grid">
-                {editionBeats.map((item) => (
+                {gridBeats.map((item) => (
                   <article className="cd-brief" key={item.id}>
                     <div className="cd-tag-row" style={{ marginBottom: 2 }}>
                       <span className={`cd-prod-tag ${item.productClass}`}>{item.product}</span>

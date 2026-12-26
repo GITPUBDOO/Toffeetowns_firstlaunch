@@ -34,12 +34,14 @@ export default function Footer() {
           <nav className="tt-gf-links" aria-label="Footer navigation">
             <Link href="/" className="is-c1">ChocoBrook</Link>
             <Link href="/town-anecdotes" className="is-c2">Anecdotes</Link>
-            <Link href="/town-playhouse" className="is-c3">Playhouse</Link>
-            <Link href="/town-anecdotes" className="is-c4">Anecdotes</Link>
-            <Link href="/town-newspaper" className="is-c1">Newspaper</Link>
-            <Link href="/town-treasury" className="is-c2">Treasury</Link>
-            <Link href="/terms" className="is-c3">Terms</Link>
-            <Link href="/privacy" className="is-c4">Privacy</Link>
+            <Link href="/town-bytes" className="is-c3">Duos</Link>
+            <Link href="/town-faction" className="is-c4">Faction</Link>
+            <Link href="/town-playhouse" className="is-c1">Airwaves</Link>
+            <Link href="/town-puzzles" className="is-c2">Twist</Link>
+            <Link href="/town-newspaper" className="is-c3">Newspaper</Link>
+            <Link href="/town-treasury" className="is-c4">Treasury</Link>
+            <Link href="/terms" className="is-c1">Terms</Link>
+            <Link href="/privacy" className="is-c2">Privacy</Link>
           </nav>
         </div>
 
@@ -74,11 +76,15 @@ export default function Footer() {
         <div className="tt-gf-bottom">
           <span>© {new Date().getFullYear()} toffeetowns.fun · All Rights Reserved</span>
           <span>
-            {process.env.NODE_ENV === 'development' ? (
-              <Link href="/studio" className="tt-gf-studio">Developer preview · </Link>
-            ) : null}
-            Crafted with cocoa &amp; curiosity.
+            Questions or feedback? Write to{' '}
+            <a
+              href="mailto:dev@toffeetowns.fun"
+              style={{ color: '#ffd24d', fontWeight: 700, textDecoration: 'underline' }}
+            >
+              dev@toffeetowns.fun
+            </a>
           </span>
+          <span>Crafted with cocoa &amp; curiosity.</span>
         </div>
       </div>
     </footer>

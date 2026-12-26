@@ -1,4 +1,4 @@
-body[data-tt-theme="greenlight"] .tt-cn-coin-badge {
+﻿body[data-tt-theme="greenlight"] .tt-cn-coin-badge {
   background: linear-gradient(135deg, #fefce8 0%, #dcfce7 100%);
   border-color: #46d68c;
 }
@@ -65,7 +65,7 @@ body[data-tt-theme="greenlight"] .tt-cn-coin-word { color: #15803d; }
 
 
 /* ============================================================
-   70vw × 70vh 2-COLUMN REGISTRATION POP-UP (RegisterModal.jsx)
+   70vw Ãƒâ€” 70vh 2-COLUMN REGISTRATION POP-UP (RegisterModal.jsx)
    ============================================================ */
 .tt-reg-backdrop {
   position: fixed;
@@ -375,7 +375,7 @@ body[data-tt-theme="greenlight"] .tt-cn-coin-word { color: #15803d; }
 
 /* ============================================================
    CLEAN 3-CONTROL HEADER RIGHT:
-   [ Chocolate | Greenlight ] · [ 60 COINS ] · [ (Avatar) Passport ▾ ]
+   [ Chocolate | Greenlight ] Ã‚Â· [ 60 COINS ] Ã‚Â· [ (Avatar) Passport Ã¢â€“Â¾ ]
    ============================================================ */
 .tt-cn-coin-switch {
   display: inline-flex;
@@ -935,7 +935,7 @@ body[data-tt-theme="greenlight"] .tt-an-card-body p {
 
 /* ============================================================
    REUSABLE 3-SECTION EXPANDABLE PRODUCT SHOWCASE BAND
-   (Anecdotes · Airwaves · Puzzles · Bytes)
+   (Anecdotes Ã‚Â· Airwaves Ã‚Â· Puzzles Ã‚Â· Bytes)
    ============================================================ */
 .tt-psb-band {
   width: 100%;
@@ -1096,7 +1096,7 @@ body[data-tt-theme="greenlight"] .tt-psb-drawer li { color: rgba(247, 244, 236, 
 
 /* ============================================================
    BRIGHT, JOYFUL ACTION PALETTE & WHITE-ON-BLUE SHARE BUTTON
-   Blue (Share) · Yellow (Bookmark) · Green (Coins/Watched) · Pink (Playful)
+   Blue (Share) Ã‚Â· Yellow (Bookmark) Ã‚Â· Green (Coins/Watched) Ã‚Â· Pink (Playful)
    ============================================================ */
 :root {
   --tt-c-blue: #2563eb;
@@ -1137,7 +1137,7 @@ body[data-tt-theme="greenlight"] .tt-story-share .tt-share-button:hover {
   box-shadow: 0 8px 20px rgba(37, 99, 235, 0.42) !important;
 }
 
-/* Rotate Blue · Yellow · Green · Pink beautifully across Anecdote Cards & Feature Bands */
+/* Rotate Blue Ã‚Â· Yellow Ã‚Â· Green Ã‚Â· Pink beautifully across Anecdote Cards & Feature Bands */
 .tt-an-card:nth-child(4n+1) { --an-c: var(--tt-c-pink); }
 .tt-an-card:nth-child(4n+2) { --an-c: var(--tt-c-blue); }
 .tt-an-card:nth-child(4n+3) { --an-c: var(--tt-c-green); }
@@ -1228,7 +1228,7 @@ body[data-tt-theme="greenlight"] .tt-coin-policy-note a {
 
 
 /* ============================================================
-   90vw × 90vh 3-SCENE INTERACTIVE ANECDOTE MODAL
+   90vw Ãƒâ€” 90vh 3-SCENE INTERACTIVE ANECDOTE MODAL
    ============================================================ */
 .tt-an-modal-90 {
   width: min(90vw, 1320px);
@@ -1447,7 +1447,7 @@ body[data-tt-theme="greenlight"] .tt-coin-policy-note a {
 
 
 /* ============================================================
-   90×90 ANECDOTE SUBPAGES: 3-SCENE STORY · MINI-GAME · REWARDS
+   90Ãƒâ€”90 ANECDOTE SUBPAGES: 3-SCENE STORY Ã‚Â· MINI-GAME Ã‚Â· REWARDS
    ============================================================ */
 .tt-an-subtabs {
   display: inline-flex;
@@ -1634,7 +1634,7 @@ body[data-tt-theme="greenlight"] .tt-coin-policy-note a {
 
 
 /* ============================================================
-   HIDDEN PROP GAME · RUMOUR QUIZ POLL · WEEKLY 5-STAMP CARD
+   HIDDEN PROP GAME Ã‚Â· RUMOUR QUIZ POLL Ã‚Â· WEEKLY 5-STAMP CARD
    ============================================================ */
 .tt-hidden-prop {
   position: absolute;
@@ -1760,8 +1760,8 @@ body[data-tt-theme="greenlight"] .tt-coin-policy-note a {
 
 
 /* ============================================================
-   STANDARDIZED 99.5dvh × 90vw STAGE FRAME (ALL 5 PRODUCTS!)
-   Default buttons: ← Back · ❚❚ Pause · Exit ✕
+   STANDARDIZED 99.5dvh Ãƒâ€” 90vw STAGE FRAME (ALL 5 PRODUCTS!)
+   Default buttons: Ã¢â€ Â Back Ã‚Â· Ã¢ÂÅ¡Ã¢ÂÅ¡ Pause Ã‚Â· Exit Ã¢Å“â€¢
    ============================================================ */
 .tt-std-modal-99,
 .tt-an-modal-90,
@@ -1885,7 +1885,7 @@ body[data-tt-theme="greenlight"] .tt-coin-policy-note a {
 
 
 /* ============================================================
-   CLEAN LEGAL PAGES (/terms · /privacy · /refunds)
+   CLEAN LEGAL PAGES (/terms Ã‚Â· /privacy Ã‚Â· /refunds)
    ============================================================ */
 .tt-legal-meta {
   display: flex;
@@ -1942,3 +1942,425 @@ body[data-tt-theme="greenlight"] .tt-legal-card {
 body[data-tt-theme="greenlight"] .tt-legal-card p {
   color: rgba(247, 244, 236, 0.88) !important;
 }
+
+
+/* ============================================================
+   90vw Ãƒâ€” 90vh 4-PAGE WORLD TOUR DOSSIER & TRAILER MODAL
+   ============================================================ */
+.ch-hero-cta-lg {
+  padding: 13px 28px !important;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif !important;
+  font-size: 17px !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.05em !important;
+  border: 2px solid rgba(255, 255, 255, 0.7) !important;
+  cursor: pointer !important;
+}
+.tt-wt-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 4800;
+  background: rgba(16, 9, 6, 0.82);
+  backdrop-filter: blur(10px);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+.tt-wt-frame,
+.tt-wt-trailer-frame {
+  width: min(90vw, 1360px);
+  height: min(90vh, 800px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #fffdf8;
+  border: 3px solid #f0c64d;
+  box-shadow: 0 36px 96px rgba(0, 0, 0, 0.58);
+  color: #1c1917;
+  animation: gwStageFade 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tt-wt-head {
+  flex-shrink: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  padding: 13px 22px;
+  background: linear-gradient(90deg, #fff5dc 0%, #f0fdfa 100%);
+  border-bottom: 2px dashed rgba(13, 148, 136, 0.28);
+}
+.tt-wt-head h2 {
+  margin-top: 2px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.25rem, 2.05vw, 1.75rem);
+  font-weight: 400;
+  color: var(--wt-c, #1d4ed8);
+  line-height: 1.05;
+}
+.tt-wt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1.5px solid rgba(13, 148, 136, 0.25);
+}
+.tt-wt-tabs button {
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #3a2118;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.tt-wt-tabs button.is-active {
+  background: var(--wt-c, #2563eb);
+  color: #fff;
+}
+.tt-wt-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(340px, 1fr);
+}
+.tt-wt-art {
+  position: relative;
+  height: 100%;
+  min-height: 0;
+  background: #2b1812;
+  overflow: hidden;
+}
+.tt-wt-art img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.tt-wt-art-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(24, 14, 10, 0.84);
+  color: #ffd24d;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+.tt-wt-copy {
+  padding: 20px 24px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+.tt-wt-lead {
+  font-size: 15px !important;
+  line-height: 1.54 !important;
+  color: #172b4d !important;
+  font-weight: 500 !important;
+}
+.tt-wt-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+.tt-wt-card {
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #faf6ee;
+  border: 1.5px solid rgba(58, 33, 24, 0.14);
+  border-top: 4px solid var(--wt-c, #e6534a);
+}
+.tt-wt-card small { font-size: 10.5px; font-weight: 800; color: #0d9488; text-transform: uppercase; letter-spacing: 0.06em; }
+.tt-wt-card strong {
+  display: block;
+  margin: 3px 0;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #1d4ed8;
+}
+.tt-wt-card p { font-size: 12.5px !important; line-height: 1.38 !important; color: #2c3036 !important; font-weight: 500 !important; }
+
+.tt-wt-legend { display: flex; flex-wrap: wrap; gap: 10px; font-size: 12px; font-weight: 800; margin-bottom: 10px; }
+.tt-wt-legend .is-loyal { color: #1d4ed8; }
+.tt-wt-legend .is-verge { color: #d97706; }
+.tt-wt-legend .is-rebel { color: #dc2626; }
+.tt-wt-town-chips { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.tt-wt-town-chip {
+  padding: 9px 12px;
+  border-radius: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12.5px;
+  border: 1.5px solid transparent;
+}
+.tt-wt-town-chip.is-loyal { background: #eff6ff; border-color: #93c5fd; color: #1e3a8a; }
+.tt-wt-town-chip.is-verge { background: #fef3c7; border-color: #fbbf24; color: #92400e; }
+.tt-wt-town-chip.is-rebel { background: #fee2e2; border-color: #f87171; color: #991b1b; }
+.tt-wt-town-chip small { font-size: 10.5px; font-weight: 800; text-transform: uppercase; }
+
+.tt-wt-politics { display: flex; flex-direction: column; gap: 9px; }
+.tt-wt-leader {
+  padding: 10px 14px;
+  border-radius: 12px;
+  border-left: 5px solid #2563eb;
+  background: #eff6ff;
+}
+.tt-wt-leader.is-rebels { border-left-color: #ec4899; background: #fdf2f8; }
+.tt-wt-leader.is-wise { border-left-color: #16a34a; background: #f0fdf4; }
+.tt-wt-leader strong { display: block; font-size: 13.5px; color: #172b4d; margin-bottom: 2px; }
+.tt-wt-leader p { font-size: 12.5px !important; line-height: 1.4 !important; color: #2c3036 !important; font-weight: 500 !important; }
+.tt-wt-status-strip { display: flex; flex-direction: column; gap: 6px; font-size: 12.5px; margin-top: 2px; }
+.tt-wt-status-strip .is-rebel { padding: 7px 12px; border-radius: 10px; background: #fee2e2; color: #991b1b; }
+.tt-wt-status-strip .is-verge { padding: 7px 12px; border-radius: 10px; background: #fef3c7; color: #92400e; }
+
+.tt-wt-foot {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 22px;
+  background: #faf6ee;
+  border-top: 1.5px solid rgba(58, 33, 24, 0.12);
+}
+.tt-wt-pagecount {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 16px;
+  color: #0d9488;
+}
+.tt-wt-video-wrap {
+  flex: 1;
+  min-height: 0;
+  background: #000;
+  display: grid;
+  place-items: center;
+}
+.tt-wt-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (max-width: 920px) {
+  .tt-wt-frame, .tt-wt-trailer-frame { width: 95vw; height: 92dvh; }
+  .tt-wt-body { grid-template-columns: 1fr; overflow-y: auto; }
+  .tt-wt-art { min-height: 220px; }
+  .tt-wt-cards, .tt-wt-town-chips { grid-template-columns: 1fr; }
+}
+
+
+/* ============================================================
+   99.5dvh Ãƒâ€” 92vw WORLD TOUR DOSSIER POLISH OVERRIDES
+   - Strict 3-col header (Exit Ã¢Å“â€¢ NEVER wraps left!)
+   - Zero top gap in copy column
+   - Matching Luckiest Guy styling on Previous & Next buttons
+   ============================================================ */
+.tt-wt-frame,
+.tt-wt-trailer-frame {
+  width: min(92vw, 1480px) !important;
+  height: min(99.5dvh, 960px) !important;
+}
+.tt-wt-head {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto auto !important;
+  align-items: center !important;
+  gap: 14px !important;
+  padding: 12px 22px !important;
+}
+.tt-wt-head-trailer {
+  grid-template-columns: minmax(0, 1fr) auto !important;
+}
+.tt-wt-head-title {
+  min-width: 0;
+}
+.tt-wt-head-title h2 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-wt-exit {
+  justify-self: end !important;
+  flex-shrink: 0 !important;
+}
+.tt-wt-copy {
+  justify-content: flex-start !important;
+  padding: 22px 28px !important;
+  gap: 12px !important;
+}
+.tt-wt-subhead {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.3rem, 2vw, 1.7rem);
+  font-weight: 400;
+  color: var(--wt-c, #e6534a);
+  line-height: 1.08;
+  margin: 0;
+}
+.tt-wt-story {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.tt-wt-story p {
+  font-size: 15.5px !important;
+  line-height: 1.56 !important;
+  color: #172b4d !important;
+  font-weight: 500 !important;
+}
+.tt-wt-quote {
+  margin: 4px 0 0;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff6e0;
+  border-left: 5px solid #d97706;
+  font-size: 14.5px;
+  font-style: italic;
+  font-weight: 600;
+  color: #3a2118;
+  line-height: 1.48;
+}
+.tt-wt-lore-note {
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f0fdfa;
+  border: 1.5px solid rgba(13, 148, 136, 0.25);
+  font-size: 13.5px !important;
+  color: #134e4a !important;
+  line-height: 1.45 !important;
+}
+
+/* IDENTICAL Luckiest Guy Footer Buttons */
+.tt-wt-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 185px;
+  padding: 11px 22px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  color: #fff;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.16s ease;
+}
+.tt-wt-nav-btn.is-prev {
+  background: linear-gradient(135deg, #2563eb, #3b82f6);
+  border-color: #1d4ed8;
+  box-shadow: 0 5px 0 #1e3a8a;
+}
+.tt-wt-nav-btn.is-next {
+  background: linear-gradient(135deg, #e6534a, #e9823b);
+  border-color: #c2410c;
+  box-shadow: 0 5px 0 #9a3412;
+}
+.tt-wt-nav-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+.tt-wt-nav-btn:disabled {
+  opacity: 0.42;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1080px) {
+  .tt-wt-head {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+  .tt-wt-tabs {
+    grid-column: 1 / -1;
+    order: 3;
+    justify-content: center;
+  }
+}
+
+
+/* ============================================================
+   TRUE ZERO-GAP 99.5dvh Ãƒâ€” 92vw FOR SHARED <ChoiceStageShell>
+   (Removes outer padding & caps so every panel fills 99.5dvh Ãƒâ€” 92vw!)
+   ============================================================ */
+.tt-reader-backdrop {
+  padding: 0 !important;
+}
+.tt-std-modal-99,
+.tt-an-modal-90,
+.tt-theater-92-frame {
+  width: 92vw !important;
+  height: 99.5dvh !important;
+  max-width: none !important;
+  max-height: none !important;
+}
+.tt-std-head {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) auto auto !important;
+  align-items: center !important;
+  gap: 14px !important;
+}
+.tt-std-head > div:first-child {
+  min-width: 0;
+}
+.tt-std-head h3 {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-wt-foot-inner {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 22px;
+}
+@media (max-width: 1080px) {
+  .tt-std-head {
+    grid-template-columns: minmax(0, 1fr) auto !important;
+  }
+  .tt-std-head .tt-an-subtabs {
+    grid-column: 1 / -1;
+    order: 3;
+    justify-content: center;
+  }
+}
+.tt-wt-status-strip .is-loyal { padding: 7px 12px; border-radius: 10px; background: #eff6ff; color: #1e3a8a; }
+
+
+/* ============================================================
+   SLEEK, ZERO-CROP WORLD TOUR FOOTER & SCROLLABLE COPY PANE
+   ============================================================ */
+.tt-std-modal-99 .tt-t92-footer {
+  padding: 6px 18px !important;
+  min-height: 0 !important;
+}
+.tt-wt-foot-inner {
+  padding: 0 !important;
+  gap: 10px !important;
+}
+.tt-wt-nav-btn {
+  min-width: 152px !important;
+  padding: 8px 18px !important;
+  font-size: 14px !important;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.28) !important;
+}
+.tt-wt-pagecount {
+  font-size: 14px !important;
+}
+.tt-wt-copy {
+  padding: 16px 24px !important;
+  gap: 10px !important;
+  overflow-y: auto !important;
+  max-height: 100% !important;
+}
+

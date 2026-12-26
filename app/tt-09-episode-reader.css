@@ -1,0 +1,537 @@
+﻿/* ============================================================
+   CINEMA UPGRADES: ZERO-CROP FULL FIT, DRAGGABLE SPLITTER
+   (50/50 ↔ 70/30 ↔ 100%) + GLASSY LEFT HOVER CONTROL DOCK
+   ============================================================ */
+.tt-ep-frame {
+  overflow: hidden !important;
+}
+.tt-ep-stage {
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  align-items: stretch !important;
+}
+.tt-ep-media {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  min-width: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: radial-gradient(circle at 50% 45%, #2a1a12 0%, #0f0906 100%) !important;
+  overflow: hidden !important;
+  padding: 6px !important;
+}
+.tt-ep-media img {
+  max-width: 100% !important;
+  max-height: 100% !important;
+  width: auto !important;
+  height: auto !important;
+  object-fit: contain !important;
+  display: block !important;
+  border-radius: 10px;
+}
+
+/* Quick 50/50 · 70/30 pills */
+.tt-ep-split-pills {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  border: 1.5px solid rgba(29, 78, 216, 0.2);
+}
+.tt-ep-split-pills button {
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: #1e3a8a;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.tt-ep-split-pills button.is-active {
+  background: #1d4ed8;
+  color: #fff;
+}
+
+/* Draggable center splitter */
+.tt-ep-splitter {
+  position: relative;
+  width: 14px;
+  height: 100%;
+  background: linear-gradient(180deg, #fef3c7 0%, #fde68a 50%, #fef3c7 100%);
+  border-left: 1.5px solid #d97706;
+  border-right: 1.5px solid #d97706;
+  display: grid;
+  place-items: center;
+  cursor: col-resize;
+  user-select: none;
+  touch-action: none;
+  transition: background 0.16s ease;
+}
+.tt-ep-splitter:hover {
+  background: #f59e0b;
+}
+.tt-ep-splitter-grip {
+  font-size: 16px;
+  font-weight: 900;
+  color: #78350f;
+  line-height: 1;
+}
+.tt-ep-splitter:hover .tt-ep-splitter-grip {
+  color: #fff;
+}
+.tt-ep-sidebar {
+  border-left: none !important;
+  min-width: 0 !important;
+}
+
+/* Glassy left-edge hover dock (hidden until mouse hovers stage!) */
+.tt-ep-hover-dock {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  z-index: 12;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 7px;
+  border-radius: 22px;
+  background: rgba(20, 14, 11, 0.62);
+  border: 1.5px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.42);
+  opacity: 0;
+  transform: translate(-18px, -50%);
+  pointer-events: none;
+  transition: opacity 0.24s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tt-ep-media:hover .tt-ep-hover-dock,
+.tt-ep-hover-dock:hover,
+.tt-ep-hover-dock:focus-within {
+  opacity: 1;
+  transform: translate(0, -50%);
+  pointer-events: auto;
+}
+.tt-ep-hover-dock button {
+  width: 52px;
+  padding: 8px 4px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+.tt-ep-hover-dock button span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  opacity: 0.92;
+}
+.tt-ep-hover-dock button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.26);
+  transform: scale(1.06);
+}
+.tt-ep-hover-dock button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+.tt-ep-hover-dock button.is-on {
+  background: linear-gradient(135deg, #22c55e, #16a34a);
+  border-color: #86efac;
+}
+.tt-ep-hover-dock button.is-exit-item {
+  background: rgba(220, 38, 38, 0.82);
+  border-color: #fca5a5;
+}
+
+/* ============================================================
+   STORYBOOK NOVEL STYLE DIALOGUE PANE (DROP-CAP + INTERLEAVED)
+   ============================================================ */
+.tt-novel-pane {
+  background: linear-gradient(180deg, #fffdf7 0%, #fff7e6 100%) !important;
+  padding: 20px 22px !important;
+  gap: 12px !important;
+}
+.tt-novel-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.tt-novel-para {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  line-height: 1.62 !important;
+  color: #1c1917 !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.01em;
+}
+.tt-novel-para.is-dropcap::first-letter {
+  float: left;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 3.1rem;
+  font-weight: 400;
+  line-height: 0.82;
+  padding: 3px 9px 2px 0;
+  color: #e6534a;
+  text-shadow: 2px 2px 0 rgba(245, 158, 11, 0.28);
+}
+.tt-novel-endmark {
+  margin-top: 6px;
+  padding-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #d97706;
+  font-size: 12px;
+}
+.tt-novel-endmark i {
+  display: block;
+  width: 58px;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent, #d97706, transparent);
+}
+
+/* ============================================================
+   MIDNIGHT NAVY + GOLDEN GALLERY FRAMES — ALL 5 PRODUCTS & THEATRE
+   Replaces black/ivory image-pane backing with deep rich navy
+   and a crisp thick golden border around the full uncropped art.
+   ============================================================ */
+.tt-ep-media,
+.tt-pay-booth-art,
+.tt-wt-art,
+.tt-an-90-media,
+.tt-t92-pay-art,
+.tt-premiere-img,
+.tt-real-ep-poster,
+.pz-play-media,
+.pz-stage-art,
+.pz-hero-media,
+.tt-by-media,
+.tt-fc-media {
+  background:
+    radial-gradient(circle at 50% 42%, #172b52 0%, #0b1528 100%) !important;
+  padding: 8px !important;
+}
+
+.tt-ep-media img,
+.tt-pay-booth-art img,
+.tt-wt-art img,
+.tt-an-90-media img,
+.tt-t92-pay-art img,
+.tt-premiere-img img,
+.tt-real-ep-poster img,
+.pz-play-media img,
+.pz-stage-art img,
+.pz-hero-media img,
+.tt-by-media img,
+.tt-fc-media img {
+  border-radius: 12px !important;
+  border: 4px solid #c9921a !important;
+  box-shadow:
+    0 0 0 2px #f6d77d,
+    0 14px 32px rgba(4, 10, 24, 0.55) !important;
+  background: #0b1528 !important;
+}
+
+.tt-ep-stage {
+  background: linear-gradient(145deg, #10203d 0%, #0b1528 100%) !important;
+}
+
+/* Tight edge-to-edge fit inside the golden cinema frame */
+.tt-ep-media {
+  padding: 5px !important;
+}
+.tt-ep-media img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  border-radius: 10px !important;
+  border: 4px solid #c9921a !important;
+  box-shadow: 0 0 0 2px #f6d77d, 0 8px 22px rgba(133, 88, 12, 0.2) !important;
+}
+.tt-ep-hover-dock button.is-play-item {
+  background: rgba(37, 99, 235, 0.85);
+  border-color: #93c5fd;
+}
+
+/* ============================================================
+   GLOBAL UNIFORM LUCKIEST GUY BUTTON STANDARD (ZERO CLIPPING!)
+   One crisp size, font, height & spacing across all action pills.
+   ============================================================ */
+.tt-ph-btn-watch,
+.tt-ph-btn-sec,
+.tt-whc-open-btn,
+.tt-an-goto-btn,
+.pz-recharge-btn,
+.ch-hero-cta-lg,
+.ch-sec-cta {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif !important;
+  font-weight: 400 !important;
+  font-size: 14.5px !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.05 !important;
+  min-height: 46px !important;
+  padding: 0 20px !important;
+  border-radius: 999px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  text-decoration: none !important;
+}
+.tt-real-ep-copy .tt-ph-row-actions,
+.tt-premiere-copy .tt-an-spot-actions {
+  gap: 14px !important;
+}
+
+/* ============================================================
+   WHAT'S HAPPENING IN CHOCOBROOK (5 TABS · 65%/35% · 480px TALL)
+   ============================================================ */
+.tt-whc-section {
+  margin: 26px 0 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tt-whc-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.tt-whc-head h2 {
+  margin: 4px 0 0;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.75rem, 3vw, 2.45rem);
+  font-weight: 400;
+  color: #1d4ed8;
+  line-height: 1.04;
+}
+.tt-whc-head h2 em {
+  font-style: normal;
+  color: #e6534a;
+}
+.tt-whc-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.tt-whc-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 42px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid color-mix(in srgb, var(--whc-c) 38%, transparent);
+  background: #fffdf8;
+  color: #1c1917;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 13.5px;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.16s ease, color 0.16s ease;
+}
+.tt-whc-tab small {
+  font-family: 'Josefin Sans', var(--font-josefin), sans-serif;
+  font-size: 10px;
+  font-weight: 800;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--whc-c) 14%, #ffffff);
+  color: var(--whc-c);
+}
+.tt-whc-tab:hover {
+  transform: translateY(-1px);
+  border-color: var(--whc-c);
+}
+.tt-whc-tab.is-active {
+  background: var(--whc-c);
+  border-color: var(--whc-c);
+  color: #ffffff;
+  box-shadow: 0 4px 14px color-mix(in srgb, var(--whc-c) 35%, transparent);
+}
+.tt-whc-tab.is-active small {
+  background: rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+}
+
+.tt-whc-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 65%) minmax(290px, 35%);
+  gap: 18px;
+  align-items: stretch;
+}
+.tt-whc-media {
+  position: relative;
+  height: 480px;
+  border-radius: 22px;
+  overflow: hidden;
+  padding: 8px;
+  background: radial-gradient(circle at 50% 42%, #172b52 0%, #0b1528 100%);
+  border: 3px solid #c9921a;
+  box-shadow: 0 20px 44px rgba(11, 21, 40, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tt-whc-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 14px;
+  display: block;
+}
+.tt-whc-caption {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 14px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: rgba(11, 21, 40, 0.84);
+  border: 1.5px solid rgba(246, 215, 125, 0.55);
+  backdrop-filter: blur(8px);
+  color: #fffdf8;
+}
+.tt-whc-cap-tag {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.tt-whc-caption h3 {
+  margin: 0;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.25rem, 2vw, 1.65rem);
+  font-weight: 400;
+  color: #ffd24d;
+  line-height: 1.08;
+}
+.tt-whc-caption p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  line-height: 1.38;
+  color: rgba(255, 253, 248, 0.92);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.tt-whc-list-wrap {
+  height: 480px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+  border-radius: 22px;
+  background: #fffdf8;
+  border: 2px solid rgba(58, 33, 24, 0.14);
+  box-shadow: 0 16px 36px rgba(58, 33, 24, 0.09);
+}
+.tt-whc-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-right: 4px;
+}
+.tt-whc-row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr) 16px;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border-radius: 14px;
+  border: 1.5px solid rgba(58, 33, 24, 0.12);
+  background: #faf6ee;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+}
+.tt-whc-row:hover {
+  border-color: var(--whc-c);
+  background: #fff;
+}
+.tt-whc-row.is-selected {
+  background: color-mix(in srgb, var(--whc-c) 11%, #ffffff);
+  border-color: var(--whc-c);
+  border-left: 5px solid var(--whc-c);
+}
+.tt-whc-row-num {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 16px;
+  color: var(--whc-c);
+  line-height: 1;
+}
+.tt-whc-row-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tt-whc-row-copy small {
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #6b5346;
+}
+.tt-whc-row-copy strong {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #172b4d;
+  line-height: 1.22;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.tt-whc-row-arrow {
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--whc-c);
+}
+.tt-whc-open-btn {
+  width: 100%;
+  flex-shrink: 0;
+  color: #ffffff !important;
+  border: 2px solid rgba(0, 0, 0, 0.12) !important;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.22) !important;
+}
+.tt-whc-open-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.06);
+}
+
+@media (max-width: 960px) {
+  .tt-whc-stage { grid-template-columns: 1fr; }
+  .tt-whc-media { height: 340px; }
+  .tt-whc-list-wrap { height: auto; max-height: 420px; }
+}
+

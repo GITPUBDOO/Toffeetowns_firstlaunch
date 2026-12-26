@@ -9,7 +9,7 @@ const SECTIONS = [
   {
     heading: '1. Welcome to ToffeeTowns',
     paragraphs: [
-      'toffeetowns.fun publishes original interactive stories, Town Anecdotes, Town Bytes, Town Faction dossiers, Town Airwaves episodes, and Town Puzzles set in the fictional Commonwealth of ToffeeTowns.',
+      'toffeetowns.fun publishes original interactive stories, Town Anecdotes, Town Duos, Town Faction dossiers, Town Airwaves episodes, and Town Puzzles set in the fictional Commonwealth of ToffeeTowns.',
       'By registering or browsing the site, you agree to use the stories respectfully and follow the friendly rules below.',
     ],
   },

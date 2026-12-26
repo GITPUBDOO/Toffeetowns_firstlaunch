@@ -3,13 +3,15 @@
    Verified Razorpay payment webhook endpoint.
    - Verifies HMAC-SHA256 `x-razorpay-signature` using timingSafeEqual.
    - Rejects forged requests with 401.
-   - Ready to plug in Firebase Admin SDK atomic transaction under:
-       apps/toffeetowns/users/{uid}/wallet/main
+   - Executes real atomic Firestore transaction under:
+       apps/toffeetowns/users/{uid}/wallet/summary
        apps/toffeetowns/users/{uid}/transactions/{paymentId}
      using paymentId as idempotency key (zero double-credits!).
+   - Fails closed with 503 if webhook secret or Admin SDK is missing.
    ============================================================ */
 import crypto from 'node:crypto';
 import { NextResponse } from 'next/server';
+import { getAdminServices, ttUserRoot } from '@/lib/firebase-admin';
 import { getServerPack } from '@/lib/server-catalog';
 
 export async function POST(request) {
@@ -52,16 +54,48 @@ export async function POST(request) {
     return NextResponse.json({ ok: false, error: 'Missing pack, uid, or payment id.' }, { status: 400 });
   }
 
-  /* TODO (live deploy): Install `firebase-admin`, initialize with FIREBASE_SERVICE_ACCOUNT_KEY,
-     and execute db.runTransaction() checking if transactions/{payment.id} exists before
-     incrementing wallet/main.balance by pack.coins. */
-  return NextResponse.json({
-    ok: true,
-    verified: true,
-    status: 'admin-sdk-pending',
-    paymentId: payment.id,
-    uid: notes.uid,
-    coins: pack.coins,
-  });
-}
+  const services = getAdminServices();
+  if (!services) {
+    return NextResponse.json(
+      { ok: false, error: 'FIREBASE_SERVICE_ACCOUNT_KEY is not configured yet.' },
+      { status: 503 }
+    );
+  }
 
+  const { db, ns } = services;
+  const userRoot = ttUserRoot(db, ns, notes.uid);
+  const walletRef = userRoot.collection('wallet').doc('summary');
+  const txRef = userRoot.collection('transactions').doc(payment.id);
+
+  try {
+    const result = await db.runTransaction(async (tx) => {
+      const existing = await tx.get(txRef);
+      if (existing.exists) {
+        return { duplicate: true, coins: pack.coins };
+      }
+
+      const walletSnap = await tx.get(walletRef);
+      const currentBalance = Number(walletSnap.data()?.balance || 0);
+      const nextBalance = currentBalance + pack.coins;
+      const now = Date.now();
+
+      tx.set(walletRef, { balance: nextBalance, updatedAt: now }, { merge: true });
+      tx.set(txRef, {
+        id: payment.id,
+        kind: 'recharge',
+        amount: pack.coins,
+        label: `${pack.name} (${pack.coins} coins · Razorpay)`,
+        amountPaise: pack.amountPaise,
+        currency: pack.currency,
+        at: now,
+      });
+
+      return { duplicate: false, balance: nextBalance, coins: pack.coins };
+    });
+
+    return NextResponse.json({ ok: true, verified: true, paymentId: payment.id, ...result });
+  } catch (err) {
+    console.error('[coins/webhook]', err);
+    return NextResponse.json({ ok: false, error: 'Webhook ledger transaction failed.' }, { status: 500 });
+  }
+}

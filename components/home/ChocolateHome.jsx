@@ -10,11 +10,15 @@
    5. Protected 10s Auto-Sliding Character Spotlight (watermarked)
    6. Warm Commonwealth Progress & Traveller's Talk closing strip
    ============================================================ */
+import { useState } from 'react';
 import Link from 'next/link';
 import TravellersTalk from '@/components/towns/TravellersTalk';
 import ProductShowcaseBand from '@/components/towns/ProductShowcaseBand';
 import CharacterSlider from '@/components/home/CharacterSlider';
 import LiveStatsTicker from '@/components/home/LiveStatsTicker';
+import WorldTourDossier, { WorldTrailerModal } from '@/components/home/worldtour_dossier';
+import WhatsHappeningChocobrook from '@/components/home/whats_happening';
+import EverydayBuzz from '@/components/home/everyday_buzz';
 import { formatToffeeDate } from '@/content/calendar';
 import { TOFFEE_PRODUCT_LINEUP } from '@/content/cocoa-products';
 import { CARAMEL_COVE_PLACES, TOFFEETOWNS } from '@/content/toffeetowns';
@@ -23,14 +27,16 @@ const CARD_COLORS = ['#e6534a', '#4d76c8', '#e9823b', '#1f9d63', '#d4a02c'];
 
 const PRODUCT_LINKS = {
   'town-anecdotes': '/town-anecdotes',
-  'town-bytes': '#choco-cast',
-  'town-faction': '/town-playhouse?fileId=politics&townId=caramel-cove',
+  'town-bytes': '/town-bytes',
+  'town-faction': '/town-faction',
   'town-airwaves': '/town-playhouse?townId=caramel-cove',
   'town-puzzle': '/town-puzzles',
 };
 
 export default function ChocolateHome() {
   const dateLabel = formatToffeeDate(new Date(), { includeWeekday: true });
+  const [dossierOpen, setDossierOpen] = useState(false);
+  const [trailerOpen, setTrailerOpen] = useState(false);
 
   return (
     <div className="ch-home">
@@ -53,20 +59,60 @@ export default function ChocolateHome() {
             or puzzle to brighten your day.
           </p>
           <div className="ch-hero-pills">
-            <Link href="/town-anecdotes" className="ch-pill-btn is-red">📰 Anecdotes · 10</Link>
-            <Link href="/town-playhouse?townId=caramel-cove" className="ch-pill-btn is-gold">🎭 Playhouse · 100</Link>
-            <Link href="/town-newspaper" className="ch-pill-btn is-blue">🗞️ Gazette · Free</Link>
-            <Link href="/town-treasury" className="ch-pill-btn is-green">🪙 Treasury</Link>
+            <button
+              type="button"
+              className="ch-pill-btn is-gold ch-hero-cta-lg"
+              onClick={() => setDossierOpen(true)}
+            >
+              🗺️ Explore the World
+            </button>
+            <button
+              type="button"
+              className="ch-pill-btn is-red ch-hero-cta-lg"
+              onClick={() => setTrailerOpen(true)}
+            >
+              ▶ Watch the Trailer
+            </button>
           </div>
         </div>
       </section>
 
       <div className="ch-container">
-        {/* 2. Single-Strip Grounded Traveller's Talk (no wasted gap below hero!) */}
+        {/* 2. WHAT'S HAPPENING IN CHOCOBROOK — 5 Tabs · 65% (480px) Image / 35% List */}
+        <WhatsHappeningChocobrook />
+
+        {/* Single-Strip Grounded Traveller's Talk */}
         <TravellersTalk topic="general" start={0} className="ch-top-talk" />
 
         {/* Live 10-Second Ticking World Numbers */}
         <LiveStatsTicker />
+
+        {/* NOW SHOWING PREMIERE POSTER: The Day Tuesday Came Twice */}
+        <section className="tt-premiere-home" aria-label="Now Showing Premiere Episode">
+          <div className="tt-premiere-img">
+            <img
+              src="/images/toffeetowns/stories/tuesday-came-twice/poster.webp"
+              alt="The Day Tuesday Came Twice — Caramel Cove Premiere Poster"
+            />
+            <span className="tt-real-ep-badge">★ NOW SHOWING · 16 SCENES</span>
+          </div>
+          <div className="tt-premiere-copy">
+            <span className="tt-ph-file-kicker"><i></i> Town Airwaves · Caramel Cove · Gossip Files</span>
+            <h2>The Day Tuesday <em>Came Twice</em></h2>
+            <p>
+              Shadows point backwards, Marta accidentally bakes 200 loaves, and the ginger cat remembers both mornings!
+              Join Pipkin Nutterby &amp; Bella Daisy across 16 illustrated scenes with full dialogues before sunset cancels Wednesday forever.
+            </p>
+            <div className="tt-an-spot-actions">
+              <Link href="/town-playhouse?townId=caramel-cove&fileId=gossip#tuesday-came-twice" className="tt-ph-btn-watch">
+                ▶ Watch · 100 Coins
+              </Link>
+              <Link href="/town-playhouse?townId=caramel-cove&fileId=gossip" className="tt-ph-btn-sec">
+                Browse Gossip Files
+              </Link>
+            </div>
+          </div>
+        </section>
 
         {/* 3. Your Day in Caramel Cove — Clean Colorful Dashboard */}
         <section className="ch-section" id="choco-dashboard">
@@ -75,8 +121,7 @@ export default function ChocolateHome() {
               <span className="ch-sec-tag">✦ Your Town Dashboard · 5 Experiences</span>
               <h2>What would you like to <em>do today?</em></h2>
               <p>
-                Every doorway below takes you straight into Caramel Cove. Pick a quick 10-coin
-                market whisper, meet the young hero duos, or step inside a 14-scene show.
+                Every doorway below opens a brand-new corner of Caramel Cove—where steam whistles greet the dawn and clever neighbours always have a secret up their sleeve. Chase a free daily anecdote, peek inside a Hero Duo’s toolkit, or settle into a 16-scene theatre premiere!
               </p>
             </div>
             <Link href="/town-treasury" className="ch-sec-cta">
@@ -84,73 +129,82 @@ export default function ChocolateHome() {
             </Link>
           </div>
 
-          <div className="ch-dash-grid">
+          <div className="tt-pc-ribbon">
             {TOFFEE_PRODUCT_LINEUP.map((prod, idx) => {
-              const color = CARD_COLORS[idx % CARD_COLORS.length];
+              const color = ['#16a34a', '#2563eb', '#db2777', '#e6534a', '#7c3aed'][idx % 5];
+              const STAMP_BY_ID = {
+                'town-anecdotes': 'FREE POST',
+                'town-bytes': 'SCOUT POST',
+                'town-faction': 'CLAN SEAL',
+                'town-airwaves': 'AIR MAIL',
+                'town-puzzle': 'CASE STAMP',
+              };
               const href = PRODUCT_LINKS[prod.id] || prod.href;
+              const isFlip = idx % 2 === 1;
               return (
                 <Link
                   key={prod.id}
                   href={href}
-                  className={`ch-dash-card${idx === 0 ? ' is-featured' : ''}`}
-                  style={{ '--ch-c': color }}
+                  className={`tt-pc-card${isFlip ? ' is-flip' : ''}`}
+                  style={{ '--pc-c': color, '--pc-tilt': isFlip ? '1.3deg' : '-1.3deg' }}
                 >
-                  <div className="ch-dash-media">
+                  <div className="tt-pc-media">
                     <img
                       src={prod.image}
                       alt={prod.name}
                       className={prod.isPortrait ? 'is-portrait' : ''}
                       loading="lazy"
                     />
-                    <span className="ch-dash-badge">
-                      {prod.icon}{' '}
-                      {prod.originalPrice ? (
-                        <>
-                          <s>{prod.originalPrice}</s> {prod.priceLabel}
-                        </>
-                      ) : (
-                        prod.priceLabel
-                      )}
-                    </span>
                   </div>
-                  <div className="ch-dash-body">
-                    <span className="ch-dash-scope">
-                      {prod.scope} · {prod.discountLabel || 'Caramel Cove Ready'}
-                    </span>
+                  <div className="tt-pc-body">
+                    <div className="tt-pc-stamp-row">
+                      <span className="tt-pc-cancel" aria-hidden="true">〰〰</span>
+                      <span className="tt-pc-stamp">
+                        <b>{prod.icon}</b>
+                        <small>{STAMP_BY_ID[prod.id] || 'TOWN POST'}</small>
+                      </span>
+                    </div>
                     <h3>{prod.name}</h3>
                     <p>{prod.coverage}</p>
-                    <span className="ch-dash-go">{prod.cta} →</span>
+                    <span className="tt-pc-go">{prod.cta} →</span>
                   </div>
                 </Link>
               );
             })}
 
-            {/* 6th Balanced Tile: Free Morning Newspaper */}
+            {/* 6th Balanced Postcard: Free Morning Newspaper */}
             <Link
               href="/town-newspaper"
-              className="ch-dash-card"
-              style={{ '--ch-c': '#4d76c8' }}
+              className="tt-pc-card is-flip"
+              style={{ '--pc-c': '#d97706', '--pc-tilt': '1.3deg' }}
             >
-              <div className="ch-dash-media">
+              <div className="tt-pc-media">
                 <img
                   src="/images/toffeetowns/heroes/newspaper-hero.jpg"
                   alt="The Chocolate Daily morning kiosk"
                   loading="lazy"
                 />
-                <span className="ch-dash-badge">🗞️ Free Morning Edition</span>
               </div>
-              <div className="ch-dash-body">
-                <span className="ch-dash-scope">Daily Gazette &amp; Riddle</span>
+              <div className="tt-pc-body">
+                <div className="tt-pc-stamp-row">
+                  <span className="tt-pc-cancel" aria-hidden="true">〰〰</span>
+                  <span className="tt-pc-stamp">
+                    <b>🗞️</b>
+                    <small>PRESS POST</small>
+                  </span>
+                </div>
                 <h3>The Chocolate Daily</h3>
                 <p>
-                  Read Julie Frost’s morning news from all ten towns and solve today’s cheeky
-                  confectionery riddle!
+                  Read Julie Frost’s morning news from all ten towns and solve today’s cheeky riddle!
                 </p>
-                <span className="ch-dash-go">Read Gazette →</span>
+                <span className="tt-pc-go">Read Gazette →</span>
               </div>
             </Link>
           </div>
         </section>
+
+        {/* 3b. Separate Live Daily World Container — "Things Happening Every Day" */}
+        <EverydayBuzz />
 
         {/* 4. Cozy Postcard Stroll Around Caramel Cove */}
         <section className="ch-section" id="choco-stroll">
@@ -160,7 +214,7 @@ export default function ChocolateHome() {
               <h2>Stroll through <em>Caramel Cove</em></h2>
               <p>
                 The Mayor left a little walking map at the gate—peek inside the bakery, harbour
-                pier, clinic, and market square before the evening lantern bell rings.
+                pier, clinic, and market square before the evening harbour bell rings.
               </p>
             </div>
             <Link href="/town-anecdotes" className="ch-sec-cta">
@@ -221,7 +275,10 @@ export default function ChocolateHome() {
           <div className="ch-cw-zigzag">
             {TOFFEETOWNS.map((town, idx) => {
               const isLive = town.id === 'caramel-cove';
-              const imgSrc = `/images/toffeetowns/commonwealth/${town.id}.webp`;
+              const imgSrc =
+                town.id === 'eclair-square'
+                  ? '/images/toffeetowns/commonwealth/eclairs-square.webp'
+                  : `/images/toffeetowns/commonwealth/${town.id}.webp`;
               const accent = CARD_COLORS[idx % CARD_COLORS.length];
               return (
                 <article
@@ -249,6 +306,9 @@ export default function ChocolateHome() {
 
         <TravellersTalk topic="general" start={2} />
       </div>
+
+      <WorldTourDossier open={dossierOpen} onClose={() => setDossierOpen(false)} />
+      <WorldTrailerModal open={trailerOpen} onClose={() => setTrailerOpen(false)} />
     </div>
   );
 }

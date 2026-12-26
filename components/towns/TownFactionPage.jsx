@@ -18,49 +18,15 @@ import PauseCardModal from '@/components/towns/PauseCardModal';
 import TravellersTalk from '@/components/towns/TravellersTalk';
 import ProductShowcaseBand from '@/components/towns/ProductShowcaseBand';
 import ShareLinkButton from '@/components/home/ShareLinkButton';
+import TownFilterDropdown from '@/components/towns/town_filter_dropdown';
 import ChoiceStageShell from '@/components/games/ChoiceStageShell';
+import { CARAMEL_COVE_COUNCIL_CAPERS, ECLAIR_SQUARE_FACTIONS, getFactionTagline } from '@/content/faction-eclair-square';
 import { useCoinStore } from '@/store/useCoinStore';
 import { useUserStore } from '@/store/useUserStore';
 
-const FACTION_COST = 75;
+const FACTION_COST = 50;
 
-const FACTION_FILES = [
-  {
-    id: 'midnight-canal-treaty',
-    townName: 'Caramel Cove',
-    title: 'THE MIDNIGHT CANAL TREATY',
-    hook: 'The Bosses want early toll gates at Lock Four. The Rebels want lantern-lit free night crossings. Twelve sharp scenes — and your tie-breaker vote tips the square!',
-    image: '/images/toffeetowns/towns/cocoa-canyon.webp',
-    altImage: '/images/toffeetowns/caramel-cove/grand-harbour-pier.webp',
-    scenes: Array.from({ length: 12 }, (_, i) => ({
-      num: i + 1,
-      title: `Scene ${String(i + 1).padStart(2, '0')} · ${
-        [
-          'The Missing Wax Stamp',
-          'Secret Bench Behind the Bakery',
-          'Bosses Draft the Dawn Toll',
-          'Rebels Light Three Green Lamps',
-          'A Sneaky Kettle Memo',
-          'The Canal Pilots Speak Up',
-          'Half-Torn Treaty on the Desk',
-          'Whispers at the Brass Clock',
-          'Both Sides Bring Cinnamon Rolls',
-          'The Tie-Breaker Envelope',
-          'Lanterns Along Every Pier',
-          'Wait Until Sunrise!',
-        ][i]
-      }`,
-      text: i % 2 === 0
-        ? 'The Bosses insist steady toll coins keep the stone locks polished and the steam trams right on schedule all season long.'
-        : 'The Rebels counter that open evening passages fill the bakery square with music, laughter, and double the weekend pies!',
-    })),
-    clauses: [
-      { id: 'c1', topic: 'Clause 1 · Night Lantern Hours', bosses: 'Close Lock Four at 9 PM sharp', rebels: 'Keep amber lamps lit till 11 PM' },
-      { id: 'c2', topic: 'Clause 2 · Pie Cart Priority', bosses: 'Reserve fast lane for big cargo barges', rebels: 'Give small baker carts equal turn' },
-      { id: 'c3', topic: 'Clause 3 · Treaty Stamp Rule', bosses: 'Mayor & Harbour Master co-sign', rebels: 'Add one Citizen Scout signature' },
-    ],
-  },
-];
+const FACTION_FILES = [CARAMEL_COVE_COUNCIL_CAPERS, ...ECLAIR_SQUARE_FACTIONS];
 
 export default function TownFactionPage() {
   const balance = useCoinStore((s) => s.balance);
@@ -70,6 +36,7 @@ export default function TownFactionPage() {
   const userName = useUserStore((s) => s.name);
   const greetingName = isRegistered && userName ? userName : 'Traveller';
 
+  const [townFilter, setTownFilter] = useState('all');
   const [activeFile, setActiveFile] = useState(null);
   const [tab, setTab] = useState('dossier'); // 'dossier' | 'vote' | 'crest'
   const [sceneIdx, setSceneIdx] = useState(0);
@@ -77,12 +44,20 @@ export default function TownFactionPage() {
   const [paused, setPaused] = useState(false);
   const [notice, setNotice] = useState('');
 
+  const visibleFiles = townFilter === 'all'
+    ? FACTION_FILES
+    : FACTION_FILES.filter((f) => {
+        if (townFilter === 'caramel-cove') return f.id === CARAMEL_COVE_COUNCIL_CAPERS.id;
+        if (townFilter === 'eclairs-square') return f.id !== CARAMEL_COVE_COUNCIL_CAPERS.id;
+        return false;
+      });
+
   const openFile = (file) => {
     setNotice('');
     if (!unlocked.includes(`faction:${file.id}`)) {
       const res = unlockOnce(`faction:${file.id}`, FACTION_COST, `Town Faction · ${file.title}`);
       if (!res.ok) {
-        setNotice(`This 12-scene Faction dossier costs ${FACTION_COST} Cocoa Coins, ${greetingName}. Your purse holds ${balance}.`);
+        setNotice(`This ${file.scenes.length}-scene Faction collection costs ${FACTION_COST} Cocoa Coins, ${greetingName}. Your purse holds ${balance}.`);
         return;
       }
     }
@@ -96,7 +71,7 @@ export default function TownFactionPage() {
   const voteCount = Object.keys(votes).length;
   const bossVotes = Object.values(votes).filter((v) => v === 'bosses').length;
   const rebelVotes = Object.values(votes).filter((v) => v === 'rebels').length;
-  const allegiance = voteCount === 3 ? (bossVotes > rebelVotes ? 'Bosses Wax Crest' : 'Rebels Lantern Crest') : 'Undecided Citizen';
+  const allegiance = voteCount === 3 ? (bossVotes > rebelVotes ? 'Bosses Stamp Crest' : 'Rebels Radio Crest') : 'Undecided Citizen';
   const totalLP = (sceneIdx >= 2 ? 20 : 10) + (voteCount === 3 ? 40 : 0);
 
   const handleBack = () => {
@@ -108,46 +83,123 @@ export default function TownFactionPage() {
   return (
     <main className="tt-an-page">
       <TownPageHero
-        eyebrow="Town Faction · Bosses vs. Rebels"
-        title="Secret Memos &"
-        accent="Tie-Breaker Votes."
-        description={`Step inside Caramel Cove’s council hall, ${greetingName}! Unseal twelve scenes of cheeky rivalry between the Bosses and Rebels, cast the tie-breaking votes on three treaty clauses, and claim your Allegiance Crest for ${FACTION_COST} Cocoa Coins.`}
+        eyebrow={`Town Faction · ${getFactionTagline()}`}
+        title="Big Speeches."
+        accent="Tiny Town Problem."
+        description={`Step inside the council hall, ${greetingName}! ${getFactionTagline(1)} Unseal twelve scenes of cheeky rivalry between the Bosses and Rebels, cast your tie-breaking votes on three treaty clauses, and claim your Allegiance Crest for ${FACTION_COST} Cocoa Coins.`}
         image="/images/toffeetowns/towns/cocoa-canyon.webp"
       />
 
       <div className="tt-an-wrap">
+        <TownFilterDropdown
+          id="faction-town-filter"
+          value={townFilter}
+          onChange={setTownFilter}
+          liveTownIds={['caramel-cove', 'eclairs-square']}
+          heading="Choose a Council"
+          accent="Town"
+          hint="Filter council capers between Caramel Cove, Éclair Square, and upcoming towns."
+        />
+
         {notice && (
           <div className="pz-notice" role="status">
             {notice} <Link href="/town-treasury">Want to Recharge? →</Link>
           </div>
         )}
 
-        <div className="tt-an-cards-grid" style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))' }}>
-          {FACTION_FILES.map((file) => {
+        <div className="tt-dab-stack" style={{ marginTop: 18, marginBottom: 28 }}>
+          {visibleFiles.map((file, idx) => {
             const owned = unlocked.includes(`faction:${file.id}`);
-            return (
-              <article key={file.id} className="tt-an-card" style={{ '--an-c': '#ec4899' }}>
-                <div className="tt-an-card-img">
-                  <img src={file.image} alt={file.title} />
-                  <span className="tt-an-card-date">12 SCENES · TIE-BREAKER VOTE</span>
-                </div>
-                <div className="tt-an-card-body">
-                  <h3>{file.title}</h3>
-                  <p>{file.hook}</p>
-                  <div className="tt-an-card-foot">
-                    <span className="tt-an-cost-pill">{owned ? '✓ Unlocked' : `${FACTION_COST} Coins`}</span>
-                    <div className="tt-an-card-actions">
-                      <ShareLinkButton url={`/town-faction?file=${file.id}`} title={file.title} compact />
-                      <button type="button" className="tt-ph-btn-watch" onClick={() => openFile(file)}>
-                        {owned ? 'Enter Chamber →' : `Deduct ${FACTION_COST} Coins →`}
-                      </button>
+            const isRev = idx % 2 === 1;
+            const mediaPane = (
+              <div className="tt-dab-media">
+                <img src={file.image} alt={file.title} />
+                <span className="tt-dab-counter">
+                  {owned ? 'UNLOCKED ✓' : `${file.scenes.length} SCENES`}
+                </span>
+              </div>
+            );
+            const copyPane = (
+              <div className="tt-dab-copy">
+                <div className="tt-dab-fixed-top">
+                  <div className="tt-dab-top" style={{ flexWrap: 'nowrap', gap: 6 }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'nowrap', minWidth: 0 }}>
+                      <span className="tt-dab-pill" style={{ whiteSpace: 'nowrap' }}>
+                        ⚖️ Civic Files
+                      </span>
+                      <span
+                        style={{
+                          padding: '4px 10px',
+                          borderRadius: 999,
+                          background: '#fef3c7',
+                          border: '1.5px solid #e7c56a',
+                          color: '#92400e',
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          letterSpacing: '0.05em',
+                          textTransform: 'uppercase',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        📍 {file.townName}
+                      </span>
                     </div>
                   </div>
+                  <h3>{file.title}</h3>
+                  <div className="tt-dab-meta">
+                    <span><strong>Format:</strong> {file.scenes.length} Illustrated Scenes · Tie-Breaker Vote</span>
+                    <span><strong>Entry:</strong> {owned ? 'Unlocked ✓' : `${FACTION_COST} Cocoa Coins`}</span>
+                  </div>
                 </div>
+
+                <div className="tt-dab-scroll-body">
+                  <p className="tt-dab-text">{file.hook}</p>
+                  <p className="tt-dab-text">
+                    Step inside the council chamber where the Bosses and Rebels debate every inch of sunlight, bridge space, and timetable — then cast your three deciding tie-breaker votes to shape the treaty!
+                  </p>
+                </div>
+
+                <div className="tt-dab-foot">
+                  <div className="tt-dab-nav">
+                    <button
+                      type="button"
+                      className="tt-dab-nav-btn"
+                      onClick={() => openFile(file)}
+                    >
+                      {owned ? 'Enter Chamber →' : `Unlock · ${FACTION_COST} Coins →`}
+                    </button>
+                  </div>
+                  <ShareLinkButton url={`/town-faction?file=${file.id}`} title={file.title} compact />
+                </div>
+              </div>
+            );
+            return (
+              <article
+                key={file.id}
+                className={`tt-dab-band${isRev ? ' is-reverse' : ''}`}
+                style={{ '--dab-c': idx % 2 === 0 ? '#7c3aed' : '#db2777' }}
+              >
+                {isRev ? (
+                  <>
+                    {copyPane}
+                    {mediaPane}
+                  </>
+                ) : (
+                  <>
+                    {mediaPane}
+                    {copyPane}
+                  </>
+                )}
               </article>
             );
           })}
         </div>
+
+        {visibleFiles.length === 0 && (
+          <p className="tt-an-empty">
+            This town’s council chamber is still warming up the biscuit tin! Choose <strong>All 10 Towns</strong>, <strong>Caramel Cove</strong>, or <strong>Éclair Square</strong>.
+          </p>
+        )}
 
         <TravellersTalk topic="faction" start={0} />
         <ProductShowcaseBand product="faction" />
@@ -160,17 +212,17 @@ export default function TownFactionPage() {
       {/* STANDARDIZED 99.5dvh × 90vw TOWN FACTION CHAMBER (reuses ChoiceStageShell) */}
       <ChoiceStageShell
         open={Boolean(activeFile)}
-        eyebrow={activeFile ? `${activeFile.townName} · Town Faction · 12 Scenes` : ''}
+        eyebrow={activeFile ? `${activeFile.townName} · Town Faction · ${activeFile.scenes.length} Scenes` : ''}
         title={activeFile?.title || ''}
         activeTab={tab}
         onTabChange={setTab}
         onBack={handleBack}
-        onPause={() => setPaused(true)}
+        onPause={tab !== 'crest' ? () => setPaused(true) : undefined}
         onExit={() => setActiveFile(null)}
         tabs={
           activeFile
             ? [
-                { id: 'dossier', label: '⚖️ 12-Scene Dossier' },
+                { id: 'dossier', label: `⚖️ ${activeFile.scenes.length}-Scene Dossier` },
                 { id: 'vote', label: `🗳️ Tie-Breaker (${voteCount}/3)` },
                 { id: 'crest', label: `🏅 Crest & ${totalLP} LP` },
               ]

@@ -1,332 +1,294 @@
 'use client';
 /* ============================================================
    TOFFEETOWNS · components/towns/ProductShowcaseBand.jsx
-   Reusable 3-section expandable features & options hub used
-   across Town Anecdotes, Town Airwaves, Town Puzzles, and
-   Town Bytes. Click any of the 3 cards to expand rich options,
-   quick tips, and direct action shortcuts!
+   "WHAT'S ON YOUR MIND?" — Product-Grounded Quick Story Picker!
+   - Replaces the old "mood" phrasing with "What's on Your Mind?"
+   - Each of the 5 product pages shows 3 playful choices grounded
+     STRICTLY to that product's own world & cast:
+       • anecdotes → daily town whispers
+       • bytes     → young Hero Duos only
+       • faction   → adult Mayors, Rebels Rep & Town Reporters only
+       • airwaves  → full 16-scene theatre shows
+       • puzzles   → interactive 3-stage mysteries
    ============================================================ */
 import { useState } from 'react';
 import Link from 'next/link';
 
-const CONFIGS = {
-  anecdotes: {
-    eyebrow: 'Explore More · Town Anecdotes',
-    title: 'Choose How You Read the Square',
-    subtitle: 'Tap any box below to open extra options, tips, and quick ways to enjoy daily market whispers.',
-    sections: [
-      {
-        id: 'topics',
-        num: '01',
-        icon: '📰',
-        color: '#e6534a',
-        title: 'Pick Your Street Beat',
-        short: 'Market telexes, duck-parade delays, bakery mix-ups & harbour notes.',
-        details: [
-          'Intercepted market telexes with hilarious wax-seal typos.',
-          'Canal & Glass Tram hiccups straight from the morning whistle.',
-          'Bakery counter rumours filed fresh every single day.',
-        ],
-        ctaLabel: 'Open The Chocolate Daily →',
-        ctaHref: '/town-newspaper',
-      },
-      {
-        id: 'frames',
-        num: '02',
-        icon: '🖼️',
-        color: '#2f5bb8',
-        title: 'Three Illustrated Scenes',
-        short: 'Every 10-coin anecdote unfolds across three bright storybook frames.',
-        details: [
-          'Fast, playful read built for coffee breaks and curious teens.',
-          'Look closely for hidden details linked to Town Airwaves episodes.',
-          'Share any card link straight with friends in one click.',
-        ],
-        ctaLabel: 'Tune Into Airwaves →',
-        ctaHref: '/town-playhouse?townId=caramel-cove',
-      },
-      {
-        id: 'keepsake',
-        num: '03',
-        icon: '🎟️',
-        color: '#1f8a5b',
-        title: 'Clip Into Your Passport',
-        short: 'Unlock once for 10 Cocoa Coins and revisit anytime you wish.',
-        details: [
-          'Saved neatly inside your personal Passport shelf once unlocked.',
-          'Earn bragging rights when you spot tomorrow’s rumour first.',
-          'Top up safely anytime at the ChocoBrook Coin Bank.',
-        ],
-        ctaLabel: 'Open My Passport →',
-        ctaHref: '/profile',
-      },
-    ],
-  },
-  airwaves: {
-    eyebrow: 'Explore More · Town Airwaves',
-    title: 'Five Radio Dials, One Big Theatre',
-    subtitle: 'Tap any feature card below to see how our episodic shows, passes, and cinema work.',
-    sections: [
-      {
-        id: 'dials',
-        num: '01',
-        icon: '📻',
-        color: '#e6534a',
-        title: 'Pick Any of 5 Files',
-        short: 'Gossip, Politics, Trade, Transport, and Health Files in every town.',
-        details: [
-          'Each episode packs 16 illustrated scenes plus a collector poster.',
-          'Crisp 135–140 word harbour dialogues built for curious minds.',
-          'Bookmark favourites or copy a share link right from every row.',
-        ],
-        ctaLabel: 'Read Front-Page News →',
-        ctaHref: '/town-newspaper',
-      },
-      {
-        id: 'theatre',
-        num: '02',
-        icon: '🎬',
-        color: '#2f5bb8',
-        title: '15-Second Seat Prep',
-        short: 'Confirm your ticket, watch Seat H12 get ready, enter 99.5vh cinema.',
-        details: [
-          'Zero distractions — headers and footers tuck away while the show rolls.',
-          'Pause anytime with our friendly 85×85 save-and-resume card.',
-          'Finish with Legacy Points, keepsake cards, and 5-star reviews.',
-        ],
-        ctaLabel: 'Try a Town Puzzle →',
-        ctaHref: '/town-puzzles',
-      },
-      {
-        id: 'pass',
-        num: '03',
-        icon: '✅',
-        color: '#1f8a5b',
-        title: '90-Day Watch Pass',
-        short: 'Every unlocked Airwaves show carries a green 90-day rewatch badge.',
-        details: [
-          'Track all active watched passes cleanly inside My Passport.',
-          'Never charged twice while your pass remains active.',
-          'Coins never expire in your ChocoBrook Coin Bank purse.',
-        ],
-        ctaLabel: 'View Coin Bank →',
-        ctaHref: '/town-treasury',
-      },
-    ],
-  },
-  faction: {
-    eyebrow: 'Explore More · Town Faction',
-    title: 'Bosses vs. Rebels, Your Deciding Vote',
-    subtitle: 'Tap any feature below to see how our 12-scene council drama and Tie-Breaker Vote work.',
-    sections: [
-      {
-        id: 'memos',
-        num: '01',
-        icon: '⚖️',
-        color: '#ec4899',
-        title: '12-Scene Council Dossier',
-        short: 'Alternate between Bosses’ wax memos and Rebels’ lantern notes.',
-        details: [
-          'Twelve brisk illustrated scenes laying out both sides fairly.',
-          'Spot cheeky treaty edits tucked right inside every dispatch.',
-          'Share any Faction file link straight from the lobby card.',
-        ],
-        ctaLabel: 'Read Front-Page News →',
-        ctaHref: '/town-newspaper',
-      },
-      {
-        id: 'tiebreak',
-        num: '02',
-        icon: '🗳️',
-        color: '#2563eb',
-        title: '3-Clause Tie-Breaker Vote',
-        short: 'Decide lantern hours, pie-cart lanes, and treaty signature rules.',
-        details: [
-          'Every clause flips between Bosses and Rebels with clear trade-offs.',
-          'Cast all 3 votes to unlock +40 Legacy Points in one go.',
-          'Pause anytime and resume right where the council recessed.',
-        ],
-        ctaLabel: 'Try a Town Puzzle →',
-        ctaHref: '/town-puzzles',
-      },
-      {
-        id: 'crest',
-        num: '03',
-        icon: '🏅',
-        color: '#16a34a',
-        title: 'Allegiance Crest & 60 LP',
-        short: 'Earn a Bosses Wax Crest or Rebels Lantern Crest for My Passport.',
-        details: [
-          'Strictly zero free coins — rewards are LP, crests & spiced fudge.',
-          'Track your unlocked Faction dossier cleanly in My Passport.',
-          'Coins never expire in your ChocoBrook Coin Bank purse.',
-        ],
-        ctaLabel: 'Open My Passport →',
-        ctaHref: '/profile',
-      },
-    ],
-  },
-  puzzles: {
-    eyebrow: 'Explore More · Town Puzzles',
-    title: 'Three Allies, Three Rounds, Your Call',
-    subtitle: 'Tap any feature below to learn how decisions, hints, switching, and rewards work.',
-    sections: [
-      {
-        id: 'allies',
-        num: '01',
-        icon: '🤝',
-        color: '#e6534a',
-        title: 'Choose Your Ally',
-        short: 'Pick one of three neighbours — each brings a unique opening bonus.',
-        details: [
-          'Pipkin, Bella, and Captain Winston each propose a completely different plan.',
-          'Their starting score shapes your path toward a spotless 10/10 ending.',
-          'Full-height character cards let you compare ideas side-by-side.',
-        ],
-        ctaLabel: 'Meet Caramel Cove Cast →',
-        ctaHref: '/#choco-cast',
-      },
-      {
-        id: 'hints',
-        num: '02',
-        icon: '💡',
-        color: '#2f5bb8',
-        title: 'Hints & 3-Line Choices',
-        short: 'Every round explains all three moves clearly with an optional tip.',
-        details: [
-          'Toggle "Need a Hint?" anytime for a friendly nudge from your ally.',
-          'Read 3-line explanations under every choice before committing.',
-          'Need a twist? Switch allies mid-mystery (+30 coins) to chase 10/10.',
-        ],
-        ctaLabel: 'Read Daily Anecdotes →',
-        ctaHref: '/town-anecdotes',
-      },
-      {
-        id: 'rewards',
-        num: '03',
-        icon: '🏆',
-        color: '#1f8a5b',
-        title: 'Pause & Earn Rewards',
-        short: 'Save progress mid-game and unlock Legacy Points & keepsake cards.',
-        details: [
-          'Hit Pause during any live round to save and come back later.',
-          'Three endings: Best Solution (9–10), Neutral (6–8), or Chaotic (<6).',
-          'Collect Legacy Points, cards, chocolates & toffees (never free coins).',
-        ],
-        ctaLabel: 'Check My Passport →',
-        ctaHref: '/profile',
-      },
-    ],
-  },
-  bytes: {
-    eyebrow: 'Explore More · Town Bytes',
-    title: 'Inside Every Hero Duo’s Backpack',
-    subtitle: 'Tap any feature below to preview what sits inside our 7-image character spotlights.',
-    sections: [
-      {
-        id: 'profiles',
-        num: '01',
-        icon: '⚡',
-        color: '#e6534a',
-        title: '7-Image Spotlights',
-        short: 'Portraits, gear sketches, funny habits & secret hangout maps.',
-        details: [
-          'Meet the 12-to-13-year-old hero duos behind each town’s biggest rescues.',
-          'Protected with anti-copy shields and the toffeetowns.fun watermark.',
-          'Share your favourite hero card link with friends in one click.',
-        ],
-        ctaLabel: 'Explore Town Puzzles →',
-        ctaHref: '/town-puzzles',
-      },
-      {
-        id: 'offer',
-        num: '02',
-        icon: '🏷️',
-        color: '#2f5bb8',
-        title: 'Launch Offer: 35 Coins',
-        short: 'Regular list price 50 Cocoa Coins — special Caramel Cove launch rate!',
-        details: [
-          'Full 7-image character pack unlocked cleanly in your Passport.',
-          'Zero free coins — all coin purchases directly fund new artwork & episodes.',
-          'Top up once at the Oak Counter; your coins never expire.',
-        ],
-        ctaLabel: 'Visit Coin Bank →',
-        ctaHref: '/town-treasury',
-      },
-      {
-        id: 'lore',
-        num: '03',
-        icon: '🗺️',
-        color: '#1f8a5b',
-        title: 'Connected to All 5 Products',
-        short: 'Every quirk in Town Bytes shows up inside Airwaves & Puzzles!',
-        details: [
-          'Spot character habits hinted inside The Chocolate Daily.',
-          'Match traits before choosing your ally in Lock Four’s barge puzzle.',
-          'Caramel Cove is live first — 9 more towns open one by one.',
-        ],
-        ctaLabel: 'Open The Playhouse →',
-        ctaHref: '/town-playhouse?townId=caramel-cove',
-      },
-    ],
-  },
+const PRODUCT_SETS = {
+  anecdotes: [
+    {
+      id: 'an-1',
+      label: '☕ Morning Gossip',
+      color: '#16a34a',
+      town: 'Caramel Cove',
+      cast: 'Baker Bramble Mortimer · Julie Frost',
+      productLabel: 'Town Anecdotes · FREE',
+      title: 'Two Hundred Loaves Before Dawn',
+      pitch: 'Catch the lightest morning chatter straight from Harbour Row and cast your vote in today’s Rumour Quiz.',
+      funFact: 'Fun fact: Every vote feeds tomorrow’s The Chocolate Daily poll!',
+      image: '/images/toffeetowns/commonwealth/caramel-cove.webp',
+      href: '/town-anecdotes',
+    },
+    {
+      id: 'an-2',
+      label: '📡 Signal Surprise',
+      color: '#2563eb',
+      town: 'Peppermint Peaks',
+      cast: 'Harbour Dispatch · Summit Relay',
+      productLabel: 'Town Anecdotes · FREE',
+      title: 'The Blinking Buoy Message',
+      pitch: 'One unexpected electric signal chime woke three towns early—tap through three crisp scenes to decode it.',
+      funFact: 'Fun fact: Complete 5 weekly anecdotes for a keepsake postcard!',
+      image: '/images/toffeetowns/commonwealth/peppermint-peaks.webp',
+      href: '/town-anecdotes',
+    },
+    {
+      id: 'an-3',
+      label: '❓ Street Riddle',
+      color: '#d97706',
+      town: 'Nougat Node',
+      cast: 'Station Clerks · Market Regulars',
+      productLabel: 'Town Anecdotes · FREE',
+      title: 'The Brass Whistle Mystery',
+      pitch: 'Quick 1-question brain teaser straight from the express platform—earn +25 Legacy Points in one clever guess.',
+      funFact: 'Fun fact: Zero coins needed—Anecdotes are always FREE!',
+      image: '/images/toffeetowns/commonwealth/nougat-node.webp',
+      href: '/town-anecdotes',
+    },
+  ],
+  bytes: [
+    {
+      id: 'by-1',
+      label: '🧭 Canal Scouts',
+      color: '#2563eb',
+      town: 'Caramel Cove',
+      cast: 'Pipkin Nutterby & Bella Daisy',
+      productLabel: 'Town Duos · Hero Duo',
+      title: 'The Electric Beacon Scouts’ Logbook',
+      pitch: 'Peek inside brass signal relays, pocket notebooks, and the funniest lock-gate shortcuts in Caramel Cove.',
+      funFact: 'Fun fact: Pipkin’s compass still leans gently toward the bakery!',
+      image: '/images/toffeetowns/commonwealth/caramel-cove.webp',
+      href: '/town-bytes',
+    },
+    {
+      id: 'by-2',
+      label: '✈️ Sky Mechanics',
+      color: '#e6534a',
+      town: 'Banoffee Valley',
+      cast: 'Hugo Glass & Pippa Bolt',
+      productLabel: 'Town Duos · Hero Duo',
+      title: 'Windmill Wrenches & Glider Wings',
+      pitch: 'Check out patched striped sails, sky-map doodles, and the day a runaway balloon stole a picnic basket.',
+      funFact: 'Fun fact: Pippa calls every bumpy landing a “surprise shortcut.”',
+      image: '/images/toffeetowns/commonwealth/banoffee-valley.webp',
+      href: '/town-bytes',
+    },
+    {
+      id: 'by-3',
+      label: '🛠️ Capital Tinkerers',
+      color: '#7c3aed',
+      town: 'Éclair Square',
+      cast: 'Dinku Tinkerwell & Nella Nudgepot',
+      productLabel: 'Town Duos · Hero Duo',
+      title: 'Dinku’s Pockets & Nella’s Sketchbook',
+      pitch: 'Explore gadget-stuffed satchels, clever drawings, and cheerful survival tricks around the gilded square.',
+      funFact: 'Fun fact: Dinku keeps three spare brass paperclips for emergencies.',
+      image: '/images/toffeetowns/commonwealth/eclairs-square.webp',
+      href: '/town-bytes',
+    },
+  ],
+  faction: [
+    {
+      id: 'fc-1',
+      label: '🍪 Biscuit Debates',
+      color: '#db2777',
+      town: 'Caramel Cove',
+      cast: 'Caramelia Salt · Captain Winston · Julie Frost (Press)',
+      productLabel: 'Town Faction · 7 Scenes',
+      title: 'The Caramel Cove Council Capers',
+      pitch: 'Big speeches. Bigger biscuits. Follow seven hilarious moments as council members debate ducks, bells, and missing muffins!',
+      funFact: 'Fun fact: Julie Frost happily prints the funniest quote from both sides!',
+      image: '/images/toffeetowns/commonwealth/caramel-cove.webp',
+      href: '/town-faction?file=caramel-cove-council-capers',
+    },
+    {
+      id: 'fc-2',
+      label: '🧐 Grand Inspections',
+      color: '#2563eb',
+      town: 'Éclair Square',
+      cast: 'High Mayor Pompelmoose · Mastermind Whiskerton',
+      productLabel: 'Town Faction · 12 Scenes',
+      title: 'The Inspection Day Disaster',
+      pitch: 'Twelve polished spyglasses, one chart held sideways, and cheeky mix-ups that prove serious rules rarely stay straight.',
+      funFact: 'Fun fact: Only 2 towns openly stand with the Rebels… so far!',
+      image: '/images/toffeetowns/commonwealth/world-dossier-politics.jpg',
+      href: '/town-faction?file=inspection-day-disaster',
+    },
+    {
+      id: 'fc-3',
+      label: '🗞️ Press & Taxes',
+      color: '#d97706',
+      town: 'Éclair Square',
+      cast: 'Fisherman Whimsley · Capital Clerks · Town Reporter',
+      productLabel: 'Town Faction · 12 Scenes',
+      title: 'The Sweet Tax Trouble',
+      pitch: 'When the capital taxes light bulbs and sugar spoons, traders reply politely in exact stacks of tiny copper coins.',
+      funFact: 'Fun fact: Counting took so long the evening parcel chute stayed unlocked!',
+      image: '/images/toffeetowns/commonwealth/world-dossier-trade.jpg',
+      href: '/town-faction?file=sweet-tax-trouble',
+    },
+  ],
+  airwaves: [
+    {
+      id: 'aw-1',
+      label: '🕰️ Clock Mystery',
+      color: '#ea580c',
+      town: 'Caramel Cove',
+      cast: 'Pipkin Nutterby · Bella Daisy · Pinky & Inky · Marta',
+      productLabel: 'Town Airwaves · Gossip Files',
+      title: 'The Day Tuesday Came Twice',
+      pitch: 'Shadows point backwards, Marta bakes 200 loaves, and the missing clock gear threatens to cancel Wednesday forever!',
+      funFact: 'Fun fact: Use Hide Dialogue inside to view all 16 scenes full-screen!',
+      image: '/images/toffeetowns/stories/tuesday-came-twice/poster.webp',
+      href: '/town-playhouse?townId=caramel-cove&fileId=gossip#tuesday-came-twice',
+    },
+    {
+      id: 'aw-2',
+      label: '📦 Harbour Capers',
+      color: '#2563eb',
+      town: 'Caramel Cove',
+      cast: 'Pipkin Nutterby · Bella Daisy · Captain Winston · Julie Frost',
+      productLabel: 'Town Airwaves · Trade Files',
+      title: 'The Missing Pecans of Lock Two',
+      pitch: 'Crack open the Traveller’s Kit, inspect a giant chocolate shell, and trace twelve missing pecan sacks across the locks!',
+      funFact: 'Fun fact: Scene 16 reveals the secret Cocoa Canyon Route key!',
+      image: '/images/toffeetowns/stories/boat-that-forgot-pecans/poster.webp',
+      href: '/town-playhouse?townId=caramel-cove&fileId=trade#caramel-cove-trade-missing-pecans',
+    },
+    {
+      id: 'aw-3',
+      label: '📻 All 5 Story Files',
+      color: '#16a34a',
+      town: 'All 10 Towns',
+      cast: 'Town Regulars · Visiting Guests',
+      productLabel: 'Town Airwaves · Theatre',
+      title: 'Explore Every Radio Dial',
+      pitch: 'Browse Gossip, Politics, Trade, Transport, and Health Files across all ten Commonwealth towns with your 90-day rewatch pass.',
+      funFact: 'Fun fact: Every real episode saves your exact scene % automatically!',
+      image: '/images/toffeetowns/heroes/center-hero.jpg',
+      href: '/town-playhouse?townId=caramel-cove',
+    },
+  ],
+  puzzles: [
+    {
+      id: 'pz-1',
+      label: '⛴️ Lock Four Rescue',
+      color: '#7c3aed',
+      town: 'Caramel Cove',
+      cast: 'Pipkin Nutterby · Bella Daisy · Captain Winston',
+      productLabel: 'Town Twist · Playable Now',
+      title: 'The Tram-Ferry That Drifted Sideways',
+      pitch: 'Two hundred warm sea-salt caramel pies are wedged across Lock Four! Pick your ally and make three smart calls.',
+      funFact: 'Fun fact: You get 1× ally switch (+30 coins) to chase the 10/10 ending!',
+      image: '/images/toffeetowns/commonwealth/caramel-cove-canal.jpg',
+      href: '/town-puzzles',
+    },
+    {
+      id: 'pz-2',
+      label: '🚂 Alpine Hint',
+      color: '#2563eb',
+      town: 'Peppermint Peaks',
+      cast: 'Asher Glow · Aria Bloom',
+      productLabel: 'Town Twist · Coming Soon',
+      title: 'The Tram That Stopped Mid-Ridge',
+      pitch: 'A frosty gust tangled the wintermint flag across the cogwheel switch—preview the next Commonwealth mystery!',
+      funFact: 'Fun fact: Hints unlock inside every single stage so nobody gets stuck.',
+      image: '/images/toffeetowns/commonwealth/peppermint-peaks.webp',
+      href: '/town-puzzles',
+    },
+    {
+      id: 'pz-3',
+      label: '🌬️ Windmill Sneak Peek',
+      color: '#e6534a',
+      town: 'Banoffee Valley',
+      cast: 'Hugo Glass · Pippa Bolt',
+      productLabel: 'Town Twist · Coming Soon',
+      title: 'The Windmill That Whipped Backwards',
+      pitch: 'The Great Windmill sent a cheerful cloud of banana cream right past the bakery window—stay tuned for launch!',
+      funFact: 'Fun fact: Best, Neutral, and Chaotic endings each award unique cards.',
+      image: '/images/toffeetowns/commonwealth/banoffee-valley.webp',
+      href: '/town-puzzles',
+    },
+  ],
 };
 
-export default function ProductShowcaseBand({ product = 'anecdotes', className = '' }) {
-  const cfg = CONFIGS[product] || CONFIGS.anecdotes;
-  const [openId, setOpenId] = useState(cfg.sections[0].id);
+const PRODUCT_HEADLINES = {
+  anecdotes:
+    'A fresh harbour whisper, a blinking beacon signal, or a cheeky street riddle? Pick what sparks your curiosity today and hop straight into Caramel Cove’s free daily corner!',
+  bytes:
+    'Every Hero Duo carries a pocket gadget, a secret shortcut, and one unforgettable laugh! Pick your curiosity below and step right inside their world of sketches and bold plans.',
+  faction:
+    'Big speeches, bigger biscuits, and delightfully silly little details! Pick a debate below to see how Mayors, Rebels Reps, and Town Reporters turn tiny quirks into front-page laughs.',
+  airwaves:
+    'The hall bulbs are warm, the radio dial is humming, and velvet curtains are ready to rise! Choose what’s calling your curiosity today and take your balcony seat.',
+  puzzles:
+    'A runaway tram-ferry, a missing clock gear, or a sideways parade—trouble in ChocoBrook is always half-mystery and half-giggle! Pick a scenario and help a neighbour save the day.',
+};
+
+export default function ProductShowcaseBand({ productId = 'bytes' }) {
+  const items = PRODUCT_SETS[productId] || PRODUCT_SETS.bytes;
+  const [selectedId, setSelectedId] = useState(items[0].id);
+  const current = items.find((m) => m.id === selectedId) || items[0];
 
   return (
-    <section className={`tt-psb-band ${className}`} aria-label={cfg.title}>
-      <div className="tt-psb-head">
-        <span className="tt-ph-file-kicker"><i></i> {cfg.eyebrow}</span>
-        <h2>{cfg.title}</h2>
-        <p>{cfg.subtitle}</p>
+    <section className="tt-mm-outer" aria-label="What fun are you picking today?">
+      <div className="tt-mm-head is-outside">
+        <span className="ch-sec-tag">✦ Quick Story &amp; Case Picker</span>
+        <h2>What fun are you <em>picking today?</em></h2>
+        <p>{PRODUCT_HEADLINES[productId] || PRODUCT_HEADLINES.bytes}</p>
       </div>
 
-      <div className="tt-psb-grid">
-        {cfg.sections.map((sec) => {
-          const isOpen = openId === sec.id;
-          return (
-            <article
-              key={sec.id}
-              className={`tt-psb-card${isOpen ? ' is-open' : ''}`}
-              style={{ '--psb-c': sec.color }}
-            >
+      <div className="tt-mm-band">
+        <div className="tt-mm-buttons" role="tablist" aria-label="Choose a story spark">
+          {items.map((item) => {
+            const active = item.id === current.id;
+            return (
               <button
+                key={item.id}
                 type="button"
-                className="tt-psb-toggle"
-                aria-expanded={isOpen}
-                onClick={() => setOpenId(isOpen ? '' : sec.id)}
+                role="tab"
+                aria-selected={active}
+                className={`tt-mm-btn${active ? ' is-active' : ''}`}
+                style={{ '--mm-c': item.color }}
+                onClick={() => setSelectedId(item.id)}
               >
-                <span className="tt-psb-top">
-                  <span className="tt-psb-icon" aria-hidden="true">{sec.icon}</span>
-                  <span className="tt-psb-num">{sec.num}</span>
-                </span>
-                <h3>{sec.title}</h3>
-                <p>{sec.short}</p>
-                <span className="tt-psb-chevron">
-                  {isOpen ? 'Hide Details ▲' : 'Expand Details ▼'}
-                </span>
+                {item.label}
               </button>
+            );
+          })}
+        </div>
 
-              {isOpen && (
-                <div className="tt-psb-drawer">
-                  <ul>
-                    {sec.details.map((line) => (
-                      <li key={line}><span>✦</span> {line}</li>
-                    ))}
-                  </ul>
-                  <Link href={sec.ctaHref} className="tt-psb-link">
-                    {sec.ctaLabel}
-                  </Link>
-                </div>
-              )}
-            </article>
-          );
-        })}
+        <div className="tt-mm-card" style={{ '--mm-c': current.color }}>
+          <div className="tt-mm-art">
+            <img key={current.image} src={current.image} alt={`${current.town} — ${current.title}`} />
+          </div>
+          <div className="tt-mm-copy">
+            <div className="tt-mm-pills">
+              <span className="is-prod">{current.productLabel}</span>
+              <span className="is-town">{current.town}</span>
+            </div>
+            <h3>{current.title}</h3>
+            <p className="tt-mm-hero"><strong>Featured:</strong> {current.cast}</p>
+            <p className="tt-mm-pitch">{current.pitch}</p>
+            <p className="tt-mm-fun">{current.funFact}</p>
+            <div className="tt-mm-cta-row">
+              <Link href={current.href} className="tt-mm-go-btn" style={{ background: current.color }}>
+                Jump In →
+              </Link>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
 }
-

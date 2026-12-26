@@ -69,11 +69,11 @@ export function getWorldStats(date = new Date()) {
     },
     {
       id: 'lanterns',
-      label: 'Lanterns Lit Today',
+      label: 'Signal Lamps Lit',
       value: 310 + (doy % 60) + hour * 9,
       suffix: '',
       color: '#e6534a',
-      icon: '🏮',
+      icon: '📡',
     },
   ];
 }
@@ -119,7 +119,7 @@ export function getLiveDispatches(date = new Date()) {
 
     // Trade & Goods
     { id: 'caramel-trade', num: `+${pct1}%`, text: 'Caramel trade rose this month with Brownie Crossroads.', color: '#1f8a5b', tag: 'TRADE' },
-    { id: 'mint-oil', num: `+${pct2}%`, text: 'Mint-oil lantern demand jumped in Peppermint Peaks.', color: '#2f5bb8', tag: 'TRADE' },
+    { id: 'mint-oil', num: `+${pct2}%`, text: 'Harbour radio-bulb demand jumped in Peppermint Peaks.', color: '#2f5bb8', tag: 'TRADE' },
     { id: 'honey-tubs', num: `${jars} JARS`, text: 'of golden valley honey stamped at Banoffee dock.', color: '#c4880c', tag: 'TRADE' },
     { id: 'hazelnut-rise', num: `+${pct3}%`, text: 'Hazelnut-crisp shipments sped up from Nougat Node.', color: '#e6534a', tag: 'TRADE' },
     { id: 'crates-ready', num: `${crateCount}`, text: 'warm pie crates counted & sealed at Lock Four today.', color: '#e6534a', tag: 'TRADE' },
@@ -139,9 +139,9 @@ export function getLiveDispatches(date = new Date()) {
     { id: 'post-letters', num: `${letters}`, text: 'stamped letters sorted at the Old Brass Post Office.', color: '#2f5bb8', tag: 'GOSSIP' },
 
     // Airwaves & Town Bytes
-    { id: 'lanterns-lit', num: `${lanterns}`, text: 'amber canal lanterns glowing bright along the boardwalk.', color: '#e9823b', tag: 'AIRWAVES' },
+    { id: 'lanterns-lit', num: `${lanterns}`, text: 'amber electric beacons glowing bright along the boardwalk.', color: '#e9823b', tag: 'AIRWAVES' },
     { id: 'bell-chimes', num: `${chimes} CHIMES`, text: 'rang softly from the Clocktower as Episode 1 aired.', color: '#2f5bb8', tag: 'AIRWAVES' },
-    { id: 'bytes-spotted', num: '07 CARDS', text: 'hero-duo field notes freshly clipped into Town Bytes.', color: '#1f8a5b', tag: 'BYTES' },
+    { id: 'bytes-spotted', num: '07 CARDS', text: 'hero-duo field notes freshly clipped into Town Duos.', color: '#1f8a5b', tag: 'DUOS' },
 
     // Town Puzzles
     { id: 'puzzles-solved', num: `${puzzles}`, text: 'Travellers helped untangle Lock Four barges this week.', color: '#e6534a', tag: 'PUZZLES' },

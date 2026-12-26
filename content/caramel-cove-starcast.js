@@ -17,12 +17,12 @@ export const CARAMEL_COVE_STARCAST = [
   {
     id: 'bella-daisy',
     name: 'Bella Daisy',
-    role: 'Apprentice Lantern Artisan & Coastal Navigator',
+    role: 'Apprentice Electric Beacon Artisan & Coastal Navigator',
     image: `${STARCAST_IMAGE_ROOT}/bella-daisy.webp`,
-    bio: 'Bella is one of Caramel Cove’s young heroes. She pilots shallow canal skiffs and crafts lanterns for the waterways, pairing practical navigation with a bright festival spirit.',
+    bio: 'Bella is one of Caramel Cove’s young heroes. She pilots electric canal skiffs and tunes the brass beacon signals along the waterways, pairing practical navigation with a bright festival spirit.',
     stats: [
       { label: 'Canal Steering', value: 96 },
-      { label: 'Lantern Craft', value: 99 },
+      { label: 'Beacon Wiring', value: 99 },
       { label: 'Festival Spirit', value: 95 },
       { label: 'Cheerfulness', value: 99 },
     ],
@@ -32,7 +32,7 @@ export const CARAMEL_COVE_STARCAST = [
     name: 'Blacksmith Crumblewise',
     role: 'Forge Master',
     image: `${STARCAST_IMAGE_ROOT}/blacksmith-crumblewise.webp`,
-    bio: 'Crumblewise is the cove’s forge master, shaping tools, lantern frames and lock gears. The reference character notes describe him as soft-spoken and careful with his craft.',
+    bio: 'Crumblewise is the cove’s forge master, shaping tools, signal-lamp housings and electric lock gears. The reference character notes describe him as soft-spoken and careful with his craft.',
     stats: [
       { label: 'Mischief', value: 10 },
       { label: 'Agility', value: 50 },

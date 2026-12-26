@@ -1,9 +1,7 @@
 rules_version = '2';
 
-// Scoped strictly for the ToffeeTowns namespace inside GraphInside (graphinside-8b85f).
-// IMPORTANT: Before deploying to the shared GraphInside project, MERGE the
-// `match /apps/toffeetowns/...` block below into the project's existing rules
-// so sibling apps (`speederslane`, `graphinside-web`) are untouched!
+// Security rules for the standalone Toffeetowns-App (toffeetowns-app) Firebase project.
+// Scoped cleanly under the `apps/toffeetowns/` namespace.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /apps/toffeetowns {

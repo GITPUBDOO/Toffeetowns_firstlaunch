@@ -27,7 +27,7 @@ export default {
     { title: 'THE SECRET INGREDIENT', text: 'Everyone expects rare mountain roots, yet the herbalist laughs and points to three simple rules: good sleep, kind chats, and sharing {treat} after a long walk.' },
     { title: 'YOUNG APPRENTICES TAKE NOTES', text: 'Local kids gather around the tidy drying rack, labelling jars of mint, chamomile, and lemon balm in neat pencil handwriting.' },
     { title: 'THE AFTERNOON STROLL', text: 'With energy restored, neighbours stroll along the {transport} path trading jokes and recipes while the breeze carries sweet herbal steam.' },
-    { title: 'LANTERNS & WARM MUGS', text: 'As dusk rolls in, every porch sets out a glowing mug of bedtime tea. The whole town agrees it has never felt lighter or brighter.' },
+    { title: 'FAIRY BULBS & WARM MUGS', text: 'As dusk rolls in, every porch flips on a warm string of amber bulbs and sets out a mug of bedtime tea. The whole town agrees it has never felt lighter or brighter.' },
     { title: 'A HEALTHY NOTE FOR TOMORROW', text: 'The herbalist tucks the tested recipe safely inside the Town Health Ledger. Tomorrow, another town can borrow the brew—and keep the giggles going.' },
   ],
   dialogue: [

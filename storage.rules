@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Scoped strictly under `toffeetowns/` inside GraphInside's shared Storage bucket.
+// Scoped under `toffeetowns/` inside Toffeetowns-App (toffeetowns-app) Storage bucket.
 service firebase.storage {
   match /b/{bucket}/o {
     // Public read-only story, town, and treasury media (uploaded by admin/pipeline)

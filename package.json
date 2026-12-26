@@ -8,12 +8,14 @@
     "build": "next build",
     "start": "next start",
     "build:static": "NEXT_EXPORT=1 next build",
-    "lint": "next lint"
+    "lint": "next lint",
+    "check": "node scripts/check-app.mjs"
   },
   "dependencies": {
     "@fontsource/josefin-sans": "^5.3.1",
     "@fontsource/luckiest-guy": "^5.3.1",
     "firebase": "^13.5.1",
+    "firebase-admin": "^14.7.0",
     "lenis": "^1.1.18",
     "next": "^14.2.5",
     "react": "^18.3.1",

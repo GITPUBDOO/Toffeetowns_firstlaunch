@@ -1,7 +1,7 @@
 import TownBytesPage from '@/components/towns/TownBytesPage';
 
 export const metadata = {
-  title: 'Town Bytes — ToffeeTowns.fun',
+  title: 'Town Duos — ToffeeTowns.fun',
   description: '7-image hero duo spotlights, gear dossiers, and the interactive Backpack Mini-Game from Caramel Cove.',
 };
 

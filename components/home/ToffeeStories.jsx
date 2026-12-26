@@ -23,8 +23,25 @@ import PauseCardModal from '@/components/towns/PauseCardModal';
 import ShowFeedbackCard from '@/components/towns/ShowFeedbackCard';
 import ProductShowcaseBand from '@/components/towns/ProductShowcaseBand';
 import TownPlayhousePortal from '@/components/home/townplayhouse_portal';
+import TownPlayhouseEpisode from '@/components/home/townplayhouse_episode';
+import TownPlayhouseTicketBooth from '@/components/home/townplayhouse_ticketbooth';
+import TownPlayhouseSeatPrep from '@/components/home/townplayhouse_seatprep';
+import { TUESDAY_CAME_TWICE } from '@/content/episodes/tuesday-came-twice';
+import { MISSING_PECANS_LOCK_TWO } from '@/content/episodes/missing-pecans-lock-two';
+import { PIER_BAKERY_MISHAP } from '@/content/episodes/pier-bakery-mishap';
+import { RADIO_THAT_FOOLED_EVERYONE } from '@/content/episodes/radio-that-fooled-everyone';
+import { POCKET_CARAMEL_COVE_EPISODES } from '@/content/episodes/pocket-caramel-cove';
+
+const REAL_EPISODES = [
+  RADIO_THAT_FOOLED_EVERYONE,
+  ...POCKET_CARAMEL_COVE_EPISODES,
+  TUESDAY_CAME_TWICE,
+  PIER_BAKERY_MISHAP,
+  MISSING_PECANS_LOCK_TWO,
+];
 import { COCOA_PRODUCTS } from '@/content/cocoa-products';
 import { useCoinStore } from '@/store/useCoinStore';
+import { useUserStore } from '@/store/useUserStore';
 import {
   generateStory,
   STORY_FILES,
@@ -38,7 +55,7 @@ const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 const BOOKMARK_KEY = 'toffeetowns-playhouse-bookmarks';
 const WATCHED_KEY = 'toffeetowns-playhouse-watched';
 const FILE_GREETINGS = {
-  gossip: 'Step closer, Traveller — Julie Frost pinned fresh whispers from the harbour lanterns onto the noticeboard. Check every clue before the evening bell rings.',
+  gossip: 'Step closer, Traveller — Julie Frost pinned fresh whispers from the harbour switchboard onto the noticeboard. Check every clue before the evening bell rings.',
   politics: 'The Mayor left word at the gate, Traveller — the council chairs are warm and a lively vote awaits inside the hall. Take your seat and weigh both sides.',
   trade: 'Good morning, Traveller! The morning barge just docked with sweet cane and spices. Open the ledger before the market stalls run out of pies.',
   transport: 'All aboard, Traveller! The steam tram conductor blew the whistle twice—every route across the fourteen locks has a curious tale today.',
@@ -74,6 +91,12 @@ export default function ToffeeStories({ townId: initialTownId = null, initialFil
   const [imageOnly, setImageOnly] = useState(false);
   const [cinemaPaused, setCinemaPaused] = useState(false);
   const [showComplete, setShowComplete] = useState(false);
+  const [realEpisodeOpen, setRealEpisodeOpen] = useState(false);
+  const [realStartScene, setRealStartScene] = useState(0);
+  const [realSaved, setRealSaved] = useState(null);
+  const [realConfirm, setRealConfirm] = useState(false);
+  const [realPrep, setRealPrep] = useState(false);
+  const [realCountdown, setRealCountdown] = useState(15);
 
   const closeButton = useRef(null);
   const activeFile = STORY_FILES.find((file) => file.id === fileId) || STORY_FILES[0];
@@ -89,6 +112,8 @@ export default function ToffeeStories({ townId: initialTownId = null, initialFil
       if (Array.isArray(savedBm)) setBookmarks(savedBm);
       const savedWatched = JSON.parse(window.localStorage.getItem(WATCHED_KEY) || '{}');
       if (savedWatched && typeof savedWatched === 'object') setWatchedMap(savedWatched);
+      const savedReal = JSON.parse(window.localStorage.getItem('toffeetowns-tuesday-progress') || 'null');
+      if (savedReal && typeof savedReal.sceneIdx === 'number') setRealSaved(savedReal);
     } catch {
       /* ignore corrupt storage */
     }
@@ -222,6 +247,66 @@ export default function ToffeeStories({ townId: initialTownId = null, initialFil
           ? 'Stage footlights glowing amber... Director and cast taking positions!'
           : 'Camera rolling... Stand by for the grand curtain call!';
 
+  /* 15-second seat prep countdown for the real 16-panel episode */
+  useEffect(() => {
+    if (!realPrep) return undefined;
+    if (realCountdown <= 0) {
+      setRealPrep(false);
+      setRealEpisodeOpen(true);
+      return undefined;
+    }
+    const t = window.setTimeout(() => setRealCountdown((c) => c - 1), 1000);
+    return () => window.clearTimeout(t);
+  }, [realPrep, realCountdown]);
+
+  const [activeRealEp, setActiveRealEp] = useState(TUESDAY_CAME_TWICE);
+
+  const activePass = useCoinStore((s) => s.activePass);
+  const passActive = Boolean(activePass && activePass.expiresAt > Date.now());
+  const isRegistered = useUserStore((s) => s.isRegistered);
+  const openRegisterModal = useUserStore((s) => s.openRegisterModal);
+
+  const launchRealEpisode = (ep = TUESDAY_CAME_TWICE, startAt = 0) => {
+    if (!isRegistered) {
+      openRegisterModal?.(
+        'Free roaming Travellers can browse previews — please register your free ToffeeTowns Passport to unlock and watch shows!'
+      );
+      return;
+    }
+    setActiveRealEp(ep);
+    setWalletWarning('');
+    const owned = passActive || unlocked.includes(`story:${ep.id}`);
+    setRealStartScene(startAt);
+    if (owned) {
+      setTicket(makeTicket());
+      setRealCountdown(5);
+      setRealPrep(true);
+    } else {
+      setRealConfirm(true);
+    }
+  };
+
+  const confirmRealPayment = () => {
+    const ep = activeRealEp || TUESDAY_CAME_TWICE;
+    const res = unlockOnce(`story:${ep.id}`, ep.price, `Town Airwaves · ${ep.title}`);
+    if (!res.ok) {
+      setWalletWarning(`This 16-scene episode costs ${ep.price} Cocoa Coins. Your purse holds ${balance}.`);
+      setRealConfirm(false);
+      return;
+    }
+    const nextWatched = { ...watchedMap, [ep.id]: Date.now() };
+    setWatchedMap(nextWatched);
+    try { window.localStorage.setItem(WATCHED_KEY, JSON.stringify(nextWatched)); } catch { /* ignore */ }
+    setTicket(makeTicket());
+    setRealConfirm(false);
+    setRealCountdown(5);
+    setRealPrep(true);
+  };
+
+  const matchingRealEpisodes = REAL_EPISODES.filter(
+    (ep) => ep.categoryId === fileId && (selectedTownId === 'all' || selectedTownId === ep.townId)
+  );
+
   return (
     <section className="tt-section tt-stories tt-playhouse" id="tt-stories">
       <StoryFilm />
@@ -278,6 +363,111 @@ export default function ToffeeStories({ townId: initialTownId = null, initialFil
             <Link href="/town-treasury">Top up at Town Treasury →</Link>
           </div>
         ) : null}
+
+        {/* FEATURED REAL 16-PANEL EPISODES — Gorgeous 65% Poster / 35% Synopsis · 550px Zig-Zag! */}
+        <div className="tt-dab-stack" style={{ marginBottom: 28 }}>
+          {matchingRealEpisodes.map((ep, epIdx) => {
+            const epDaysLeft = getWatchedDaysLeft(ep.id);
+            const epOwned = passActive || unlocked.includes(`story:${ep.id}`) || epDaysLeft > 0;
+            const epSaved = realSaved?.episodeId === ep.id ? realSaved : null;
+            const isRev = epIdx % 2 === 1;
+            const posterPane = (
+              <div className="tt-dab-media">
+                <img src={ep.poster} alt={ep.title} />
+                <span className="tt-dab-counter">{ep.badge || 'PREMIERE'}</span>
+              </div>
+            );
+            const copyPane = (
+              <div className="tt-dab-copy">
+                <div className="tt-dab-fixed-top">
+                  <div className="tt-dab-top" style={{ flexWrap: 'nowrap', gap: 6 }}>
+                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 6, flexWrap: 'nowrap', minWidth: 0 }}>
+                      <span className="tt-dab-pill" style={{ whiteSpace: 'nowrap' }}>
+                        📻 {ep.categoryLabel}
+                      </span>
+                      <span
+                        style={{
+                          padding: '4px 10px',
+                          borderRadius: 999,
+                          background: '#fef3c7',
+                          border: '1.5px solid #e7c56a',
+                          color: '#92400e',
+                          fontSize: 10.5,
+                          fontWeight: 800,
+                          letterSpacing: '0.05em',
+                          textTransform: 'uppercase',
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        📍 {ep.townName}
+                      </span>
+                    </div>
+                  </div>
+                  <h3>{ep.title}</h3>
+                  <div className="tt-dab-meta">
+                    <span><strong>Starring:</strong> {(ep.starring || []).slice(0, 4).join(' · ')}</span>
+                    <span><strong>Format:</strong> {ep.scenes?.length || 16} Illustrated Scenes · {epOwned ? 'Unlocked ✓' : `${ep.price} Cocoa Coins`}</span>
+                  </div>
+                </div>
+
+                <div className="tt-dab-scroll-body">
+                  <p className="tt-dab-text">{ep.synopsisPara1}</p>
+                  <p className="tt-dab-text">{ep.synopsisPara2}</p>
+                  {epSaved && epSaved.sceneIdx > 0 && epOwned && (
+                    <button
+                      type="button"
+                      className="tt-ph-btn-sec is-saved"
+                      style={{ alignSelf: 'flex-start' }}
+                      onClick={() => launchRealEpisode(ep, epSaved.sceneIdx)}
+                    >
+                      ❚❚ Resume ({epSaved.pct}%)
+                    </button>
+                  )}
+                </div>
+
+                <div className="tt-dab-foot">
+                  <div className="tt-dab-nav">
+                    <button
+                      type="button"
+                      className="tt-dab-nav-btn"
+                      onClick={() => launchRealEpisode(ep, 0)}
+                    >
+                      {epOwned ? '▶ Watch Now →' : `▶ Watch · ${ep.price} Coins`}
+                    </button>
+                    <button
+                      type="button"
+                      className={`tt-ph-btn-sec${bookmarks.includes(ep.id) ? ' is-saved' : ''}`}
+                      onClick={() => toggleBookmark(ep.id)}
+                    >
+                      {bookmarks.includes(ep.id) ? '★ Saved' : '☆ Save'}
+                    </button>
+                  </div>
+                  <ShareLinkButton url={`/town-playhouse?townId=${ep.townId}&fileId=${ep.categoryId}#${ep.id}`} title={ep.title} compact />
+                </div>
+              </div>
+            );
+            return (
+              <article
+                className={`tt-dab-band${isRev ? ' is-reverse' : ''}`}
+                style={{ '--dab-c': epIdx % 2 === 0 ? '#16a34a' : '#2563eb' }}
+                id={ep.id}
+                key={ep.id}
+              >
+                {isRev ? (
+                  <>
+                    {copyPane}
+                    {posterPane}
+                  </>
+                ) : (
+                  <>
+                    {posterPane}
+                    {copyPane}
+                  </>
+                )}
+              </article>
+            );
+          })}
+        </div>
 
         {/* Organized Zig-Zag Story Rows + Colorful Accents + Traveller's Talk Strips */}
         <div className="tt-ph-story-list">
@@ -625,8 +815,39 @@ export default function ToffeeStories({ townId: initialTownId = null, initialFil
           </div>
         </div>
       )}
+      {/* REAL EPISODE: Payment Confirm -> 15s Seat Prep -> 99.5dvh × 92vw 70/30 Cinema */}
+      <TownPlayhouseTicketBooth
+        open={realConfirm}
+        episode={activeRealEp}
+        balance={balance}
+        onConfirm={confirmRealPayment}
+        onClose={() => setRealConfirm(false)}
+      />
+
+      <TownPlayhouseSeatPrep
+        open={realPrep}
+        episode={activeRealEp}
+        ticket={ticket}
+        countdown={realCountdown}
+        passLabel={passActive ? activePass.shortName : null}
+        onSkip={() => { setRealPrep(false); setRealEpisodeOpen(true); }}
+      />
+
+      {realEpisodeOpen && (
+        <TownPlayhouseEpisode
+          episode={activeRealEp}
+          ticket={ticket}
+          initialScene={realStartScene}
+          onSaveProgress={(prog) => {
+            setRealSaved(prog);
+            try { window.localStorage.setItem('toffeetowns-tuesday-progress', JSON.stringify(prog)); } catch { /* ignore */ }
+          }}
+          onExit={() => setRealEpisodeOpen(false)}
+        />
+      )}
+
       <div style={{ maxWidth: 1280, margin: '36px auto 0', padding: '0 clamp(18px, 4vw, 36px)' }}>
-        <ProductShowcaseBand product="airwaves" />
+        <ProductShowcaseBand productId="airwaves" />
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { I } from '@/components/Icons';
 import { useUI } from '@/store/useUIStore';
 import { useCoinStore } from '@/store/useCoinStore';
@@ -10,18 +10,17 @@ import { useUserStore } from '@/store/useUserStore';
 /* Exactly the 5 products + Treasury neatly tucked at the bottom */
 const SECTION_MENU = [
   { href: '/town-anecdotes', label: 'Town Anecdotes', meta: 'Daily market gossip and minor incidents' },
-  { href: '/town-bytes', label: 'Town Bytes', meta: '7-card hero dossiers & backpack game' },
+  { href: '/town-bytes', label: 'Town Duos', meta: 'Hero duo spotlights & backpack game' },
   { href: '/town-faction', label: 'Town Faction', meta: 'Bosses vs Rebels drama & treaty vote' },
   { href: '/town-playhouse?townId=caramel-cove', label: 'Town Airwaves', meta: 'Episodic stories across five files' },
-  { href: '/town-puzzles', label: 'Town Puzzles', meta: 'Branching three-stage decision mysteries' },
+  { href: '/town-puzzles', label: 'Town Twist', meta: 'Branching three-stage scenario mysteries' },
   { href: '/town-treasury', label: 'Town Treasury', meta: 'Cocoa Coin bank, packs & brass ledger' },
 ];
 
 const PROFILE_MENU = [
-  { href: '/profile', label: 'My Passport', meta: 'Traveller passport & name' },
-  { href: '/profile#bookmarks', label: 'Bookmarks & Saved', meta: 'Your saved story shelf' },
-  { href: '/profile#watched', label: 'Watched & Validity', meta: 'Active 90-day watch passes' },
-  { href: '/profile#wallet', label: 'Coin Ledger', meta: 'Balance & last 10 transactions' },
+  { href: '/profile', label: 'My Passport', meta: 'Profile, stamps, saved shelf & ledger' },
+  { href: '/town-treasury', label: 'Coin Bank', meta: 'Cocoa Coins balance & packs' },
+  { href: '/welcome', label: 'Welcome Letter', meta: 'Traveller greeting & daily dispatch' },
 ];
 
 export default function Nav() {
@@ -36,9 +35,16 @@ export default function Nav() {
   const balance = useCoinStore((s) => s.balance);
   const isRegistered = useUserStore((s) => s.isRegistered);
   const userName = useUserStore((s) => s.name);
-  const openRegisterModal = useUserStore((s) => s.openRegisterModal);
+  const signOut = useUserStore((s) => s.signOut);
   const pathname = usePathname();
+  const router = useRouter();
   const isHome = pathname === '/';
+
+  const handleLogout = async () => {
+    setProfileOpen(false);
+    await signOut();
+    router.push('/welcome');
+  };
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -106,6 +112,8 @@ export default function Nav() {
     }
   };
 
+  if (pathname === '/welcome') return null;
+
   return (
     <header className={`tt-clean-nav${scrolled ? ' scrolled' : ''}`}>
       {/* Left: Brand + Caption */}
@@ -119,8 +127,18 @@ export default function Nav() {
           else window.scrollTo({ top: 0, behavior: 'smooth' });
         }}
       >
-        <span className="tt-cn-wordmark">toffeetowns.fun</span>
-        <span className="tt-cn-caption">Little towns · Big stories</span>
+        <span className="tt-cn-brand-row">
+          <img
+            src="/images/brand/toffeetowns-logo.webp?v=2"
+            alt=""
+            className="tt-cn-brand-logo"
+            draggable={false}
+          />
+          <span className="tt-cn-brand-text">
+            <span className="tt-cn-wordmark">toffeetowns.fun</span>
+            <span className="tt-cn-caption">Little towns · Big laughs</span>
+          </span>
+        </span>
       </Link>
 
       {/* Center: ChocoBrook · Sections (5 products) · Newspaper */}
@@ -213,18 +231,15 @@ export default function Nav() {
           {profileOpen && (
             <div className="tt-cn-menu tt-cn-menu-right" role="menu">
               {!isRegistered && (
-                <button
-                  type="button"
+                <Link
+                  href="/welcome"
                   role="menuitem"
                   className="tt-cn-menu-item tt-cn-reg-item"
-                  onClick={() => {
-                    setProfileOpen(false);
-                    openRegisterModal('Register your free Passport so townsfolk greet you by name and unlock Cocoa Coin recharges!');
-                  }}
+                  onClick={() => setProfileOpen(false)}
                 >
-                  <strong>✨ Register Free</strong>
-                  <small>Unlock recharges &amp; events</small>
-                </button>
+                  <strong>✨ Sign In / Register</strong>
+                  <small>Open your Passport &amp; daily wire</small>
+                </Link>
               )}
               {PROFILE_MENU.map((item) => (
                 <Link
@@ -238,6 +253,31 @@ export default function Nav() {
                   <small>{item.meta}</small>
                 </Link>
               ))}
+              {(process.env.NODE_ENV === 'development' ||
+                (userName && userName.toLowerCase().startsWith('yogesh'))) && (
+                <Link
+                  href="/devs-desk"
+                  role="menuitem"
+                  className="tt-cn-menu-item"
+                  style={{ borderTop: '1px dashed rgba(217, 119, 6, 0.35)', background: '#fffbeb' }}
+                  onClick={() => setProfileOpen(false)}
+                >
+                  <strong style={{ color: '#b45309' }}>🛠️ Dev’s Desk</strong>
+                  <small>Quality ratings, toggles &amp; notes</small>
+                </Link>
+              )}
+              {isRegistered && (
+                <button
+                  type="button"
+                  role="menuitem"
+                  className="tt-cn-menu-item"
+                  style={{ borderTop: '1px solid rgba(220, 38, 38, 0.25)', background: '#fef2f2', width: '100%', textAlign: 'left', cursor: 'pointer' }}
+                  onClick={handleLogout}
+                >
+                  <strong style={{ color: '#dc2626' }}>🚪 Log Out</strong>
+                  <small style={{ color: '#991b1b' }}>Sign out &amp; return to Welcome</small>
+                </button>
+              )}
             </div>
           )}
         </div>
