@@ -10,6 +10,8 @@
      4) <DevsDeskSystem />   · Switches, Quick Links & Notes
    ============================================================ */
 import { useEffect, useMemo, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useUserStore } from '@/store/useUserStore';
 import { TOWN_CATALOG_10 } from '@/content/town-catalog-10';
 import { TOFFEETOWNS } from '@/content/toffeetowns';
 import { CARAMEL_COVE_COUNCIL_CAPERS, ECLAIR_SQUARE_FACTIONS } from '@/content/faction-eclair-square';
@@ -129,10 +131,17 @@ const PAGE_OPTIONS = [
   { value: '/town-puzzles', label: 'Town Twist', color: '#0d9488', icon: '🧩', badge: '100 COINS' },
   { value: '/town-newspaper', label: 'The Chocolate Daily', color: '#b45309', icon: '☕', badge: 'DAILY' },
   { value: '/town-treasury', label: 'Oak Counter Treasury', color: '#15803d', icon: '🪙', badge: 'STORE' },
-  { value: '/profile', label: 'My Passport (/profile)', color: '#db2777', icon: '🛂', badge: 'PROFILE' },
+  { value: '/profile', label: 'My Cottage (/profile)', color: '#db2777', icon: '🏡', badge: 'PROFILE' },
 ];
 
 export default function DevsDesk() {
+  const router = useRouter();
+  const isRegistered = useUserStore((s) => s.isRegistered);
+  const userName = useUserStore((s) => s.name);
+  const isDev =
+    process.env.NODE_ENV === 'development' ||
+    (isRegistered && /yogesh|^dev\b/i.test(String(userName || '').trim()));
+
   const [townId, setTownId] = useState('caramel-cove');
   const [domainFilter, setDomainFilter] = useState('all');
   const [toggles, setToggles] = useState({});
@@ -144,13 +153,17 @@ export default function DevsDesk() {
   const [jumpTown, setJumpTown] = useState('caramel-cove');
 
   useEffect(() => {
+    if (!isDev) {
+      router.replace('/');
+      return;
+    }
     try {
       setToggles(JSON.parse(localStorage.getItem(STORAGE_TOGGLES) || '{}') || {});
       setApprovals(JSON.parse(localStorage.getItem(STORAGE_APPROVALS) || '{}') || {});
       setScoreEdits(JSON.parse(localStorage.getItem(STORAGE_SCORES) || '{}') || {});
       setNotes(localStorage.getItem(STORAGE_NOTES) || '');
     } catch { /* ignore */ }
-  }, []);
+  }, [isDev, router]);
 
   const normId = townId === 'eclairs-square' ? 'eclair-square' : townId;
   const townRecord = useMemo(() => TOFFEETOWNS.find((t) => t.id === normId) || TOFFEETOWNS[0], [normId]);
@@ -241,6 +254,8 @@ export default function DevsDesk() {
     } catch { /* ignore */ }
   };
 
+  if (!isDev) return null;
+
   return (
     <main className="tt-dd-page">
       <div className="tt-dd-wrap">
@@ -313,6 +328,35 @@ export default function DevsDesk() {
         <DevsDeskCast townId={townId} townRecord={townRecord} />
 
         <DevsDeskDna townId={townId} townRecord={townRecord} />
+
+        <section
+          className="dd-card"
+          style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 12,
+            padding: '16px 20px',
+            borderRadius: 16,
+            background: 'linear-gradient(135deg, #102142 0%, #1e3a8a 100%)',
+            border: '2px solid #facc15',
+            color: '#f8fafc',
+          }}
+        >
+          <div>
+            <strong style={{ color: '#fde047', fontSize: 14 }}>🌍 Chocolate World — Private 10-Town Base Engine</strong>
+            <div style={{ fontSize: 12.5, color: '#cbd5e1', marginTop: 2 }}>
+              Moved out of Dev’s Desk into its own dedicated private page with the 3× daily market pulse, taxes, defence &amp; full-row dossiers!
+            </div>
+          </div>
+          <a
+            href="/chocolate-world"
+            style={{ padding: '9px 18px', borderRadius: 999, background: '#facc15', color: '#0f172a', fontWeight: 900, fontSize: 12.5, textDecoration: 'none' }}
+          >
+            Open Chocolate World →
+          </a>
+        </section>
 
         <DevsDeskSystem
           switches={SYSTEM_SWITCHES}

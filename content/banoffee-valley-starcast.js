@@ -4,7 +4,7 @@
    All 16 portraits converted to ultra-light WebP (74.94 MB → 0.49 MB!)
    inside /images/banoffee-valley/starcast/
    NOTE: Names synced EXACTLY to portrait filenames:
-     • Chef Drumble Bun (replaces draft "Chef Bananaby")
+     • Chef Bananaby      (canonical baker name; portrait file chef-drumble-bun.webp)
      • Nitty Butterjam  (replaces draft "Barnaby Buttercup")
      • Clara Glass      (Master Clockmaker · Mother of Hugo Glass)
    ============================================================ */
@@ -71,7 +71,7 @@ export const BANOFFEE_VALLEY_STARCAST = [
   },
   {
     id: 'chef-drumble-bun',
-    name: 'Chef Drumble Bun',
+    name: 'Chef Bananaby',
     group: 'town-life',
     role: 'Master Pastry Chef',
     location: 'Banoffee Tart Bakery',

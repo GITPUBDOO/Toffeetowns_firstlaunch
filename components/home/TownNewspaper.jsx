@@ -20,6 +20,7 @@ import {
 } from '@/content/news-engine';
 import { buildRiddleSet } from '@/content/riddles-data';
 import RiddleBox from '@/components/games/RiddleBox';
+import LiveWorldWire from '@/components/common/LiveWorldWire';
 
 const SECTION_LABELS = {
   gossip: 'Gossip',
@@ -62,7 +63,11 @@ export default function TownNewspaper() {
   const [voices, setVoices] = useState(DEFAULT_VOICES);
 
   useEffect(() => {
-    setToday(new Date());
+    const refreshEdition = () => setToday(new Date());
+    const timer = window.setInterval(refreshEdition, 30_000);
+    window.addEventListener('pageshow', refreshEdition);
+    document.addEventListener('visibilitychange', refreshEdition);
+    refreshEdition();
     try {
       const savedName = window.localStorage.getItem(NAME_KEY) || '';
       if (savedName) {
@@ -80,6 +85,11 @@ export default function TownNewspaper() {
     } catch {
       /* ignore corrupt storage */
     }
+    return () => {
+      window.clearInterval(timer);
+      window.removeEventListener('pageshow', refreshEdition);
+      document.removeEventListener('visibilitychange', refreshEdition);
+    };
   }, []);
 
   const town = TOFFEETOWNS.find((t) => t.id === townId) || TOFFEETOWNS[0];
@@ -214,6 +224,7 @@ export default function TownNewspaper() {
 
   return (
     <section className="cd-wrap" aria-label="The Chocolate Daily broadsheet">
+      <LiveWorldWire />
       <div className="cd-paper">
         {/* Masthead */}
         <header className="cd-masthead">

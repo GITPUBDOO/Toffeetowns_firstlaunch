@@ -19,6 +19,7 @@ import LiveStatsTicker from '@/components/home/LiveStatsTicker';
 import WorldTourDossier, { WorldTrailerModal } from '@/components/home/worldtour_dossier';
 import WhatsHappeningChocobrook from '@/components/home/whats_happening';
 import EverydayBuzz from '@/components/home/everyday_buzz';
+import FlashNewsBulletin from '@/components/common/FlashNewsBulletin';
 import { formatToffeeDate } from '@/content/calendar';
 import { TOFFEE_PRODUCT_LINEUP } from '@/content/cocoa-products';
 import { CARAMEL_COVE_PLACES, TOFFEETOWNS } from '@/content/toffeetowns';
@@ -205,6 +206,7 @@ export default function ChocolateHome() {
 
         {/* 3b. Separate Live Daily World Container — "Things Happening Every Day" */}
         <EverydayBuzz />
+        <FlashNewsBulletin />
 
         {/* 4. Cozy Postcard Stroll Around Caramel Cove */}
         <section className="ch-section" id="choco-stroll">
@@ -222,22 +224,74 @@ export default function ChocolateHome() {
             </Link>
           </div>
 
-          <div className="ch-postcard-grid">
-            {CARAMEL_COVE_PLACES.map((place, idx) => (
-              <figure
-                key={place.id}
-                className="ch-postcard"
-                style={{ '--ch-c': CARD_COLORS[idx % CARD_COLORS.length] }}
-              >
-                <div className="ch-postcard-img">
-                  <img src={place.image} alt={place.name} loading="lazy" />
-                </div>
-                <figcaption>
-                  <strong>{place.name}</strong>
-                  <span>{place.note}</span>
-                </figcaption>
-              </figure>
-            ))}
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+            {CARAMEL_COVE_PLACES.map((place, idx) => {
+              const accent = CARD_COLORS[idx % CARD_COLORS.length];
+              return (
+                <article
+                  key={place.id}
+                  style={{
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'stretch',
+                    borderRadius: 20,
+                    overflow: 'hidden',
+                    background: '#fffdf7',
+                    border: `2px solid ${accent}44`,
+                    borderLeft: `6px solid ${accent}`,
+                    boxShadow: '0 10px 26px rgba(24, 34, 56, 0.09)',
+                  }}
+                >
+                  <div style={{ flex: '1 1 360px', maxWidth: '56%', minWidth: 260, aspectRatio: '3 / 2', overflow: 'hidden', background: '#0d1e3c' }}>
+                    <img
+                      src={place.image}
+                      alt={place.name}
+                      loading="lazy"
+                      style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                    />
+                  </div>
+                  <div style={{ flex: '1 1 280px', padding: '20px 24px', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 8 }}>
+                    {place.tag && (
+                      <span
+                        style={{
+                          alignSelf: 'flex-start',
+                          padding: '3px 10px',
+                          borderRadius: 999,
+                          background: `${accent}18`,
+                          color: accent,
+                          fontSize: 11,
+                          fontWeight: 800,
+                          letterSpacing: '0.06em',
+                          textTransform: 'uppercase',
+                        }}
+                      >
+                        📍 {place.tag}
+                      </span>
+                    )}
+                    <h3
+                      style={{
+                        margin: 0,
+                        fontFamily: "'Luckiest Guy', var(--font-luckiest), cursive",
+                        fontSize: 'clamp(1.2rem, 1.9vw, 1.5rem)',
+                        color: '#172b4d',
+                        letterSpacing: '0.02em',
+                        lineHeight: 1.15,
+                      }}
+                    >
+                      {place.name}
+                    </h3>
+                    <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: '#334155', lineHeight: 1.45 }}>
+                      {place.note}
+                    </p>
+                    {place.importance && (
+                      <p style={{ margin: 0, fontSize: 13.5, color: '#475569', lineHeight: 1.58 }}>
+                        {place.importance}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         </section>
 
@@ -264,21 +318,18 @@ export default function ChocolateHome() {
 
         <section className="ch-commonwealth-banner">
           <div>
-            <span className="ch-sec-tag">✦ The Commonwealth · 10 Towns</span>
-            <h2>Caramel Cove is <em>just the beginning</em></h2>
+            <span className="ch-sec-tag">✦ The Commonwealth · 3 Launch Towns</span>
+            <h2>Three sunlit towns, <em>one living world</em></h2>
             <p>
-              Step through all ten towns of the Commonwealth in sleek 70/30 panoramas—Caramel
-              Cove is open right now, while the other nine polish their trams and ovens next.
+              Step through Caramel Cove, Cocoa Canyon, and Banoffee Valley in sleek 70/30 panoramas—every
+              bridge, canyon rail, and orchard windmill built lovingly for our first launch!
             </p>
           </div>
 
           <div className="ch-cw-zigzag">
-            {TOFFEETOWNS.map((town, idx) => {
-              const isLive = town.id === 'caramel-cove';
-              const imgSrc =
-                town.id === 'eclair-square'
-                  ? '/images/toffeetowns/commonwealth/eclairs-square.webp'
-                  : `/images/toffeetowns/commonwealth/${town.id}.webp`;
+            {TOFFEETOWNS.filter((t) => ['caramel-cove', 'cocoa-canyon', 'banoffee-valley'].includes(t.id)).map((town, idx) => {
+              const isLive = true;
+              const imgSrc = `/images/toffeetowns/towns/${town.id}.webp?v=2`;
               const accent = CARD_COLORS[idx % CARD_COLORS.length];
               return (
                 <article

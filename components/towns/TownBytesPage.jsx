@@ -114,7 +114,6 @@ export default function TownBytesPage() {
   };
 
   const UPCOMING_DUOS = [
-    { townId: 'eclairs-square', town: 'Éclair Square', duo: 'Dinku Tinkerwell & Nella Nudgepot', title: 'Dinku’s Pockets & Nella’s Sketchbook', img: '/images/toffeetowns/commonwealth/eclairs-square.webp', c: '#7c3aed' },
     { townId: 'banoffee-valley', town: 'Banoffee Valley', duo: 'Hugo Glass & Pippa Bolt', title: 'Windmill Wrenches & Glider Wings', img: '/images/banoffee-valley/starcast/pippa-bolt.webp', c: '#e6534a' },
     { townId: 'cocoa-canyon', town: 'Cocoa Canyon', duo: 'Milo Spark & Tiya Bright', title: 'Town Radio & Terraced Plantations', img: '/images/cocoa-canyon/starcast/milo-spark.webp', c: '#16a34a' },
   ];

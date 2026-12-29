@@ -45,6 +45,7 @@ export default function ProfilePage() {
   const transactions = useCoinStore((s) => s.transactions);
 
   const [travellerName, setTravellerName] = useState('');
+  const [txOpen, setTxOpen] = useState(false);
   const [nameInput, setNameInput] = useState('');
   const [savedNotice, setSavedNotice] = useState('');
   const [bookmarks, setBookmarks] = useState([]);
@@ -101,10 +102,10 @@ export default function ProfilePage() {
     <main className="tt-profile-page">
       {/* Full-bleed immersive hero */}
       <TownPageHero
-        eyebrow="My Passport · Commonwealth of ToffeeTowns"
+        eyebrow="My Cottage · Commonwealth of ToffeeTowns"
         title="Hello Traveller,"
-        accent="Welcome Back to Your Passport Page."
-        description="Your personal Commonwealth passport holds everything you have saved, watched, and unlocked. Check your Cocoa Coin purse, track 90-day rewatch passes on your favourite stories, and update the name printed inside The Chocolate Daily."
+        accent="Welcome Home to Your Cottage."
+        description="Your cozy home inside ChocoBrook holds everything you have saved, watched, and unlocked. Step through each room for warm neighbour notes, your Cocoa Coin pantry, story library, and badges."
         image="/images/toffeetowns/caramel-cove/grand-harbour-pier.webp"
       />
 
@@ -153,10 +154,15 @@ export default function ProfilePage() {
           </div>
         </section>
 
-        {/* 2. My Hometown Home (Choose 1 of 3 towns · Upgrades with LP & Badges!) */}
+        {/* 2. My Hometown Home (Zig-Zag 65/35 Rooms · Coins · Badges · Library · Welcomes!) */}
         <ProfileHometownHome
           lp={unlocked.length * 50 + watchedItems.length * 25}
           badgeCount={Math.max(1, watchedItems.length)}
+          balance={hasHydrated ? balance : 0}
+          passCoins={hasHydrated ? passCoins : 0}
+          topUpCoins={hasHydrated ? topUpCoins : 0}
+          unlockedCount={unlocked.length}
+          watchedCount={watchedItems.length}
         />
 
         {/* 3. Watched Products & 90-Day Validity */}
@@ -245,40 +251,77 @@ export default function ProfilePage() {
           )}
         </section>
 
-        {/* 4. Coin Balance & Last 10 Transactions */}
+        {/* 4. Coin Balance & Last 10 Transactions (Clean Accordion — collapsed by default!) */}
         <section className="pf-card" id="wallet">
-          <div className="pf-sec-head">
+          <button
+            type="button"
+            onClick={() => setTxOpen((v) => !v)}
+            aria-expanded={txOpen}
+            style={{
+              width: '100%',
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              cursor: 'pointer',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              gap: 12,
+              flexWrap: 'wrap',
+              textAlign: 'left',
+            }}
+          >
             <div>
               <span className="pf-tag is-blue">🪙 Brass Ledger</span>
-              <h2>Coin Purse &amp; Last 10 Transactions</h2>
+              <h2 style={{ margin: '6px 0 0' }}>
+                Coin Purse &amp; Last 10 Transactions
+              </h2>
             </div>
-            <Link href="/town-treasury" className="pf-link-pill">Visit Treasury →</Link>
-          </div>
+            <span
+              style={{
+                padding: '7px 14px',
+                borderRadius: 999,
+                background: '#172b4d',
+                color: '#fde047',
+                fontSize: 12.5,
+                fontWeight: 800,
+              }}
+            >
+              {hasHydrated ? balance : '…'} Coins · {txOpen ? 'Hide ▲' : 'Show ▼'}
+            </span>
+          </button>
 
-          <div className="pf-balance-strip">
-            <span>Current Purse Balance:</span>
-            <strong>{hasHydrated ? balance : '…'} Cocoa Coins</strong>
-          </div>
+          {txOpen && (
+            <div style={{ marginTop: 14 }}>
+              <div className="pf-balance-strip" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+                <div>
+                  <span>Current Purse Balance: </span>
+                  <strong>{hasHydrated ? balance : '…'} Cocoa Coins</strong>
+                </div>
+                <Link href="/town-treasury" className="pf-link-pill">Visit Treasury →</Link>
+              </div>
 
-          {transactions.length ? (
-            <ol className="tt-tr-tx-list">
-              {transactions.slice(0, 10).map((tx) => (
-                <li className="tt-tr-tx" key={tx.id}>
-                  <span className={`tt-tr-tx-kind${tx.kind === 'recharge' ? ' is-credit' : ' is-debit'}`}>
-                    {tx.kind === 'recharge' ? 'Added' : 'Spent'}
-                  </span>
-                  <span className="tt-tr-tx-label">{tx.label}</span>
-                  <time dateTime={new Date(tx.at).toISOString()}>
-                    {new Date(tx.at).toLocaleString()}
-                  </time>
-                  <strong className={tx.amount > 0 ? 'is-credit' : 'is-debit'}>
-                    {tx.amount > 0 ? '+' : ''}{tx.amount} coins
-                  </strong>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <p className="pf-empty">No transactions yet. Unlock an Anecdote or Playhouse episode to see it here.</p>
+              {transactions.length ? (
+                <ol className="tt-tr-tx-list">
+                  {transactions.slice(0, 10).map((tx) => (
+                    <li className="tt-tr-tx" key={tx.id}>
+                      <span className={`tt-tr-tx-kind${tx.kind === 'recharge' ? ' is-credit' : ' is-debit'}`}>
+                        {tx.kind === 'recharge' ? 'Added' : 'Spent'}
+                      </span>
+                      <span className="tt-tr-tx-label">{tx.label}</span>
+                      <time dateTime={new Date(tx.at).toISOString()}>
+                        {new Date(tx.at).toLocaleString()}
+                      </time>
+                      <strong className={tx.amount > 0 ? 'is-credit' : 'is-debit'}>
+                        {tx.amount > 0 ? '+' : ''}{tx.amount} coins
+                      </strong>
+                    </li>
+                  ))}
+                </ol>
+              ) : (
+                <p className="pf-empty">No transactions yet. Unlock an Anecdote or Playhouse episode to see it here.</p>
+              )}
+            </div>
           )}
         </section>
 

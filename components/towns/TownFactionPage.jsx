@@ -26,7 +26,7 @@ import { useUserStore } from '@/store/useUserStore';
 
 const FACTION_COST = 50;
 
-const FACTION_FILES = [CARAMEL_COVE_COUNCIL_CAPERS, ...ECLAIR_SQUARE_FACTIONS];
+const FACTION_FILES = [CARAMEL_COVE_COUNCIL_CAPERS];
 
 export default function TownFactionPage() {
   const balance = useCoinStore((s) => s.balance);
@@ -46,11 +46,7 @@ export default function TownFactionPage() {
 
   const visibleFiles = townFilter === 'all'
     ? FACTION_FILES
-    : FACTION_FILES.filter((f) => {
-        if (townFilter === 'caramel-cove') return f.id === CARAMEL_COVE_COUNCIL_CAPERS.id;
-        if (townFilter === 'eclairs-square') return f.id !== CARAMEL_COVE_COUNCIL_CAPERS.id;
-        return false;
-      });
+    : FACTION_FILES.filter((f) => townFilter === 'caramel-cove' && f.id === CARAMEL_COVE_COUNCIL_CAPERS.id);
 
   const openFile = (file) => {
     setNotice('');
@@ -95,10 +91,10 @@ export default function TownFactionPage() {
           id="faction-town-filter"
           value={townFilter}
           onChange={setTownFilter}
-          liveTownIds={['caramel-cove', 'eclairs-square']}
+          liveTownIds={['caramel-cove']}
           heading="Choose a Council"
           accent="Town"
-          hint="Filter council capers between Caramel Cove, Éclair Square, and upcoming towns."
+          hint="Filter council capers across Caramel Cove, Cocoa Canyon, and Banoffee Valley."
         />
 
         {notice && (
@@ -197,7 +193,7 @@ export default function TownFactionPage() {
 
         {visibleFiles.length === 0 && (
           <p className="tt-an-empty">
-            This town’s council chamber is still warming up the biscuit tin! Choose <strong>All 10 Towns</strong>, <strong>Caramel Cove</strong>, or <strong>Éclair Square</strong>.
+            This town’s council chamber is still warming up the biscuit tin! Choose <strong>Caramel Cove</strong> for our live council caper.
           </p>
         )}
 
@@ -205,7 +201,7 @@ export default function TownFactionPage() {
         <ProductShowcaseBand product="faction" />
 
         <aside className="tt-coin-policy-note">
-          <strong>🪙 Quick Coin Policy:</strong> Town Faction dossiers unlock immediately for <strong>{FACTION_COST} Cocoa Coins</strong>. Unlocks are final &amp; non-refundable. Track all entries in <Link href="/profile#wallet">My Passport → Coin Ledger</Link>.
+          <strong>🪙 Quick Coin Policy:</strong> Town Faction dossiers unlock immediately for <strong>{FACTION_COST} Cocoa Coins</strong>. Unlocks are final &amp; non-refundable. Track all entries in <Link href="/profile#wallet">My Cottage → Coin Ledger</Link>.
         </aside>
       </div>
 

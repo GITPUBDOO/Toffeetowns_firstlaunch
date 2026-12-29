@@ -14,6 +14,7 @@ import DevsDeskDropdown from '@/components/towns/devs_desk_dropdown';
 import DomainAnecdoteBand from '@/components/towns/domain_anecdote_band';
 import ProductShowcaseBand from '@/components/towns/ProductShowcaseBand';
 import TravellersTalk from '@/components/towns/TravellersTalk';
+import LiveWorldWire from '@/components/common/LiveWorldWire';
 import {
   ANECDOTE_DOMAINS,
   ANECDOTE_TOWNS,
@@ -109,6 +110,7 @@ export default function TownAnecdotesPage() {
       />
 
       <div className="tt-an-wrap tt-dab-page-wrap">
+        <LiveWorldWire compact />
         {/* Clean 3-Town + 5-Domain Selector Bar */}
         <section className="tt-dab-controls" aria-label="Choose town and domain">
           <div className="tt-dab-ctrl-copy">

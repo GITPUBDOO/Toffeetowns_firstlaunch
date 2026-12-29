@@ -7,8 +7,89 @@
    - Cross-town crossover hooks (no cartoon villains!)
    ============================================================ */
 
+export const COMMONWEALTH_MATERIALS_BIBLE = {
+  lockLine: 'Timber, Brass, Copper, Cacao Fibre, Canvas, Stone, Glass — No Steel, No Petrol, No Plastic.',
+  headline: 'Master Craftsmen — Not Primitive, Just Zero-Smog',
+  rationale: 'Steel requires roaring coal furnaces, smoke, heavy mining, and pollution — all banned across the Commonwealth. Instead, ChocoBrook perfected seven warm, repairable, natural materials crafted in clean town workshops.',
+  materials: [
+    {
+      num: '01',
+      id: 'timber-laminate',
+      icon: '🪵',
+      name: 'Timber Laminate',
+      source: 'Orchard wood · Timber Workshop speciality',
+      detail: 'Thin wood layers glued with cacao-butter resin and pressed curved. Strong like plywood, light, and easily repaired.',
+      uses: 'Tram bodies, aircraft frames, glider wings, arched bridges, and passenger coaches.',
+    },
+    {
+      num: '02',
+      id: 'brass-copper',
+      icon: '🎺',
+      name: 'Brass & Copper',
+      source: 'Small clean foundries · husk-spirit burners (no coal smoke)',
+      detail: 'Never steel — brass for precision hardware and instruments, pure copper for hydro-electric wires fed by river turbines.',
+      uses: 'Sight-glass tanks, trumpets, clocktower gears, tram bells, aircraft fittings, and power lines.',
+    },
+    {
+      num: '03',
+      id: 'cacao-fibre',
+      icon: '🍫',
+      name: 'Cacao Fibre Composite',
+      source: 'Cacao husk fibre + seed resin + woven canvas',
+      detail: 'Pressed into a tough, featherlight, waterproof shell that carries a faint, lovely scent of warm chocolate.',
+      uses: 'Aircraft noses, tram roofs, balloon gondolas, and protective pilot helmets.',
+    },
+    {
+      num: '04',
+      id: 'canvas-wicker-leather',
+      icon: '🧵',
+      name: 'Canvas, Wicker & Leather',
+      source: 'Local looms, basketmakers & town workshops',
+      detail: 'Breathable, flexible, natural, and endlessly mendable without a single scrap of plastic or synthetic fabric.',
+      uses: 'Painted aircraft wings over timber ribs, balloon envelopes, wicker tram seats, and leather harnesses.',
+    },
+    {
+      num: '05',
+      id: 'stone-ceramic-glass',
+      icon: '🪨',
+      name: 'Stone, Ceramic & Glass',
+      source: 'Valley quarries, kilns & glassworks',
+      detail: 'Built to endure for centuries — cool in summer, warm in winter, and completely clean from quarry to finished hall.',
+      uses: 'Town halls, clinics, schools, greenhouse roofs, sight-glass tanks, ceramic line insulators, and burner tiles.',
+    },
+  ],
+  blueprints: [
+    {
+      id: 'aircraft',
+      icon: '🛩️',
+      title: 'Propeller Aircraft Anatomy (Zero Steel · Zero Jet Fuel)',
+      summary: 'Light enough to climb mountain gusts, strong enough for a squadron, and painted in vivid colours across stretched canvas.',
+      parts: [
+        'Timber laminate frame & curved wing ribs',
+        'Colour-painted stretched canvas wings',
+        'Brass engine fittings & sight-glass fuel tank',
+        'Waterproof cacao-fibre composite nose shell',
+        'Clear golden seed-and-cacao-butter spirit fuel',
+      ],
+    },
+    {
+      id: 'tram',
+      icon: '🚋',
+      title: 'Hydro-Electric Tram Anatomy (Zero Steel Rails · Zero Smog)',
+      summary: 'Whisper-quiet neighbourhood loops gliding along brass-capped timber rails, maintained right in the town Timber Workshop.',
+      parts: [
+        'Curved timber laminate body & cacao-fibre roof',
+        'Brass-and-copper electric motor from river turbines',
+        'Stone track bed with brass-capped timber rails',
+        'Ceramic insulators along slim copper overhead lines',
+        'Woven wicker & leather bench seats with brass bell',
+      ],
+    },
+  ],
+};
+
 export const CLEAN_ENERGY_STANDARD = {
-  doctrine: 'Early-modern analog engineering & clean natural power — zero coal smog, zero petroleum drums, zero modern highways or futuristic tech, no oil lanterns, and clear blue-green water everywhere.',
+  doctrine: 'Early-modern analog engineering & clean-burning renewable power — low particulate emissions, zero industrial coal smog, zero petroleum drums, zero modern highways or plastic, no oil lanterns, and clear blue-green water everywhere. (Cacao-husk briquettes and seed-spirit burn cleanly as renewable fuels rather than claiming literally zero combustion.)',
   systems: [
     { id: 'rail', label: 'Narrow-Gauge Steam Rail', power: 'Compressed cacao-husk briquettes or geothermal steam (thin white vapor wisps only, never black smoke).' },
     { id: 'water', label: 'Harbor & River Craft', power: 'Wind sails, wooden oars, and cacao-butter / seed-spirit or hydro-wound flywheel paddle boats.' },
@@ -53,7 +134,7 @@ export const COMMONWEALTH_TRANSPORT_TIERS = [
     tier: 6,
     id: 'hydro-tram',
     name: 'Local Hydro-Electric Tram Network (In-Town Loop Service)',
-    summary: 'Compact timber-and-brass electric trams running on quiet narrow street rails (or elevated glass-roofed loops like Cocoa Canyon / Ganache Grove) — replaces cars, buses, trucks, and heavy road machinery entirely.',
+    summary: 'Compact timber-and-brass electric trams running on quiet narrow street rails (or elevated glass-roofed loops like Cocoa Canyon) — replaces cars, buses, trucks, and heavy road machinery entirely.',
     howItRuns: 'River water turns concealed brass turbines below the town weir to generate steady hydro-electricity. Power travels through slim copper lines (or recessed brass groove strips) to a quiet rooftop pantograph on each tram. Braking downhill winds a small bronze flywheel beneath the floorboards that helps nudge the car back up the next gentle rise. Each tram carries warm electric headlamps and interior bulbs (no oil lanterns), a brass warning bell, and open-air wooden bench windows.',
     activeTowns: ['eclair-square', 'nougat-node', 'brownie-crossroads', 'cocoa-canyon'],
     optionalTowns: ['banoffee-valley'],
@@ -77,7 +158,7 @@ export const COMMONWEALTH_TRANSPORT_DYNAMIC = {
       motto: 'Your track saves you ten minutes up top and spoils our front porch forever.',
     },
   },
-  crossoverRule: 'A surveyor from Nougat Node or an engineer proud of Cocoa Canyon (Ganache Grove)’s elevated Glass Train Loop can visit a non-tram town to "fix" their transport—only to get humbled by the terrain and the locals.',
+  crossoverRule: 'A surveyor from Nougat Node or an engineer proud of Cocoa Canyon’s elevated Glass Train Loop can visit a non-tram town to "fix" their transport—only to get humbled by the terrain and the locals.',
 };
 
 export const TOWN_TRANSPORT_MATRIX = [
@@ -123,9 +204,9 @@ export const TOWN_TRANSPORT_MATRIX = [
   {
     order: 4,
     townId: 'cocoa-canyon',
-    altIds: ['ganache-grove'],
+    altIds: [],
     townName: 'Cocoa Canyon',
-    tag: 'Ganache Grove blueprint',
+    tag: 'Roasting Ridge',
     terrain: 'Lush forested / sandstone gorge',
     interTownLinks: 'Narrow-gauge rail spur (or River Landing boat dock)',
     inTownTransport: 'Elevated Glass Train Loop (glass-roofed electric loop tram), watermill walks, cable hoists',

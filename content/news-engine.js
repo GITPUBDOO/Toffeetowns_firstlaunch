@@ -19,6 +19,7 @@ import {
   getTransportConflicts,
 } from './transport-matrix';
 import { COCOA_CANYON_ADULTS, COCOA_CANYON_HERO_DUO } from './cocoa-canyon-starcast';
+import { getWorldPulse } from './world-pulse-engine';
 
 /** Launch Rollout Schedule: Start with 2 towns (Caramel Cove + Cocoa Canyon), then scale 1–2 towns at a time up to 10! */
 export const LAUNCH_ROLLOUT_PLAN = [
@@ -29,9 +30,24 @@ export const LAUNCH_ROLLOUT_PLAN = [
   { wave: 5, towns: ['pistachio-pines', 'peanut-butter-falls'], status: 'planned', note: 'Stepped Hillside & Waterfall Highlands' },
 ];
 
+/** Strict 3-Town Launch Scope: ONLY show these 3 towns until post-launch expansion! */
+const LAUNCH_TOWN_IDS = new Set(['caramel-cove', 'cocoa-canyon', 'banoffee-valley']);
+const ACTIVE_LAUNCH_TOWNS = TOFFEETOWNS.filter((t) => LAUNCH_TOWN_IDS.has(t.id));
+const ACTIVE_TRANSPORT_MATRIX = TOWN_TRANSPORT_MATRIX.filter((t) => LAUNCH_TOWN_IDS.has(t.townId));
+const getActiveConflicts = () => getTransportConflicts().filter((c) => LAUNCH_TOWN_IDS.has(c.townId));
+
 function getTownImage(townId) {
-  const fileId = townId === 'eclair-square' ? 'eclairs-square' : townId;
-  return `/images/toffeetowns/commonwealth/${fileId}.webp`;
+  if (townId === 'caramel-cove') return '/images/caramel-cove/news/cc-transport-01.webp';
+  if (townId === 'cocoa-canyon') return '/images/toffeetowns/towns/cocoa-canyon.webp';
+  if (townId === 'banoffee-valley') return '/images/toffeetowns/towns/banoffee-valley.webp';
+  return '/images/caramel-cove/news/cc-transport-01.webp';
+}
+
+function getLaunchTownId(label) {
+  const value = String(label || '').toLowerCase();
+  if (value.includes('cocoa canyon')) return 'cocoa-canyon';
+  if (value.includes('banoffee valley')) return 'banoffee-valley';
+  return 'caramel-cove';
 }
 
 function getDateKey(date = new Date()) {
@@ -108,9 +124,9 @@ export const SECTION_BEATS = {
       title: 'AIR BALLOON DELIVERS EXTRA POSTCARDS',
       product: 'TOWN AIRWAVES · 100 COINS',
       productClass: 'is-airwaves',
-      href: '/town-playhouse?fileId=transport&townId=caramel-cove',
-      img: '/images/toffeetowns/towns/storybook-balloon.webp',
-      text: 'A gentle morning tailwind pushed the crimson mail balloon straight over the harbour pier. Two bundles of vanilla-scented postcards drifted down safely onto the baker’s awning.',
+      href: '/town-playhouse?fileId=transport&townId=banoffee-valley',
+      img: '/images/toffeetowns/towns/banoffee-valley.webp',
+      text: 'A gentle morning tailwind pushed the crimson mail balloon straight over Banoffee Valley’s Great Windmill. Two bundles of banana-vanilla postcards drifted safely onto the orchard terrace.',
     },
     {
       beat: 'TRAIN EXPRESS',
@@ -118,17 +134,17 @@ export const SECTION_BEATS = {
       product: 'TOWN PUZZLE · 40 COINS',
       productClass: 'is-puzzle',
       href: '/town-center',
-      img: '/images/toffeetowns/towns/nougat-node.webp',
-      text: 'A cheeky printer’s slip reserved Seat 1A on the evening express for “The 7 PM Whistle.” The stationmaster left a tiny chalk bow on the cushion for good humour.',
+      img: '/images/toffeetowns/towns/cocoa-canyon.webp',
+      text: 'A cheeky printer’s slip reserved Seat 1A on the Cocoa Canyon narrow-gauge spur for “The 7 PM Whistle.” Stationmaster Owen left a tiny chalk bow on the cushion for good humour.',
     },
     {
-      beat: 'TRAM & FUNICULAR',
-      title: 'GLASS TRAM RINGS EARLY TWICE',
+      beat: 'GLASS LOOP',
+      title: 'ELEVATED LOOP RINGS EARLY TWICE',
       product: 'TOWN DUOS · 35 COINS',
       productClass: 'is-bytes',
       href: '/#choco-cast',
-      img: '/images/toffeetowns/commonwealth/peppermint-peaks-funicular.jpg',
-      text: 'The alpine funicular reached the ridge four minutes ahead of schedule because everyone packed light scarves. Conductors celebrated with extra peppermint cocoa mugs at the top.',
+      img: '/images/toffeetowns/towns/cocoa-canyon.webp',
+      text: 'The hydro-electric Glass Train Loop reached the canyon lookout four minutes ahead of schedule because everyone packed light scarves. Conductors celebrated with extra cocoa mugs at the top.',
     },
   ],
   gossip: [
@@ -156,8 +172,8 @@ export const SECTION_BEATS = {
       product: 'TOWN PUZZLE · 40 COINS',
       productClass: 'is-puzzle',
       href: '/town-center',
-      img: '/images/toffeetowns/towns/butterscotch-bay.webp',
-      text: 'Sailors reported an extra cheerful blink from the Amber Beacon. Turns out a shiny steel spoon caught the sunset beam right from the pier picnic bench.',
+      img: '/images/caramel-cove/places/cove-overlook-vista.webp',
+      text: 'Sailors reported an extra cheerful blink from Caramel Cove’s harbour beacon. Turns out a shiny steel spoon caught the sunset beam right from the pier picnic bench.',
     },
     {
       beat: 'SCOUT CHATTER',
@@ -195,8 +211,8 @@ export const SECTION_BEATS = {
       product: 'TOWN AIRWAVES · 100 COINS',
       productClass: 'is-airwaves',
       href: '/town-playhouse?fileId=politics&townId=caramel-cove',
-      img: '/images/toffeetowns/towns/eclairs-square.webp',
-      text: 'A neat brass-stamped agreement ensures steady barrel deliveries between forests and harbours—with zero shouting and two celebratory cakes.',
+      img: '/images/caramel-cove/news/cc-council-gridlock.webp',
+      text: 'A neat brass-stamped agreement ensures steady barrel deliveries between Cocoa Canyon and Caramel Cove—with zero shouting and two celebratory cakes.',
     },
     {
       beat: 'BALLOT WATCH',
@@ -238,12 +254,12 @@ export const SECTION_BEATS = {
     },
     {
       beat: 'BARREL CRAFT',
-      title: 'FOREST COOPER SENDS BONUS CASKS',
+      title: 'ORCHARD COOPER SENDS BONUS CASKS',
       product: 'TOWN DUOS · 35 COINS',
       productClass: 'is-bytes',
       href: '/#choco-cast',
-      img: '/images/toffeetowns/towns/brownie-crossroads.webp',
-      text: 'Four extra oak shipping casks arrived wrapped in pine ribbon, ready for next month’s bustling harvest convoy.',
+      img: '/images/toffeetowns/towns/banoffee-valley.webp',
+      text: 'Four extra oak shipping casks arrived from Banoffee Valley wrapped in orchard ribbon, ready for next month’s bustling harvest convoy.',
     },
   ],
   health: [
@@ -271,8 +287,8 @@ export const SECTION_BEATS = {
       product: 'TOWN PUZZLE · 40 COINS',
       productClass: 'is-puzzle',
       href: '/town-center',
-      img: '/images/toffeetowns/towns/peppermint-peaks.webp',
-      text: 'A playful gust tucked a sprig of peppermint right behind the speaker horn, giving the weather report one remarkably fresh sneeze.',
+      img: '/images/cocoa-canyon/news/cc-cyn-mayor-wire.webp',
+      text: 'A playful gust tucked a sprig of highland mint right behind Cocoa Canyon’s speaker horn, giving the weather report one remarkably fresh sneeze.',
     },
     {
       beat: 'KIDS WELLNESS',
@@ -305,11 +321,12 @@ export function getSectionEdition(sectionId, date = new Date()) {
   const dateKey = getDateKey(date);
   const cycle = Math.floor(doy / pool.length);
   const offset = doy % pool.length;
+  const pulse = getWorldPulse(date);
 
-  // Daily-generated live dispatches drawn from the 10-Town Transport Matrix & Clean-Energy Standard
-  const conflicts = getTransportConflicts();
+  // Daily-generated live dispatches drawn ONLY from our 3 launch towns (Caramel Cove · Cocoa Canyon · Banoffee Valley)
+  const conflicts = getActiveConflicts();
   const todayConflict = conflicts[doy % conflicts.length];
-  const todayTown = TOWN_TRANSPORT_MATRIX[(doy + offset) % TOWN_TRANSPORT_MATRIX.length];
+  const todayTown = ACTIVE_TRANSPORT_MATRIX[(doy + offset) % ACTIVE_TRANSPORT_MATRIX.length];
   const todayTier = COMMONWEALTH_TRANSPORT_TIERS[doy % COMMONWEALTH_TRANSPORT_TIERS.length];
   const todayEnergy = CLEAN_ENERGY_STANDARD.systems[doy % CLEAN_ENERGY_STANDARD.systems.length];
 
@@ -350,11 +367,69 @@ export function getSectionEdition(sectionId, date = new Date()) {
         }
         : null;
 
+  const launchMarket = pulse.marketRows
+    .filter((row) => LAUNCH_TOWN_IDS.has(row.origin.toLowerCase().replace(/ /g, '-')) || /caramel cove|cocoa canyon|banoffee valley/i.test(row.origin))
+    .sort((a, b) => Math.abs(b.deltaPct) - Math.abs(a.deltaPct));
+  const pulseTown = pulse.publicWhisper.town;
+  const pulseLeadBySection = {
+    trade: {
+      beat: 'INGREDIENT MARKET WIRE',
+      title: `${(launchMarket[0]?.name || 'Chocolate ingredients').toUpperCase()} HAS A BUSY EDITION`,
+      text: `${launchMarket[0]?.origin || pulseTown}: ${launchMarket[0]?.price || 0} CC ${launchMarket[0]?.unit || 'per lot'}, ${launchMarket[0]?.deltaPct >= 0 ? '+' : ''}${(launchMarket[0]?.deltaPct || 0).toFixed(1)}%. ${launchMarket[0]?.driver || 'The market board has posted its new rate.'}`,
+      angle: 'The rate, supplier and reason come from the shared Chocolate World pulse.',
+      townTag: launchMarket[0]?.origin || pulseTown,
+      img: getTownImage(getLaunchTownId(launchMarket[0]?.origin || pulseTown)),
+      href: '/chocolate-world',
+      product: 'TRADE FILE · LIVE MARKET', productClass: 'is-anecdotes',
+    },
+    gossip: {
+      beat: 'STREET WHISPER', title: pulse.publicWhisper.title,
+      text: pulse.publicWhisper.line, angle: `${pulse.edition.label} · neighbours report from the street.`,
+      townTag: pulseTown, img: getTownImage(getLaunchTownId(pulseTown)),
+      href: '/town-anecdotes', product: 'GOSSIP FILE · STREET WIRE', productClass: 'is-anecdotes',
+    },
+    transport: {
+      beat: 'SUPPLY-LANE CHECK',
+      title: `${pulse.publicFreightPulse.from.toUpperCase()} → ${pulse.publicFreightPulse.to.toUpperCase()}: ${pulse.publicFreightPulse.label.toUpperCase()}`,
+      text: `${pulse.publicFreightPulse.cargo} moves by ${pulse.publicFreightPulse.mode}. ${pulse.publicFreightPulse.note}`,
+      angle: `Chocolate chain stage: ${pulse.publicFreightPulse.chain}.`,
+      townTag: `${pulse.publicFreightPulse.from} · ${pulse.publicFreightPulse.to}`,
+      img: getTownImage(getLaunchTownId(pulse.publicFreightPulse.from)),
+      href: '/town-anecdotes', product: 'TRANSPORT FILE · LIVE HANDOFF', productClass: 'is-airwaves',
+    },
+    politics: {
+      beat: 'COUNCIL NOTE', title: `${pulse.publicCouncilPulse.town.toUpperCase()}: ${pulse.publicCouncilPulse.title}`,
+      text: pulse.publicCouncilPulse.line,
+      angle: `${pulse.publicCouncilPulse.town} · ${pulse.publicCouncilPulse.line}`, 
+      townTag: pulse.publicCouncilPulse.town,
+      img: getTownImage(getLaunchTownId(pulse.publicCouncilPulse.town)),
+      href: '/town-faction', product: 'POLITICS FILE · COUNCIL WIRE', productClass: 'is-faction',
+    },
+    health: {
+      beat: 'WORKDAY HEALTH NOTE', title: `${pulse.publicHealthPulse.town.toUpperCase()}: A SMALL BREAK, PLEASE`,
+      text: pulse.publicHealthPulse.line,
+      angle: 'A practical pause keeps the people who handle food and flavour feeling well.',
+      townTag: pulse.publicHealthPulse.town,
+      img: getTownImage(getLaunchTownId(pulse.publicHealthPulse.town)),
+      href: '/town-anecdotes', product: 'HEALTH FILE · WORKDAY NOTE', productClass: 'is-anecdotes',
+    },
+  };
+  const pulseLead = pulseLeadBySection[sectionId]
+    ? {
+      id: `pulse-${sectionId}-${dateKey}-${pulse.edition.id}`,
+      ...pulseLeadBySection[sectionId],
+      badge: 'SAME EDITION · CHOCOLATE WORLD',
+      hour: pulse.edition.label.slice(0, 5),
+      dateKey,
+      isFreshGenerated: true,
+    }
+    : null;
+
   const rotated = pool.map((_, i) => {
     const base = pool[(i + offset) % pool.length];
     const badge = ROTATION_BADGES[(cycle + i) % ROTATION_BADGES.length];
     const angle = ANGLES[(cycle + i + offset) % ANGLES.length];
-    const town = TOFFEETOWNS[(doy + i) % TOFFEETOWNS.length];
+    const town = ACTIVE_LAUNCH_TOWNS[(doy + i) % ACTIVE_LAUNCH_TOWNS.length];
     return {
       ...base,
       id: `${sectionId}-${i}-${dateKey}`,
@@ -366,7 +441,7 @@ export function getSectionEdition(sectionId, date = new Date()) {
     };
   });
 
-  return generatedLead ? [generatedLead, ...rotated] : rotated;
+  return pulseLead ? [pulseLead, ...(generatedLead ? [generatedLead] : []), ...rotated] : generatedLead ? [generatedLead, ...rotated] : rotated;
 }
 
 /** Daily fresh Town Anecdote generator powered by the Transport Matrix + REAL Caramel Cove & Cocoa Canyon cast! */
@@ -390,20 +465,27 @@ export function getDailyAnecdoteFromEngine(date = new Date()) {
       badge: 'FRESH TODAY · COCOA CANYON',
     };
   }
-  const town = TOWN_TRANSPORT_MATRIX[doy % TOWN_TRANSPORT_MATRIX.length];
-  const energy = CLEAN_ENERGY_STANDARD.systems[(doy + 2) % CLEAN_ENERGY_STANDARD.systems.length];
+  const town = ACTIVE_TRANSPORT_MATRIX[doy % ACTIVE_TRANSPORT_MATRIX.length];
+  const isCaramel = town.townId === 'caramel-cove';
   return {
     id: `anec-live-${dateKey}`,
     dateKey,
     townId: town.townId,
     townName: town.townName,
-    title: town.conflict
-      ? `${town.townName} Morning Buzz: A Cheeky Commute Surprise`
-      : `${town.townName} Tram Bell & Morning Tea Report`,
-    image: getTownImage(town.townId),
-    summary: town.conflict
-      ? town.conflict.storyHook
-      : `Clean morning check on ${town.localTramLabel.toLowerCase()} powered by ${energy.label.toLowerCase()}.`,
+    title: isCaramel
+      ? 'The Canal Gridlock Caused by One Stubborn Swan'
+      : town.conflict
+        ? `${town.townName} Morning Buzz: A Cheeky Commute Surprise`
+        : `${town.townName} Windmill Breeze & Morning Tea Report`,
+    image: isCaramel
+      ? '/images/caramel-cove/news/cc-transport-01.webp'
+      : getTownImage(town.townId),
+    isPortrait: false,
+    summary: isCaramel
+      ? 'Five colourful canal barges politely queued under Market Bridge while one dignified white swan napped right across Lock Two—and half the bakery crew laughed from the quay with teacups!'
+      : town.conflict
+        ? town.conflict.storyHook
+        : `A playful morning gust swept over ${town.townName}’s Great Windmill, pausing the first orchard tea trolley beside the blossom gate.`,
     badge: 'FRESH TODAY · FREE',
   };
 }
@@ -425,8 +507,8 @@ export function getDailyCrossTownIncident(date = new Date()) {
     towns: ['caramel-cove', 'cocoa-canyon'],
     actorName: ccActor.name,
     actorRole: ccActor.role,
-    image: ccActor.image,
-    isPortrait: true,
+    image: '/images/cocoa-canyon/news/cc-cyn-mayor-wire.webp',
+    isPortrait: false,
     headline: `CARAMEL COVE ↔ COCOA CANYON: ${ccActor.name.toUpperCase()} ON THE WIRE`,
     text: templates[doy % templates.length],
     badge: 'CROSS-TOWN WIRE',
@@ -437,7 +519,7 @@ export function getDailyCrossTownIncident(date = new Date()) {
 export function getDailyFactionBriefFromEngine(date = new Date()) {
   const doy = getDayOfYear(date);
   const dateKey = getDateKey(date);
-  const conflicts = getTransportConflicts();
+  const conflicts = getActiveConflicts();
   const c = conflicts[doy % conflicts.length];
   return {
     id: `faction-live-${dateKey}`,
@@ -445,7 +527,10 @@ export function getDailyFactionBriefFromEngine(date = new Date()) {
     townId: c.townId,
     townName: c.townName,
     title: `${c.townName} Council Dispatch: Space, Sunlight & Footsteps`,
-    image: getTownImage(c.townId),
+    image:
+      c.townId === 'caramel-cove'
+        ? '/images/caramel-cove/news/cc-council-gridlock.webp'
+        : getTownImage(c.townId),
     bossesPitch: c.conflict.bossesPitch,
     bossesMotto: COMMONWEALTH_TRANSPORT_DYNAMIC.sides.bosses.motto,
     rebelsPushback: c.conflict.rebelsPushback,
@@ -463,7 +548,7 @@ export function getDailyFactionBriefFromEngine(date = new Date()) {
 export function getLastFourDaysEvents(baseDate = new Date()) {
   const labels = ['Today', 'Yesterday', '2 Days Ago', '3 Days Ago'];
   const allEvents = [];
-  const conflicts = getTransportConflicts();
+  const conflicts = getActiveConflicts();
   const extraBeats = [
     { domain: 'trade', icon: '📦', color: '#d97706', label: 'Trade' },
     { domain: 'weather', icon: '🌦️', color: '#0284c7', label: 'Weather' },
@@ -530,7 +615,10 @@ export function getLastFourDaysEvents(baseDate = new Date()) {
         `Scene 3 · Today’s Comedy Twist: ${fac.conflict.storyHook}`,
       ],
       imagePromptHint: `Lively 3:2 storybook illustration in ${fac.townName} showing town-hall surveyors in neat coats holding brass timetables while smiling lower-quarter neighbours playfully point out shadows, steps, or canals. Bright cozy daylight, clean analog architecture, zero villains or smog, 3:2 wide frame.`,
-      image: getTownImage(fac.townId),
+      image:
+        fac.townId === 'caramel-cove'
+          ? '/images/caramel-cove/news/cc-council-gridlock.webp'
+          : getTownImage(fac.townId),
       isPortrait: false,
       href: '/town-faction',
       source: 'Council Wire',
@@ -558,17 +646,17 @@ export function getLastFourDaysEvents(baseDate = new Date()) {
         `Scene 3 · Both Towns Win: By afternoon tea, both stations agreed to settle the mystery in person over sea-salt caramel and warm cocoa!`,
       ],
       imagePromptHint: `Charming 3:2 storybook illustration of ${cross.actorName} (${cross.actorRole}) at a brass-and-wood telegraph desk in Cocoa Canyon laughing over a curling paper telegram, with warm mountain orchards and thin white steam-rail wisps visible through the arched window. Crisp 3:2 framing.`,
-      image: cross.image,
-      isPortrait: true,
+      image: '/images/cocoa-canyon/news/cc-cyn-mayor-wire.webp',
+      isPortrait: false,
       href: '/town-newspaper',
       source: 'Cross-Town Wire',
     });
 
     // 4. Clean-energy / weather / trade / transport beat
-    const town = TOWN_TRANSPORT_MATRIX[(doy + offset * 3) % TOWN_TRANSPORT_MATRIX.length];
+    const town = ACTIVE_TRANSPORT_MATRIX[(doy + offset * 3) % ACTIVE_TRANSPORT_MATRIX.length];
     const beat = extraBeats[(doy + offset) % extraBeats.length];
     const energy = CLEAN_ENERGY_STANDARD.systems[(doy + offset) % CLEAN_ENERGY_STANDARD.systems.length];
-    const isLiveTown = ['caramel-cove', 'cocoa-canyon'].includes(town.townId);
+    const isLiveTown = LAUNCH_TOWN_IDS.has(town.townId);
     allEvents.push({
       id: `ev-sys-${dateKey}`,
       dayOffset: offset,

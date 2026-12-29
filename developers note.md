@@ -423,3 +423,219 @@ The visual storytelling, dual themes, navigation, and interactive flows are in s
 - Active dev server: `http://localhost:3001` (`npm run dev`, zero compile errors).
 - Verified `200 OK`: `/`, `/town-puzzles`, `/town-treasury`.
 - Static code checks performed across `app/`, `components/`, `content/`, `store/`, and `lib/` confirmed all findings listed in Section 16.6 (no fabricated server/payment claims).
+
+
+---
+
+## 17. Master Engineering, World, UX & Monetisation Update (29 December 2026)
+
+This section records every major architectural, technical, canon, UX, media, and commercial upgrade completed between **24–29 December 2026** across **Greenlight** (web + unified `/pocket`) and **ChocoBrookPocket** (standalone mobile glass PWA), plus an honest founder/developer view of **how the app earns and its long-term revenue potential**.
+
+---
+
+### 17.1 Application Architecture & Dual-App Topology
+
+| Layer | Repository / Server | Stack | Role |
+| :--- | :--- | :--- | :--- |
+| **Web + Unified `/pocket`** | `c:\Yogesh Universe\Greenlight` (`http://localhost:3000`) | Next.js `14.2.35`, React, JS/JSX, modular CSS (`tt-*.css`), Zustand, Firebase Auth | Primary desktop web app + live-synced `/pocket` mobile route sharing one store & content layer. |
+| **Standalone Mobile PWA** | `C:\Yogesh Universe\ChocoBrookPocket` (`http://localhost:5175`) | Vite `8`, React, TypeScript, Tailwind CSS | Smoked-glass mobile PWA (`tsc -b && vite build` verified `EXIT=0`). |
+| **Companion Revenue Benchmark** | `C:\Yogesh Universe\SPEEDRISER\formula one\f1-analytics` (`http://localhost:3001`) | Next.js `16.5.1`, React `19`, TS, Tailwind v4, Firebase + Firestore, Stripe + Razorpay | Evaluated as faster-to-market sibling app (`1` TS error fixed → `typecheck EXIT=0`). |
+
+**Key Structural Milestones Completed:**
+- **Eliminated `Ganache Grove` completely** from `ChocoBrookPocket` (`public/pocket/` asset folders, `types.ts`, `towns.ts`, `cottageData.ts`, `catalog.json` `8 → 7` stories, `HomePage.tsx`, `HeroWelcome.tsx`, `TownHeroPortraits.tsx` — **`0` remaining code refs, `0` public files**).
+- **Deleted empty route folder** `Greenlight/app/town-starcast/` (was causing 404s) and corrected stale `/hero-duos` & `/town-twist` links in `/pocket`'s `Others` menu to verified live routes (`/town-center`, `/town-puzzles`).
+- **Private Creator Routes (`/chocolate-world` & `/devs-desk`):** guarded silently on the client (`return null` + `router.replace('/')` — zero public notice shown). *Still requires server-side session auth before treating as genuinely private in production.*
+- **Clean Public Scope:** Strictly **3 launch towns** displayed across public web & mobile views (`Caramel Cove`, `Cocoa Canyon`, `Banoffee Valley`), with **Caramel Cove** positioned as the smartest **Pilot #1** town to ship first.
+- **Public Label Hygiene:**
+  - `Newspaper` → **`The Chocolate Daily`**
+  - `Sections` → **`Town Files`**
+  - `Passport` → **`My Cottage`**
+  - `Leaders Board` → **`Town Leaders`** *(with `Town Badges` as tab 2 — no separate page)*
+  - `Town Faction` → **`Town Sparks`** *(faction clashes kept clearly in description)*
+  - `Town Twist` → **`Town Mysteries`**
+  - Fixed `Convection Year 801` typos → **`Confection Year 801`** across web & mobile.
+
+---
+
+### 17.2 World Canon & Living Operating Model (`801, Chocolate Era`)
+
+**Positioning Statement (locked across Login & Welcome):**
+> **“NOT MEDIEVAL, NOT VICTORIAN, NOT 1900s. IT’S CONFECTION YEAR 801, CHOCOLATE ERA.”**
+> *An early-modern technological civilisation built on master craftsmanship and clean-burning renewable energy — not primitive medieval fantasy.*
+
+#### A. **Temple of Facts** (Materials & Engineering Rule)
+- **Locked file:** `content/transport-matrix.js` (`COMMONWEALTH_MATERIALS_BIBLE`) — live on `/chocolate-world` Section **`08`**.
+- **Rule:** **Timber Laminate, Brass, Copper, Cacao Fibre Composite, Canvas/Wicker/Leather, Stone/Ceramic/Glass — No Steel, No Petrol, No Plastic.**
+- **Scientific Refinement Applied:** Clarified combustion tech accurately as **clean-burning, renewable fuels · low particulate emissions · zero industrial coal smog** (instead of implying literally zero emissions from combustion).
+- **Signature Machine Anatomies:**
+  - **Propeller Aircraft:** Timber laminate frame + painted stretched canvas wings + brass engine fittings & sight-glass tank + cacao-fibre nose shell + clear golden **seed-and-cacao-butter spirit**.
+  - **Hydro-Electric Tram:** Curved timber body + cacao-fibre roof + brass-copper electric motor (river turbines) + stone track bed with **brass-capped timber rails** + ceramic line insulators + wicker/leather seats.
+
+#### B. **Authoritative Operating Core** (`content/commonwealth-operating-model.js`)
+Live inside `/chocolate-world` Sections **`09`–`11`** (Wrap-Up at **`12`**):
+- **5 Clean-Energy Pillars:** Wind · Hydro/Water *(genuine head & flow, no perpetual motion)* · Solar · Controlled Agricultural Biomass · Storage & Grid Balancing (pumped hydro at Peanut Butter Falls).
+- **3-Layer Shared Grid:** `Generation → Transmission → Distribution`.
+- **8-Stage Bean-to-Bar Chocolate Pipeline** + **9-Row Shared Ingredient Network** + **6 Product Lines** + reusable wooden crate return loop to Pistachio Pines.
+- **6 Pillars of Happiness:** Meaningful Work · Accessible Essentials · Close-Knit Communities · Pride in Craftsmanship · Abundant Recreation · A Real Civic Voice.
+- **Commonwealth Assembly Governance:** `8` Bosses-aligned towns (`296,500` / `79.1%`) vs. `2` Rebel strongholds (`78,500` / `20.9%`: **Brownie Crossroads** & **Caramel Cove**), total **`375,000` residents**. Crucial design rule: *town alignment ≠ individual resident opinion*.
+- **World Incident Framework (`1 Incident → 5 Products`):** Structured incidents (`inc-bnf-turbine-01`, `inc-cc-caramel-barrel-02`, `inc-brw-tasting-03`) connect Energy + Economy + Politics and adapt into all 5 content formats (`Town Anecdotes`, `Town Duos`, `Town Sparks`, `Town Airwaves`, `Town Mysteries`), cutting solo-dev writing overhead drastically.
+- **3×3×3 `Town Mysteries` Design Rules:** 27 decision sequences via shared state (no 27 separate full scripts!), non-fixed A/B/C outcomes so players cannot game answers, and clear upfront ticket disclosure.
+
+#### C. **Caramel Cove** Deepening & 20-Character Roster
+- Saved `CARAMEL_COVE_CANON_REFINEMENTS` inside `content/world-dossier-10.js` and rendered live under Caramel Cove in `/chocolate-world` Section `07`.
+- **Identity locked:** Tidal estuary + freshwater canals + **14 navigation locks** + **medium coastal harbour** *(strictly distinct from **Butterscotch Bay’s** deep-water Grand Port & Grand Navy HQ)*.
+- **Expanded Roster (`13 → 20` full portraits & bios)** in `content/caramel-cove-starcast.js` (`30.23 MB → 0.26 MB` WebP, **99.1% saved**, `0` missing images):
+  - Added: **Chester Binknel** (Junior Press Reporter), **Light Grapnel** (Lighthouse Keeper), **Magnus Keel** (Boatbuilder & Bargewright), **Mildred Bookwright** (Town Schoolteacher), **Penelope Amberglaze** (Master Caramel Maker), **Thaddeus Driftwood** (Dockside Bell-Ringer & Quay Steward), **Thalia Wirebound** (Telephone & Radio Operator).
+- **Water-vanilla canon resolved:** Already cultivated in Caramel Cove’s marshes by **Mabel Reedwhistle**.
+
+#### D. **Banoffee Valley** Updates
+- Baker name standardized to **`Chef Bananaby`** (replacing draft `"Chef Drumble Bun"`) in `banoffee-valley-starcast.js`, `tube-that-teased-everyone.js`, and `badges.js` (portrait file remains `chef-drumble-bun.webp` so zero broken links).
+- **New Flagship Episode Added:** *“The Tube That Teased Everyone”* (`content/episodes/tube-that-teased-everyone.js`) — **12 scenes + poster** (`13.56 MB → 4.26 MB` WebP, **68.6% saved**), every scene tuned strictly to **`130–135` words**, wired at top of **Banoffee Valley → Gossip Files** inside `ToffeeStories.jsx`.
+- **Folder Audit:** Inspected `The Bumblebird goes rogue/` — discovered **two** packs inside: **`Captain, Look This Way!`** (15-scene witty British short — top pick for Banoffee Valley #2!) and **`The Bumblebird Goes Rogue`** (21 JPEGs + 2 posters; flagged tiny `Grok` watermark on `Story_Image_01.jpg` and `SQUADRONE` typo on `1Story_Poster.png`).
+
+---
+
+### 17.3 Technical Architecture & State Integrity Upgrades
+
+#### A. **Completion-Based LP & Immutable Deduplication** (`store/useProgressStore.js`)
+Separated **`Cocoa Coins`** (access currency) from **`Legacy Points (LP)`** (earned experience) and **`Badges`** (earned milestones — never sold directly):
+- **`LP_REWARDS`:** `airwaves: 15` · `duo: 10` · `spark: 8` · `mystery: 10 (+5 success bonus)` · `exploreTown: 3` · `anecdote: 2` · `contribution: 5`.
+- **`completedIds` deduplication:** prevents replaying the same episode/mystery from double-awarding LP.
+- **`caseFiles` personal contribution archive:** stores `{ id, title, kind, townId, townName, decision, outcome, lp, badge, at }` (surfaced directly inside **My Cottage → Study Room**).
+- Backward compatible with `earnLp(...)`, `syncWindows()`, `dailyLp`, `weeklyLp`, `allTimeLp`.
+
+#### B. **4 Badge Families** (`content/badges.js`)
+- Organized all 8 milestone badges under **`BADGE_FAMILIES`**: **`Resident` · `Story` · `Mystery` · `Community`**.
+- Interactive family filter pills (`All Badges · Resident · Story · Mystery · Community`) live on `/leaders?tab=badges`.
+
+#### C. **Bug Fixes Verified**
+- **`FlashNewsBulletin.jsx` Home Blur Fix:** Stopped auto-opening full-screen blur overlay 1.2s after landing on `/`, mounted the modal via **`createPortal(..., document.body)`** so it always centers above the header cleanly, added `Escape` close. Home page now loads **100% razor-sharp**.
+- **`ChocoBrookPocket` Runtime Crash Fix (`PocketApp.tsx`):** Replaced undefined `wallet.unlockedStoryIds.length` with `wallet.unlockedStories.length` + added `wallet.xp` into `totalLp`.
+- **`ChocoBrookPocket` `tsc -b` Build Fixes:** Added missing `"cocoa-canyon"` entry in `cottageData.ts`; fixed `wallet.keepsakes` rendering (`string[]`, not `{ title, xp }[]`) and `taskPrompt` in `CottagePage.tsx`; fixed Bella avatar extension (`.webp → .png`) in `towns.ts`. Verified **`tsc -b && vite build` → `EXIT=0`**.
+- **`ChocoBrookPocket` Milo Spark & Tiya Bright Cutouts:** Re-extracted both from `2496×1664` source PNGs using gradient-guided flood-fill + interior hole removal (`3,271` px cleared from Milo's raised right arm, `210` boot-shadow px cleared; zero elbow crop on Tiya) → matched **`398×789`** & **`412×789`** transparent PNGs with calibrated bounds in `heroPortraitBounds.json` (`?v=2`).
+- **`Greenlight` `/pocket` Cleanup:** Removed duplicated `banoffee-valley` / `cocoa-canyon` branches in `getPocketRoomImages()` and synced Cottage tier + Balcony badge counts with `useProgressStore` + `evaluateBadges`.
+
+---
+
+### 17.4 User Experience & Visual Journey (As Seen by a First-Time User)
+
+1. **Front Door (`/welcome`):**
+   - Clear **3-button entry:** **`🔑 Login`** (emerald) · **`✨ Register`** (warm gold) · **`🧭 Free Roam →`** (sky blue).
+   - **Redesigned 2-Column Register Page:** Eyebrow (`NOT MEDIEVAL, NOT VICTORIAN, NOT 1900s. IT’S CONFECTION YEAR 801, CHOCOLATE ERA.`), **`← Back to Login`** top-right, single-line **`CREATE NEW PASSPORT`**, full-width 1-row loop subliner (*“Settle into your cottage, wander the lanes, read daily stories, earn badges, and overtake the Town Leaders.”*), bounded left pane with **`toffeetowns-registerpage.webp`** (`1400×933`, `503.6 KB`, **zero text overlaid**), bounded right pane with 4 clean fields (no Starter Town asked prematurely!) and **`✨ Claim My Passport →`**.
+2. **Home (`/`):** Crystal-clear hero, 3 launch towns, daily wire, floating **`📡 Bulletin`** pill (opens on click, never blurs landing view).
+3. **My Cottage (`/profile` & `ChocoBrookPocket`):** All **15 bespoke WebP rooms** (`3` towns × `5` rooms: Main Home, Living Room, Kitchen, Study Room, Balcony) with clean photos + **`Room View` / `Open Room`** tabs. Study Room now holds the **`Desk Drawer · Personal Case Files`** archive; Balcony holds live synced badges & LP.
+4. **Town Leaders & Town Badges (`/leaders` & `ChocoBrookPocket`):** Single unified page with **2 crisp tabs** (`Town Leaders` | `Town Badges`), Top 3 Podium + `#04–#10` + `#11 YOU` solo challenge + 4 badge-family filter pills.
+5. **Mobile Navigation (`Greenlight /pocket` & `ChocoBrookPocket`):** Upgraded from 4 → **5 bottom buttons** (`Home · Playhouse · Cottage · Treasury · Others`), where **`Others`** launches an animated boxed-grid sheet (`tt-sheet-rise`, `tt-box-pop`, hover/tap lift) listing every other page.
+6. **Town Airwaves Cinema (`/town-playhouse`):** **10 complete episodes** (`0` missing images across all `145` scenes!): Caramel Cove (`8`), Cocoa Canyon (`1`), Banoffee Valley (`1`). Luxury 20s Vintage Golden Ticket → slow pleated velvet curtain open → 6 big starring portraits → zero-crop Full Cinema → slow close with slanted golden `The End` → Feedback + `UP NEXT` upsell.
+
+---
+
+### 17.5 Final Product Lineup, Pricing & **How the Developer Earns**
+
+#### A. **Final Locked 5-Product Lineup** (`content/cocoa-products.js`)
+
+| Product | Charge | Scope | Core Purpose |
+| :--- | :--- | :--- | :--- |
+| **Town Anecdotes** | **FREE · 0 Coins** | 3 images | Daily habit & curiosity hook — brings readers back every day. |
+| **Town Sparks** | **50 Cocoa Coins** | 8 images | Cheeky Bosses vs. Rebels **faction clashes** — gives the world soul & debate. |
+| **Town Duos** | **75 Cocoa Coins** | 12 images | Hero-duo friendships, pranks & warmth — drives character attachment. |
+| **Town Airwaves** | **100 Cocoa Coins** | 12–16 images + poster | Flagship cinema experience — highest perceived value & upsell loop. |
+| **Town Mysteries** | **150 Cocoa Coins** | 3×3×3 branching | Replayable interactive choice game — earns `10 LP (+5 bonus)` & Study Case Files. |
+
+#### B. **Monetisation Rails (Pass-First Hybrid + Anytime Non-Expiring Refills)**
+- **Standard Coin Purses:** `Explorer` `300 CC` (`₹299 / $3.49 / €3.29`) · `Resident` `600 CC` (`₹499 / $5.99 / €5.49`) · `Citizen` `1,200 CC` (`₹799 / $9.49 / €8.99`).
+- **Traveller Passes** *(unlimited reading, zero per-episode popups)*: `Weekly` (`₹499 / $5.99 / €5.49` + 500 CC) · `Monthly` (`₹999 / $11.99 / €10.99`) · `Quarterly` (`₹1,999 / $24.99 / €22.99` + 2,700 CC) · `Annual` (`Coming Soon · Wave 3`).
+- **Anytime Top-Ups** *(never expire)*: `180 CC` (`₹199`) · `300 CC` (`₹299`) · `650 CC` (`₹599`).
+
+#### C. **Developer Revenue Potential & Honest Unit Economics**
+*(Illustrative projections based on your locked INR/USD pricing — NOT forecasts or guarantees.)*
+
+| Active Paying Families | Conservative Mix *(₹299–₹499 avg/mo)* | Pass-Heavy Mix *(₹799–₹999 avg/mo)* | Notes |
+| :---: | :---: | :---: | :--- |
+| **100 families** *(Pilot)* | `₹30K–₹50K / mo` (~`$360–$600`) | `₹80K–₹1L / mo` (~`$950–$1,200`) | Easily covers hosting + AI image costs with healthy margin. |
+| **500 families** *(Wave 1)* | `₹1.5L–₹2.5L / mo` (~`$1.8K–$3K`) | `₹4L–₹5L / mo` (~`$4.8K–$6K`) | Strong sustainable solo-studio income. |
+| **2,000 families** *(Multi-Town)* | `₹6L–₹10L / mo` (~`$7.2K–$12K`) | `₹16L–₹20L / mo` (~`$19K–$24K`) | Full-time studio scale; opens merchandising, audio books & schools. |
+
+**Why the Business Model Is Structurally Strong:**
+1. **Low marginal cost per reader:** Once an episode is illustrated and converted to WebP (`~4 MB`), serving it to `10` or `10,000` families costs nearly the same.
+2. **Compounding library value:** Every episode stays valuable forever (especially inside passes & the **90-day rewatch library**).
+3. **1 Incident → 5 Products multiplier:** Dramatically improves **Revenue per Hour of Creative Work**.
+4. **High trust niche:** Ad-free, safe, zero pop-ups, emotionally warm — parents *gladly* pay for calm screen time they trust.
+
+**Honest Strategic Comparison vs. `SpeedRiser`:**
+- **`SpeedRiser` (`f1-analytics`)** is ~**3–7 days from live cashflow** (Razorpay + Stripe server-verified endpoints already wired, zero art bottleneck, `$4` / `$18` global impulse buys).
+- **`ToffeeTowns`** has **bigger long-term IP & retention upside** (beloved characters, cottages, badges, passes, family loyalty), but image consistency is the #1 pacing bottleneck. Launching **Caramel Cove as Pilot #1** (while letting `SpeedRiser` bring in fast early revenue) is the highest-leverage path.
+
+---
+
+### 17.6 Visual Consistency System *(Solving the #1 Launch Delay)*
+
+To eliminate drift between flat 2D paintings, changing faces, and corner watermarks:
+1. **4-Piece Reference Pack (always attach):** Exact Fullstarcast PNG + 1 approved Style Anchor render + 1 approved Location Anchor + locked prompt footer (*“Glossy tactile semi-realistic 3D CGI animated feature-film still, soft golden-hour sunlight, shallow depth of field. CY 801 early-modern craftsmanship: timber laminate, brass, copper, canvas, wicker, leather, stone, glass — NO steel, NO petrol, NO plastic, NO medieval armour, NO flat 2D painting, NO text, NO watermark, 3:2.”*).
+2. **Cut unique frames by 40%:** `1–2` wide establishing shots (reusable!) + `6–8` tight 2-character dialogue shots (AI holds faces 10× more consistently) + `2–3` close-up prop/reaction shots.
+3. **Pilot Lock:** Finish **only `Caramel Cove`** (`1` more *Town Duos*, `2` more *Town Sparks*, `3` crisp *Town Mysteries*) before opening other towns.
+
+---
+
+### 17.7 Verification Snapshot & Honest Remaining Pre-Launch Checklist
+
+**Verified Live (29 December 2026):**
+- **`Greenlight` (`http://localhost:3000`):** `/` · `/welcome` · `/leaders` · `/leaders?tab=badges` · `/profile` · `/town-playhouse?townId=banoffee-valley&fileId=gossip` · `/town-center` · `/town-puzzles` · `/chocolate-world` · `/pocket` → **all `200 OK`**.
+- **Media:** `20/20` Caramel Cove starcast WebPs (`0` missing) · `15/15` bespoke cottage WebPs across 3 launch towns (`0` missing) · `10/10` Town Airwaves episodes (`145` scenes, `0` missing images) · `toffeetowns-registerpage.webp` (`200 OK`).
+- **`ChocoBrookPocket` (`http://localhost:5175`):** `tsc -b && vite build` → **`EXIT=0`** · `19/19` static `/pocket/` refs verified (`0` missing) · `0` Ganache Grove leftovers.
+- **`SpeedRiser` (`http://localhost:3001`):** `npm run typecheck` → **`EXIT=0`**.
+
+**Remaining Pre-Launch Items (Honest Boundary List):**
+1. Wire **live Razorpay `checkout.js` + server order verification** on `Greenlight`'s `/town-treasury` (and set production `STARTING_BALANCE = 0`).
+2. Add **server-side auth guards** on `/chocolate-world` & `/devs-desk` (plus server-side wallet/LP/badge validation for real-money launch).
+3. Persist the **3× daily world pulse**, user wallets, LP, and `caseFiles` in a shared backend DB (Firestore or Postgres).
+4. Complete the **Caramel Cove Pilot** gap: `+1` *Town Duos*, `+2` *Town Sparks*, `3` *Town Mysteries*, and optionally replace the Register `3:2` image if a custom group character welcome poster is created later.
+5. Security housekeeping: move loose `razorpay API Key ...txt` and `razorpay-keys.env` files out of `SPEEDRISER/formula one/` and confirm they are never committed to Git.
+
+---
+
+## 18. Final Locked Pricing, Treasury Wording & CY 801 Dossier Sync *(29 Dec 2026)*
+
+### 18.1 Locked Standard Cocoa Coin Pricing *(No Strikethrough Discounts)*
+Supersedes the earlier draft pricing in Section 17.5(B). Displayed as clean, final, non-discounted prices across **both** apps (`Greenlight` & `ChocoBrookPocket`). Separate introductory promotions may be run later, never artificial crossed-out prices.
+
+| Pack | ID | Coins | INR | USD | EUR | Cost / Coin (INR) | Progression |
+| :--- | :--- | ---: | ---: | ---: | ---: | ---: | :--- |
+| **Explorer** | `pack-300` | **300** | **₹349** | `$3.99` | `€3.69` | `₹1.16` | Starter purse (`3` Airwaves / `4` Sparks or Duos / `2` Mysteries) |
+| **Resident** *(Most Popular)* | `pack-700` | **700** | **₹649** | `$7.49` | `€6.99` | `₹0.93` | `+400` coins for `+₹300` (~20% savings vs. Explorer) |
+| **Citizen** *(Best Value)* | `pack-1200` | **1,200** | **₹949** | `$10.99` | `€9.99` | `₹0.79` | `+500` coins for `+₹300` (~32% savings vs. Explorer) |
+
+### 18.2 Locked 4-Tier Product Ladder *(Server + Client Synced)*
+Supersedes the earlier `50 CC` Town Sparks note in Section 17.5(A):
+- **Town Anecdotes:** **`FREE` (`0 CC`)** — daily news & town happenings *(always free)*.
+- **Town Sparks:** **`75 CC`** — `12` scenes + poster *(funny Bosses vs. Rebels political comedy & council debates)*.
+- **Town Duos:** **`75 CC`** — `12` scenes + poster *(buddy comedy, friendships & adventures)*.
+- **Town Airwaves:** **`100 CC`** — `16` scenes + poster *(flagship episodic cinema)*.
+- **Town Mysteries:** **`150 CC`** — `3`-stage, `3`-choice branching investigation (`27` paths; replay included).
+
+### 18.3 Treasury Comparison Table Refinements (`components/towns/TownTreasury.jsx`)
+- **75-coin row clarified:** `Town Duos OR Town Sparks (75 coins each)` so counts clearly represent **combined** unlocks (`4 / 9 / 16`), not separate grants of each.
+- **Monthly Pass economics protected:** Future 30-day pass explicitly covers the **`Published Library`** (plus new releases while active) — **never** unlimited on-demand AI generation.
+- **Town Mysteries clarified:** `150 coins · all 3 stages`; future Monthly Pass grants **`1 Complete Mystery*`** (`all 3 stages + replay access`).
+- **Transaction ledger note:** Directs users to **`My Passport →`** for dates, credits, unlocks, and the full coin ledger.
+
+### 18.4 Cross-App & Server Catalog Sync
+- `Greenlight/content/cocoa-products.js` — updated `COCOA_COIN_PACKS`, removed `originalInr`, updated perks (`Town Mysteries`).
+- `Greenlight/components/towns/TownTreasury.jsx` — removed `<s>` strikethroughs, updated comparison table & footnote.
+- `Greenlight/lib/server-catalog.js` — synced `SERVER_COIN_PACKS` (`34900 / 64900 / 94900` paise) & `SERVER_PRODUCT_PRICES` (`anecdote: 0`, `bytes: 75`, `faction: 75`, `airwaves: 100`, `puzzle: 150`, `puzzle-switch: 30`).
+- `ChocoBrookPocket/src/contexts/EconomyContext.tsx` — replaced legacy `100 @ ₹189 / 300 @ ₹299 / 600 @ ₹499` with **`Explorer 300 @ ₹349`**, **`Resident 700 @ ₹649`**, **`Citizen 1,200 @ ₹949`**.
+
+### 18.5 Commonwealth Dossier Canon Alignment (`content/world-dossier-10.js`)
+Aligned the final 2 legacy town entries with *“The United Commonwealth and the Rise of the Rebel Movement, CY 801”* (matching `content/commonwealth-operating-model.js`):
+- **Caramel Cove (`40,000`) & Brownie Crossroads (`38,500`)** now carry `side: 'Bosses'` + `movement: 'Emerging Rebel Reform Movement'` (no longer labelled as having already seceded/flipped at CY 801 founding).
+- `BOSSES_POPULATION` = **`375,000`** *(all 10 towns united in the CY 801 Assembly)*.
+- `REBELS_POPULATION` = **`78,500`** *(population of the 2 towns where the peaceful grassroots Rebel reform movement is emerging)*.
+
+### 18.6 Pre-Launch Server Validation Requirement
+- Coin balances, verified payment receipts, and story unlocks **must** be server-validated and stored in a real database (not browser `localStorage`) so users never lose purchased coins across refreshes or devices.
+- Wire `TownTreasury.jsx` checkout buttons → `app/api/coins/create-order` + Razorpay `checkout.js` when ready to accept live payments.
+
+### 18.7 Verification Snapshot
+- `http://localhost:3000/town-treasury` → **`200 OK`** (`₹349`, `₹649`, `₹949`, `Town Duos OR Town Sparks (75 coins each)`, `Published Library`, `1 Complete Mystery*`, `all 3 stages + replay access`, `My Passport` present; `originalInr` and `<s>` absent).
+- `http://localhost:3000/town-faction` → **`200 OK`**.
+- `ChocoBrookPocket` `npx tsc -b` → **`EXIT=0`**.

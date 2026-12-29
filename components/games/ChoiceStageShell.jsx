@@ -11,6 +11,7 @@
    ============================================================ */
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
+import StorybookVine from '@/components/common/storybook_vine';
 
 export default function ChoiceStageShell({
   open = false,
@@ -48,7 +49,19 @@ export default function ChoiceStageShell({
   if (!mounted || !open) return null;
 
   return createPortal(
-    <div className="tt-reader-backdrop" role="dialog" aria-modal="true" aria-label={title}>
+    <div
+      className="tt-reader-backdrop"
+      data-stage="navy-blossom-stage"
+      role="dialog"
+      aria-modal="true"
+      aria-label={title}
+    >
+      <div className="tt-nbs-edge is-left" aria-hidden="true">
+        <StorybookVine fit="xMidYMid slice" variant="rose" />
+      </div>
+      <div className="tt-nbs-edge is-right" aria-hidden="true">
+        <StorybookVine fit="xMidYMid slice" variant="rose" />
+      </div>
       <div className="tt-std-modal-99">
         <header className="tt-std-head">
           <div>

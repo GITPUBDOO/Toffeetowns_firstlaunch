@@ -30,9 +30,11 @@ import { TUESDAY_CAME_TWICE } from '@/content/episodes/tuesday-came-twice';
 import { MISSING_PECANS_LOCK_TWO } from '@/content/episodes/missing-pecans-lock-two';
 import { PIER_BAKERY_MISHAP } from '@/content/episodes/pier-bakery-mishap';
 import { RADIO_THAT_FOOLED_EVERYONE } from '@/content/episodes/radio-that-fooled-everyone';
+import { TUBE_THAT_TEASED_EVERYONE } from '@/content/episodes/tube-that-teased-everyone';
 import { POCKET_CARAMEL_COVE_EPISODES } from '@/content/episodes/pocket-caramel-cove';
 
 const REAL_EPISODES = [
+  TUBE_THAT_TEASED_EVERYONE,
   RADIO_THAT_FOOLED_EVERYONE,
   ...POCKET_CARAMEL_COVE_EPISODES,
   TUESDAY_CAME_TWICE,
@@ -96,7 +98,7 @@ export default function ToffeeStories({ townId: initialTownId = null, initialFil
   const [realSaved, setRealSaved] = useState(null);
   const [realConfirm, setRealConfirm] = useState(false);
   const [realPrep, setRealPrep] = useState(false);
-  const [realCountdown, setRealCountdown] = useState(15);
+  const [realCountdown, setRealCountdown] = useState(20);
 
   const closeButton = useRef(null);
   const activeFile = STORY_FILES.find((file) => file.id === fileId) || STORY_FILES[0];
@@ -247,7 +249,7 @@ export default function ToffeeStories({ townId: initialTownId = null, initialFil
           ? 'Stage footlights glowing amber... Director and cast taking positions!'
           : 'Camera rolling... Stand by for the grand curtain call!';
 
-  /* 15-second seat prep countdown for the real 16-panel episode */
+  /* 20-second seat prep countdown for the real 16-panel episode */
   useEffect(() => {
     if (!realPrep) return undefined;
     if (realCountdown <= 0) {
@@ -279,7 +281,7 @@ export default function ToffeeStories({ townId: initialTownId = null, initialFil
     setRealStartScene(startAt);
     if (owned) {
       setTicket(makeTicket());
-      setRealCountdown(5);
+      setRealCountdown(20);
       setRealPrep(true);
     } else {
       setRealConfirm(true);
@@ -299,7 +301,7 @@ export default function ToffeeStories({ townId: initialTownId = null, initialFil
     try { window.localStorage.setItem(WATCHED_KEY, JSON.stringify(nextWatched)); } catch { /* ignore */ }
     setTicket(makeTicket());
     setRealConfirm(false);
-    setRealCountdown(5);
+    setRealCountdown(20);
     setRealPrep(true);
   };
 
@@ -838,6 +840,11 @@ export default function ToffeeStories({ townId: initialTownId = null, initialFil
           episode={activeRealEp}
           ticket={ticket}
           initialScene={realStartScene}
+          nextEpisode={REAL_EPISODES.find((ep) => ep.id !== activeRealEp?.id) || null}
+          onWatchNext={(nextEp) => {
+            setRealEpisodeOpen(false);
+            window.setTimeout(() => launchRealEpisode(nextEp, 0), 80);
+          }}
           onSaveProgress={(prog) => {
             setRealSaved(prog);
             try { window.localStorage.setItem('toffeetowns-tuesday-progress', JSON.stringify(prog)); } catch { /* ignore */ }

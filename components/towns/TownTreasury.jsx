@@ -85,16 +85,20 @@ export default function TownTreasury() {
   const residentPack = COCOA_COIN_PACKS.find((p) => p.name === 'Resident');
   const citizenPack = COCOA_COIN_PACKS.find((p) => p.name === 'Citizen');
 
-  const FloralRails = ({ variant }) => (
-    <>
-      <div className={`tt-tr-sec-vine is-left ${variant}`} aria-hidden="true">
-        <StorybookVine fit="xMidYMid meet" />
-      </div>
-      <div className={`tt-tr-sec-vine is-right ${variant}`} aria-hidden="true">
-        <StorybookVine fit="xMidYMid meet" />
-      </div>
-    </>
-  );
+  const FloralRails = ({ variant }) => {
+    const designMap = { 'is-rose': 'rose', 'is-gold': 'daisy', 'is-sky': 'lotus' };
+    const vineDesign = designMap[variant] || 'rose';
+    return (
+      <>
+        <div className={`tt-tr-sec-vine is-left ${variant}`} aria-hidden="true">
+          <StorybookVine fit="xMidYMid slice" variant={vineDesign} />
+        </div>
+        <div className={`tt-tr-sec-vine is-right ${variant}`} aria-hidden="true">
+          <StorybookVine fit="xMidYMid slice" variant={vineDesign} />
+        </div>
+      </>
+    );
+  };
 
   const handleCoinClick = () => {
     setCoinBounce(true);
@@ -237,7 +241,7 @@ export default function TownTreasury() {
       </section>
       </div>
 
-      {/* 4-Card Emerald Tray: 300 · 600 · 1,200 · Unlimited Monthly Pass */}
+      {/* 4-Card Emerald Tray: 300 · 700 · 1,200 · Unlimited Monthly Pass */}
       <div className="tt-tr-floral-band">
         <FloralRails variant="is-gold" />
         <section className="tt-tr-packs-section" aria-labelledby="tt-tr-packs-title">
@@ -292,7 +296,6 @@ export default function TownTreasury() {
 
                 <div className="tt-tr-pack-price">
                   <span>{displayPrice}</span>
-                  {currency === 'INR' && pack.originalInr ? <s>{pack.originalInr}</s> : null}
                 </div>
 
                 <ul className="tt-tr-pack-perks">
@@ -328,8 +331,8 @@ export default function TownTreasury() {
               </div>
 
               <ul className="tt-tr-pack-perks">
-                <li><span>✓</span> Future membership · Coming soon</li>
-                <li><span>✓</span> Eligible story library access</li>
+                <li><span>✓</span> Published eligible library · 30 days</li>
+                <li><span>✓</span> New releases while active</li>
                 <li><span>✓</span> Zero per-episode popups</li>
               </ul>
 
@@ -367,7 +370,7 @@ export default function TownTreasury() {
         <div className="tt-tr-compare-head">
           <h2>Compare <em>Explorer · Resident · Citizen · Monthly Pass</em></h2>
           <p>
-            Travellers always enjoy The Chocolate Daily &amp; Town Anecdotes FREE. Choose permanent Cocoa Coins that never expire, or pure 30-day Unlimited Reading!
+            Travellers always enjoy The Chocolate Daily &amp; Town Anecdotes FREE. Choose permanent Cocoa Coins that never expire, or a future 30-day pass for the published eligible library!
           </p>
         </div>
         <div className="tt-tr-table-wrap">
@@ -376,22 +379,22 @@ export default function TownTreasury() {
               <tr>
                 <th>What’s included</th>
                 <th><strong>Explorer</strong><span>{fmtPrice(explorerPack)} · 300</span></th>
-                <th className="is-pop"><strong>Resident</strong><span>{fmtPrice(residentPack)} · 600</span></th>
+                <th className="is-pop"><strong>Resident</strong><span>{fmtPrice(residentPack)} · 700</span></th>
                 <th><strong>Citizen</strong><span>{fmtPrice(citizenPack)} · 1,200</span></th>
                 <th><strong>Monthly Pass</strong><span>Coming Soon</span></th>
               </tr>
             </thead>
             <tbody>
               <tr><td>The Chocolate Daily &amp; Town Anecdotes</td><td>FREE ✓</td><td className="is-pop">FREE ✓</td><td>FREE ✓</td><td>FREE ✓</td></tr>
-              <tr><td>Town Duos &amp; Town Faction (50 coins)</td><td>✓ × 6</td><td className="is-pop">✓ × 12</td><td>✓ × 24</td><td>Unlimited ✓</td></tr>
-              <tr><td>Town Airwaves (100 coins)</td><td>✓ × 3</td><td className="is-pop">✓ × 6</td><td>✓ × 12</td><td>Unlimited ✓</td></tr>
-              <tr><td>Town Twist (100 coins · alt path 30)</td><td>✓ × 3</td><td className="is-pop">✓ × 6</td><td>✓ × 12</td><td>First Journey Included</td></tr>
+              <tr><td>Town Duos OR Town Sparks (75 coins each)</td><td>✓ × 4</td><td className="is-pop">✓ × 9</td><td>✓ × 16</td><td>Published Library ✓</td></tr>
+              <tr><td>Town Airwaves (100 coins)</td><td>✓ × 3</td><td className="is-pop">✓ × 7</td><td>✓ × 12</td><td>Published Library ✓</td></tr>
+              <tr><td>Town Mysteries (150 coins · all 3 stages)</td><td>✓ × 2</td><td className="is-pop">✓ × 4</td><td>✓ × 8</td><td>1 Complete Mystery*</td></tr>
               <tr className="is-rem">
                 <td><strong>Validity / Expiry</strong></td>
                 <td>Never expires</td>
                 <td className="is-pop">Never expires</td>
                 <td>Never expires</td>
-                <td>30 days unlimited</td>
+                <td>30 days (eligible library)</td>
               </tr>
               <tr className="is-rate">
                 <td><strong>Price per coin</strong></td>
@@ -403,8 +406,11 @@ export default function TownTreasury() {
             </tbody>
           </table>
         </div>
+        <p className="tt-tr-passport-note" style={{ marginBottom: 8 }}>
+          * Counts show combined unlocks for each pack. Future Monthly Pass covers <strong>published eligible stories</strong> (plus new releases while active), not unlimited on-demand generation, and includes <strong>1 complete Town Mystery</strong> (all 3 stages + replay access).
+        </p>
         <p className="tt-tr-passport-note">
-          🧾 <strong>Looking for your last 10 coin transactions?</strong> Your full transaction ledger lives inside{' '}
+          🧾 <strong>Looking for your last 10 coin transactions?</strong> View your dates, credits, unlocks, and full ledger inside{' '}
           <Link href="/profile">My Passport →</Link>
         </p>
       </section>

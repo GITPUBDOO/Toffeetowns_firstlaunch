@@ -76,10 +76,12 @@ export async function POST(request) {
 
       const walletSnap = await tx.get(walletRef);
       const currentBalance = Number(walletSnap.data()?.balance || 0);
+      const currentTopUp = Number(walletSnap.data()?.topUpCoins ?? currentBalance);
       const nextBalance = currentBalance + pack.coins;
+      const nextTopUp = currentTopUp + pack.coins;
       const now = Date.now();
 
-      tx.set(walletRef, { balance: nextBalance, updatedAt: now }, { merge: true });
+      tx.set(walletRef, { balance: nextBalance, topUpCoins: nextTopUp, updatedAt: now }, { merge: true });
       tx.set(txRef, {
         id: payment.id,
         kind: 'recharge',

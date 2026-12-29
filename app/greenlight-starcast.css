@@ -115,8 +115,6 @@
 .cc-profile-copy {
   min-height: 0; overflow: auto; overscroll-behavior: contain;
   padding: clamp(26px, 5vw, 68px) clamp(24px, 5vw, 64px);
-  scrollbar-color: rgba(228, 173, 103, 0.55) rgba(240, 234, 217, 0.06);
-  scrollbar-width: thin;
 }
 .cc-profile-role {
   display: block; margin-bottom: 15px; color: #d3a773;

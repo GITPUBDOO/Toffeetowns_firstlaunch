@@ -22,8 +22,8 @@ import './tt-07-products-legal.css';
 import './tt-08-cinema-ticket.css';
 import './tt-09-episode-reader.css';
 import './tt-10-home-matchmaker.css';
-import './tt-11-mobile-magic.css';
 import './tt-12-step-into-town.css';
+import './tt-pocket.css';
 import '@fontsource/luckiest-guy/400.css';
 import '@fontsource/josefin-sans/300.css';
 import '@fontsource/josefin-sans/400.css';
@@ -33,7 +33,6 @@ import '@fontsource/josefin-sans/700.css';
 import Providers from '@/components/Providers';
 import Nav from '@/components/Nav';
 import MobileMenu from '@/components/MobileMenu';
-import MobileBottomNav from '@/components/common/mobile_bottom_nav';
 import EntryFlowGuard from '@/components/common/entry_flow_guard';
 import Footer from '@/components/Footer';
 
@@ -42,6 +41,7 @@ export const metadata = {
   description:
     'Pick a town, meet its people, and follow a story wherever it wanders. Welcome to ToffeeTowns.',
   icons: { icon: '/favicon.svg' },
+  manifest: '/manifest.json',
 };
 
 export const viewport = {
@@ -60,7 +60,6 @@ export default function RootLayout({ children }) {
           <MobileMenu />
           {children}
           <Footer />
-          <MobileBottomNav />
           <EntryFlowGuard />
         </Providers>
       </body>

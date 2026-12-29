@@ -3370,44 +3370,38 @@ body[data-hide-chrome="1"] .tt-grand-footer {
 }
 
 /* ============================================================
-   PETAL-MARGIN FRAME (.tt-petal-margin)
-   Reusable botanical side-edge design for 99.5dvh × 92vw frames!
-   Rotates cleanly across 3 themes: daisy · blossom · mint
+   NAVY BLOSSOM STAGE — .tt-petal-margin unified backdrop
+   Matches Login & Treasury sapphire-navy (#0d1e3c → #132a52)
+   + delicate corner glows & StorybookVine flower rails on sides!
    ============================================================ */
-.tt-petal-margin {
-  position: relative;
-  background-color: #fbf4e4 !important;
-  background-image:
-    radial-gradient(circle at 6% 18%, rgba(253, 224, 71, 0.24) 0%, transparent 24%),
-    radial-gradient(circle at 94% 82%, rgba(244, 114, 182, 0.18) 0%, transparent 24%),
-    radial-gradient(circle at 4% 85%, rgba(134, 239, 172, 0.22) 0%, transparent 22%),
-    radial-gradient(circle at 95% 16%, rgba(251, 191, 36, 0.22) 0%, transparent 22%) !important;
-}
-
-.tt-petal-margin.is-theme-blossom {
-  background-color: #fdf3f4 !important;
-  background-image:
-    radial-gradient(circle at 5% 22%, rgba(244, 114, 182, 0.22) 0%, transparent 24%),
-    radial-gradient(circle at 95% 78%, rgba(251, 191, 36, 0.24) 0%, transparent 24%) !important;
-}
-
+.tt-petal-margin,
+.tt-petal-margin.is-theme-blossom,
 .tt-petal-margin.is-theme-mint {
-  background-color: #f2fbf6 !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 4900 !important;
+  background-color: #0d1e3c !important;
   background-image:
-    radial-gradient(circle at 5% 20%, rgba(52, 211, 153, 0.22) 0%, transparent 24%),
-    radial-gradient(circle at 95% 80%, rgba(250, 204, 21, 0.22) 0%, transparent 24%) !important;
+    radial-gradient(circle at 14% 12%, rgba(253, 224, 71, 0.14) 0%, transparent 32%),
+    radial-gradient(circle at 86% 24%, rgba(244, 114, 182, 0.13) 0%, transparent 30%),
+    radial-gradient(circle at 18% 68%, rgba(56, 189, 248, 0.13) 0%, transparent 32%),
+    radial-gradient(circle at 84% 82%, rgba(110, 231, 183, 0.12) 0%, transparent 30%),
+    linear-gradient(180deg, #0d1e3c 0%, #132a52 46%, #0f2344 100%) !important;
 }
 
 .tt-pm-edge {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  width: 4.4vw;
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  width: 4.2vw;
+  min-width: 40px;
+  max-width: 64px;
   pointer-events: none;
   z-index: 1;
   display: flex;
   align-items: stretch;
   justify-content: center;
+  overflow: hidden;
   padding: 6px 0;
 }
 
@@ -4266,16 +4260,16 @@ main:has(.tt-tr-navy-floral),
 
 .tt-tr-sec-vine {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 64px;
+  top: 10px;
+  bottom: 10px;
+  width: 58px;
   pointer-events: none;
   z-index: 3;
   opacity: 0.96;
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: center;
-  overflow: visible;
+  overflow: hidden;
 }
 
 .tt-tr-sec-vine.is-left {
@@ -4293,17 +4287,11 @@ main:has(.tt-tr-navy-floral),
   display: block;
 }
 
-/* Soft, harmonious storybook flower palettes matching the Hero Banner */
-.tt-tr-sec-vine.is-rose {
-  filter: brightness(1.16) saturate(1.06);
-}
-
-.tt-tr-sec-vine.is-gold {
-  filter: brightness(1.18) saturate(1.02) hue-rotate(36deg);
-}
-
+/* Crisp native SVG botanical palettes (no muddy hue-rotate filters!) */
+.tt-tr-sec-vine.is-rose,
+.tt-tr-sec-vine.is-gold,
 .tt-tr-sec-vine.is-sky {
-  filter: brightness(1.18) saturate(0.98) hue-rotate(155deg);
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
 }
 
 @media (max-width: 900px) {

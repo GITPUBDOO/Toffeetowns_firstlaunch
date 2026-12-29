@@ -3,7 +3,7 @@
    Pure data for Éclair Square political comedy files inside
    Town Faction (75 Cocoa Coins each).
    Terminology aligned strictly to Commonwealth of ChocoBrook
-   (Ganache Grove → Cocoa Canyon).
+   Cocoa Canyon.
    Ready to move 1-to-1 into Firestore:
      apps/toffeetowns/faction/{fileId}
    ============================================================ */

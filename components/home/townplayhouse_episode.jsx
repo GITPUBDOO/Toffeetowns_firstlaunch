@@ -9,11 +9,12 @@
    - Pause / Save & Exit menu (with Resume + Save Progress + Exit)
    - Ending + 5-Star Feedback page returning cleanly to Airwaves
    ============================================================ */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import PauseCardModal from '@/components/towns/PauseCardModal';
 import ShowFeedbackCard from '@/components/towns/ShowFeedbackCard';
 import StorybookVine from '@/components/common/storybook_vine';
+import { useProgressStore } from '@/store/useProgressStore';
 
 function splitSentences(text = '') {
   return (text.match(/[^.!?]+[.!?]+["']?|[^.!?]+$/g) || [text]).map((s) => s.trim()).filter(Boolean);
@@ -23,16 +24,16 @@ function splitSentences(text = '') {
 const SPEAKER_AVATARS = [
   ['pipkin', '/images/caramel-cove/starcast/pipkin-nutterby.webp'],
   ['bella', '/images/caramel-cove/starcast/bella-daisy.webp'],
-  ['bramble', '/images/caramel-cove/starcast/bramble-mortimer.webp'],
+  ['bramble', '/images/caramel-cove/starcast/baker-bramble-mortimer.webp'],
   ['caramelia', '/images/caramel-cove/starcast/caramelia-salt.webp'],
   ['mayor', '/images/caramel-cove/starcast/caramelia-salt.webp'],
   ['sheriff', '/images/caramel-cove/starcast/sheriff-sterling.webp'],
   ['sterling', '/images/caramel-cove/starcast/sheriff-sterling.webp'],
-  ['winston', '/images/caramel-cove/starcast/captain-winston.webp'],
-  ['captain', '/images/caramel-cove/starcast/captain-winston.webp'],
+  ['winston', '/images/caramel-cove/starcast/captain-winston-brine.webp'],
+  ['captain', '/images/caramel-cove/starcast/captain-winston-brine.webp'],
   ['julie', '/images/caramel-cove/starcast/julie-frost.webp'],
-  ['cedric', '/images/caramel-cove/starcast/cedric-oakenhart.webp'],
-  ['crumble', '/images/caramel-cove/starcast/crumblewise.webp'],
+  ['cedric', '/images/caramel-cove/starcast/dr-cedric-oakenhart.webp'],
+  ['crumble', '/images/caramel-cove/starcast/blacksmith-crumblewise.webp'],
   ['milo', '/images/cocoa-canyon/starcast/milo-spark.webp'],
   ['tiya', '/images/cocoa-canyon/starcast/tiya-bright.webp'],
   ['caskwell', '/images/cocoa-canyon/starcast/mayor-clement-caskwell.webp'],
@@ -131,24 +132,62 @@ export default function TownPlayhouseEpisode({
   episode,
   ticket,
   initialScene = 0,
+  nextEpisode = null,
+  onWatchNext,
   onSaveProgress,
   onExit,
 }) {
   const [mounted, setMounted] = useState(false);
   const [idx, setIdx] = useState(initialScene);
   const [hideDialogue, setHideDialogue] = useState(false);
+  const [fullCinema, setFullCinema] = useState(false);
   const [imagePct, setImagePct] = useState(70); // 50% (max dialogue) .. 70% (max image)
   const [autoPlay, setAutoPlay] = useState(false);
   const [paused, setPaused] = useState(false);
   const [showComplete, setShowComplete] = useState(false);
+  const [curtainPhase, setCurtainPhase] = useState(initialScene > 0 ? 'playing' : 'opening'); // 'opening' | 'title' | 'starring' | 'playing' | 'closing'
   const stageRef = useRef(null);
   const draggingRef = useRef(false);
+  const lpAwardedRef = useRef(false);
+  const earnLp = useProgressStore((s) => s.earnLp);
 
   const total = episode?.scenes?.length || 16;
   const scene = episode?.scenes?.[idx] || episode?.scenes?.[0];
   const pct = Math.round(((idx + 1) / total) * 100);
 
   useEffect(() => { setMounted(true); }, []);
+
+  // Theatrical Velvet Curtain Sequence:
+  //   opening  (5.0s) : Closed curtains slowly part across dark stage (no image peek!)
+  //   title    (3.5s) : Grand Story Title shines center stage
+  //   starring (4.5s) : Up to 6 BIG starcast portraits in 2 crisp rows (3×2)
+  //   closing  (4.8s) : Curtains sweep slowly closed w/ slanting "The End" -> Feedback
+  useEffect(() => {
+    if (curtainPhase === 'opening') {
+      const t = window.setTimeout(() => setCurtainPhase('title'), 5000);
+      return () => window.clearTimeout(t);
+    }
+    if (curtainPhase === 'title') {
+      const t = window.setTimeout(() => setCurtainPhase('starring'), 3500);
+      return () => window.clearTimeout(t);
+    }
+    if (curtainPhase === 'starring') {
+      const t = window.setTimeout(() => setCurtainPhase('playing'), 4500);
+      return () => window.clearTimeout(t);
+    }
+    if (curtainPhase === 'closing') {
+      if (!lpAwardedRef.current) {
+        lpAwardedRef.current = true;
+        earnLp(100, `Finished · ${episode?.title || 'Town Airwaves'}`, { showId: episode?.id });
+      }
+      const t = window.setTimeout(() => {
+        setCurtainPhase('playing');
+        setShowComplete(true);
+      }, 4800);
+      return () => window.clearTimeout(t);
+    }
+    return undefined;
+  }, [curtainPhase, earnLp, episode]);
 
   // Auto-play advances every 8s when active
   useEffect(() => {
@@ -211,7 +250,8 @@ export default function TownPlayhouseEpisode({
     onExit?.();
   };
 
-  const stageStyle = hideDialogue
+  const isFullArt = fullCinema || hideDialogue;
+  const stageStyle = isFullArt
     ? { gridTemplateColumns: '1fr' }
     : { gridTemplateColumns: `minmax(0, ${imagePct}%) 14px minmax(0, ${100 - imagePct}%)` };
 
@@ -219,21 +259,28 @@ export default function TownPlayhouseEpisode({
 
   return createPortal(
     <div
-      className={`tt-ep-backdrop tt-petal-margin is-theme-${petalTheme}`}
+      className={`tt-ep-backdrop tt-petal-margin is-theme-${petalTheme}${fullCinema ? ' is-true-cinema' : ''}`}
       data-frame="petal-margin"
       role="dialog"
       aria-modal="true"
       aria-label={episode.title}
     >
-      {/* Signature colourful hand-drawn vine borders on outer left/right edges */}
+      {/* Full top-to-bottom vine rails matching Login (varied flower designs & palettes) */}
       <div className="tt-pm-edge is-left" aria-hidden="true">
-        <StorybookVine />
+        <StorybookVine
+          fit="xMidYMid slice"
+          variant={petalTheme === 'blossom' ? 'tulip' : petalTheme === 'mint' ? 'lotus' : 'daisy'}
+        />
       </div>
       <div className="tt-pm-edge is-right" aria-hidden="true">
-        <StorybookVine />
+        <StorybookVine
+          fit="xMidYMid slice"
+          variant={petalTheme === 'blossom' ? 'tulip' : petalTheme === 'mint' ? 'lotus' : 'daisy'}
+        />
       </div>
-      <div className="tt-ep-frame">
-        {/* Top Cinema Bar */}
+      <div className={`tt-ep-frame${fullCinema ? ' is-true-cinema' : ''}`}>
+        {/* Top Cinema Bar (hides cleanly in Full Cinema mode!) */}
+        {!fullCinema && (
         <header className="tt-ep-head">
           <div className="tt-ep-head-title">
             <span className="tt-ph-file-kicker">
@@ -257,7 +304,15 @@ export default function TownPlayhouseEpisode({
               className={`tt-ep-toggle-btn${hideDialogue ? ' is-full' : ''}`}
               onClick={() => setHideDialogue((v) => !v)}
             >
-              {hideDialogue ? 'Show Dialogue' : 'Hide Dialogue'}
+              {hideDialogue ? 'Show Text' : 'Hide Text'}
+            </button>
+            <button
+              type="button"
+              className="tt-ep-toggle-btn is-cinema-full"
+              title="Hide header, footer & text for 100% pure cinema"
+              onClick={() => setFullCinema(true)}
+            >
+              ⛶ Full Cinema
             </button>
             <button type="button" className="tt-ctrl-btn is-pause" onClick={() => setPaused(true)}>
               ❚❚ Pause
@@ -267,9 +322,28 @@ export default function TownPlayhouseEpisode({
             </button>
           </div>
         </header>
+        )}
+
+        {/* Discreet floating Exit Full Cinema pill when top/bottom chrome are hidden */}
+        {fullCinema && (
+          <div className="tt-true-cinema-hud">
+            <span className="tt-tc-scene">
+              Scene {idx + 1}/{total}
+            </span>
+            <button type="button" onClick={() => setIdx((c) => Math.max(0, c - 1))} disabled={idx === 0} aria-label="Previous scene">
+              ← Prev
+            </button>
+            <button type="button" onClick={() => (idx < total - 1 ? setIdx((c) => c + 1) : setCurtainPhase('closing'))} aria-label="Next scene">
+              {idx < total - 1 ? 'Next →' : 'Finish ★'}
+            </button>
+            <button type="button" className="is-exit-full" onClick={() => setFullCinema(false)}>
+              Exit Full ✕
+            </button>
+          </div>
+        )}
 
         {/* Main Stage: Resizable 50–70% Image ↔ 30–50% Dialogue, or true 100% uncropped Image */}
-        <div ref={stageRef} className={`tt-ep-stage${hideDialogue ? ' is-full-image' : ''}`} style={stageStyle}>
+        <div ref={stageRef} className={`tt-ep-stage${isFullArt ? ' is-full-image' : ''}`} style={stageStyle}>
           <div className="tt-ep-media">
             <img key={scene.image} src={scene.image} alt={scene.imageAlt} />
 
@@ -334,7 +408,7 @@ export default function TownPlayhouseEpisode({
             </div>
           </div>
 
-          {!hideDialogue && (
+          {!isFullArt && (
             <div
               className="tt-ep-splitter"
               role="separator"
@@ -348,8 +422,12 @@ export default function TownPlayhouseEpisode({
             </div>
           )}
 
-          {!hideDialogue && (
-            <aside className="tt-ep-sidebar tt-novel-pane tt-storybook-pane" aria-label="Scene narration and dialogues">
+          {!isFullArt && (
+            <aside
+              className="tt-ep-sidebar tt-novel-pane tt-storybook-pane"
+              aria-label="Scene narration and dialogues"
+              data-lenis-prevent
+            >
               <div className="tt-ep-scene-head">
                 <div className="tt-sb-head-row">
                   <span className="tt-sb-pill">📖 SCENE {scene.number}</span>
@@ -415,7 +493,8 @@ export default function TownPlayhouseEpisode({
           )}
         </div>
 
-        {/* Sleek Progress & Playback Footer */}
+        {/* Sleek Progress & Playback Footer (hides cleanly in Full Cinema mode!) */}
+        {!fullCinema && (
         <footer className="tt-ep-foot">
           <button
             type="button"
@@ -436,11 +515,72 @@ export default function TownPlayhouseEpisode({
           <button
             type="button"
             className="tt-wt-nav-btn is-next"
-            onClick={() => (idx < total - 1 ? setIdx((c) => c + 1) : setShowComplete(true))}
+            onClick={() => (idx < total - 1 ? setIdx((c) => c + 1) : setCurtainPhase('closing'))}
           >
-            {idx < total - 1 ? 'Next Scene →' : 'Finish & Rewards ★'}
+            {idx < total - 1 ? 'Next Scene →' : 'Finish & Close Curtains ★'}
           </button>
         </footer>
+        )}
+
+        {/* GRAND PLEATED VELVET CURTAIN OVERLAY (Slow 5s Open -> Title -> 6-Char Starring -> Scene 1 | Slow Close -> Slanting "The End" -> Feedback) */}
+        {curtainPhase !== 'playing' && (
+          <div
+            className={`tt-curtain-overlay is-${curtainPhase}`}
+            role="presentation"
+          >
+            <div className="tt-curtain-panel is-left" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, i) => (
+                <i key={i} className="tt-curtain-fold" style={{ left: `${i * 12.5}%` }} />
+              ))}
+              <b className="tt-curtain-trim" />
+            </div>
+            <div className="tt-curtain-panel is-right" aria-hidden="true">
+              {Array.from({ length: 8 }, (_, i) => (
+                <i key={i} className="tt-curtain-fold" style={{ right: `${i * 12.5}%` }} />
+              ))}
+              <b className="tt-curtain-trim" />
+            </div>
+            <div className="tt-curtain-valance" aria-hidden="true" />
+
+            {curtainPhase === 'title' && (
+              <div className="tt-curtain-card">
+                <span className="tt-curtain-kicker">✦ NOW PRESENTING ✦</span>
+                <h2 className="tt-curtain-title">{episode.title}</h2>
+                <p className="tt-curtain-sub">
+                  {episode.townName} · {episode.categoryLabel} · {total} Illustrated Scenes
+                </p>
+                <div className="tt-curtain-divider" />
+              </div>
+            )}
+
+            {curtainPhase === 'starring' && (
+              <div className="tt-curtain-card is-cast-card">
+                <span className="tt-curtain-kicker">⭐ STARRING ⭐</span>
+                <div className="tt-curtain-cast is-grid-6">
+                  {(episode.starring || []).slice(0, 6).map((name) => {
+                    const av = getSpeakerAvatar(name);
+                    return (
+                      <div key={name} className="tt-curtain-actor is-big">
+                        <div className="tt-curtain-actor-ring is-big">
+                          {av ? <img src={av} alt={name} /> : <span>{name.charAt(0)}</span>}
+                        </div>
+                        <strong>{name}</strong>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            {curtainPhase === 'closing' && (
+              <div className="tt-curtain-card is-end">
+                <span className="tt-curtain-kicker">🎭 CHOCOBROOK AIRWAVES THEATRE</span>
+                <h2 className="tt-curtain-end-word is-slanted">The End</h2>
+                <p className="tt-curtain-sub">✨ THANK YOU FOR WATCHING THIS PERFORMANCE ✨</p>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       {/* Pause + Save & Exit Menu showing % Completed */}
@@ -456,19 +596,36 @@ export default function TownPlayhouseEpisode({
         />
       )}
 
-      {/* Ending Screen + 5-Star Feedback Page */}
+      {/* Ending Screen + 5-Star Feedback Page inside 99.5dvh × 92vw Navy Blossom Stage */}
       {showComplete && (
-        <div className="tt-pause-backdrop" onClick={onExit}>
-          <div style={{ width: 'min(820px, 94vw)' }} onClick={(e) => e.stopPropagation()}>
+        <div
+          className="tt-ph-modal-backdrop tt-fb2-backdrop"
+          data-stage="navy-blossom-stage"
+          onClick={onExit}
+        >
+          <div className="tt-nbs-edge is-left" aria-hidden="true">
+            <StorybookVine fit="xMidYMid slice" variant="lotus" />
+          </div>
+          <div className="tt-nbs-edge is-right" aria-hidden="true">
+            <StorybookVine fit="xMidYMid slice" variant="lotus" />
+          </div>
+          <div className="tt-fb2-frame" onClick={(e) => e.stopPropagation()}>
             <ShowFeedbackCard
               itemId={episode.id}
               itemTitle={episode.title}
-              endingTitle="WEDNESDAY AT LAST · SHOW COMPLETE!"
-              endingSummary={`Bravo! You watched all ${total} scenes of "${episode.title}" from Seat ${ticket?.seat || 'H12'}. The golden clock gear ticks again!`}
+              endingTitle="SHOW COMPLETE · CURTAINS CLOSED!"
+              endingSummary={`Bravo — you finished watching all ${total} scenes of "${episode.title}" from Seat ${ticket?.seat || 'H12'}! How was the story and the ending? Share your feedback — we would love to hear from you!`}
               accentColor="#16a34a"
               lpEarned={100}
-              rewardCard="Golden Clock Gear Collector Card"
-              treat="Two Honeyberry Festival Loaves"
+              badgeLabel={`${episode.townName} Watcher Badge`}
+              rewardCard="Golden Clock Gear Card"
+              treat="Two Honeyberry Loaves"
+              nextEpisode={nextEpisode}
+              onWatchNext={(ep) => {
+                setShowComplete(false);
+                if (onWatchNext) onWatchNext(ep);
+                else onExit?.();
+              }}
               closeLabel="Return to Town Airwaves"
               onClose={onExit}
             />

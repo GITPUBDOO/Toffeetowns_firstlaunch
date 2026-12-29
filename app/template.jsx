@@ -4,16 +4,23 @@
    forest & gold. Short enough (~420ms) that young readers stay in
    the flow, and instant for reduced-motion visitors. */
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 export default function Template({ children }) {
+  const pathname = usePathname();
   const [veil, setVeil] = useState(true);
   const [enter, setEnter] = useState(false);
 
   useEffect(() => {
+    if (pathname === '/pocket') {
+      setVeil(false);
+      setEnter(true);
+      return undefined;
+    }
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       setVeil(false);
       setEnter(true);
-      return;
+      return undefined;
     }
     const t1 = setTimeout(() => setEnter(true), 40);
     const t2 = setTimeout(() => setVeil(false), 520);
@@ -21,7 +28,9 @@ export default function Template({ children }) {
       clearTimeout(t1);
       clearTimeout(t2);
     };
-  }, []);
+  }, [pathname]);
+
+  if (pathname === '/pocket') return <>{children}</>;
 
   return (
     <>

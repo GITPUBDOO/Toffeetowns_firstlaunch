@@ -6,7 +6,7 @@ import transport from './story-files/transport';
 import festivalInvention from './story-files/festival-invention';
 
 export const STORY_WORLD = {
-  province: 'The Commonwealth of ToffeeTowns',
+  province: 'The Commonwealth of ChocoBrook',
   confectionYear: 801,
   era: 'A storybook-medieval world with early analog wonders',
   technologies: [
@@ -15,7 +15,7 @@ export const STORY_WORLD = {
     'dial telephones',
     'propeller aircraft',
     'early punch-card calculating engines',
-    'experimental picture-television sets',
+    'first-generation monochrome monitor sets',
   ],
 };
 
@@ -27,17 +27,17 @@ export const POLITICAL_ALIGNMENT = {
       'peppermint-peaks',
       'banoffee-valley',
       'eclair-square',
+      'butterscotch-bay',
       'peanut-butter-falls',
       'pistachio-pines',
-      'caramel-cove',
       'nougat-node',
     ],
   },
   rebels: {
     label: 'Rebel-held',
-    towns: ['brownie-crossroads', 'butterscotch-bay'],
+    towns: ['brownie-crossroads', 'caramel-cove'],
   },
-  contested: ['caramel-cove', 'nougat-node'],
+  contested: ['nougat-node'],
 };
 
 export const STORY_FILES = [gossip, politics, trade, transport, festivalInvention];
@@ -454,8 +454,8 @@ export function validateStoryEngine() {
 
   const bossCount = POLITICAL_ALIGNMENT.bosses.towns.length;
   const rebelCount = POLITICAL_ALIGNMENT.rebels.towns.length;
-  if (bossCount !== 8 || rebelCount !== 2 || POLITICAL_ALIGNMENT.contested.length !== 2) {
-    throw new Error('Political alignment must match the eight/two/two story brief.');
+  if (bossCount !== 8 || rebelCount !== 2 || POLITICAL_ALIGNMENT.contested.length < 1) {
+    throw new Error('Political alignment must match the eight/two story brief.');
   }
   const alignedTownIds = [...POLITICAL_ALIGNMENT.bosses.towns, ...POLITICAL_ALIGNMENT.rebels.towns];
   if (
@@ -463,7 +463,7 @@ export function validateStoryEngine() {
     townIds.some((townId) => !alignedTownIds.includes(townId)) ||
     POLITICAL_ALIGNMENT.contested.some((townId) => !POLITICAL_ALIGNMENT.bosses.towns.includes(townId))
   ) {
-    throw new Error('Political alignment must assign every town exactly once and keep contested towns Bosses-held.');
+    throw new Error('Political alignment must assign every town exactly once and keep the contested town Bosses-held.');
   }
 
   return true;

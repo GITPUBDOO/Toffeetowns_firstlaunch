@@ -30,7 +30,7 @@ export const TOWN_DOMAIN_ANECDOTES = {
       scenes: [
         {
           label: 'Scene 1 · The Double Take',
-          image: '/images/toffeetowns/caramel-cove/confectionery-market.webp',
+          image: '/images/caramel-cove/news/cc-gossip-01.webp',
           caption: 'Morning rush outside the bakery awning',
           text: 'At precisely eight o’clock, half of Harbour Lane swore they saw Baker Bramble’s tall white chef hat stroll past the fountain all by itself—without Bramble underneath it! Three tea cups froze mid-air before anyone yelled “Stop that hat!”',
         },
@@ -58,7 +58,7 @@ export const TOWN_DOMAIN_ANECDOTES = {
       scenes: [
         {
           label: 'Scene 1 · The Arrival',
-          image: '/images/toffeetowns/caramel-cove/grand-harbour-pier.webp',
+          image: '/images/caramel-cove/news/cc-trade-01.webp',
           caption: 'Early morning cargo unloaded at Lock Two',
           text: 'When the dawn barge nudged up to Grand Harbour Pier, three stamped crates of sea-salt caramel began humming like a cheerful brass kazoo every time a wave slapped the hull. Dockhands lined up just to press their ears to the wood.',
         },
@@ -85,7 +85,7 @@ export const TOWN_DOMAIN_ANECDOTES = {
       scenes: [
         {
           label: 'Scene 1 · The Evening Mix-Up',
-          image: '/images/toffeetowns/caramel-cove/medic-centre.webp',
+          image: '/images/caramel-cove/news/cc-health-01.webp',
           caption: 'Warm amber light at Caramel Cove’s Medic Centre',
           text: 'Someone tucked a fresh sprig of mountain peppermint into the sleepy-time chamomile jar by mistake. One steaming teapot later, the quiet evening clinic smelled so bright and zingy that even the wall clock seemed to tick faster!',
         },
@@ -138,7 +138,7 @@ export const TOWN_DOMAIN_ANECDOTES = {
       scenes: [
         {
           label: 'Scene 1 · Right of Way',
-          image: '/images/toffeetowns/commonwealth/caramel-cove-canal.jpg',
+          image: '/images/caramel-cove/news/cc-transport-01.webp',
           caption: 'Five barges wait patiently under Market Bridge',
           text: 'Caramel Cove runs purely on serene canal boats and arched footbridges—no noisy trams here! Which meant when one dignified white swan decided to nap squarely across Lock Two, five cargo barges quietly politely parked in a neat line.',
         },

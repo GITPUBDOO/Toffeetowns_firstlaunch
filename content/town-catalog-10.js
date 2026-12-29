@@ -1,8 +1,8 @@
 /* ============================================================
    TOFFEETOWNS · content/town-catalog-10.js
    Complete 10-Town Story Titles & Synopses Catalog across:
-     - Town Duos (50 coins · 7–8 images · Hero Duos & Activities)
-     - Town Faction (50 coins · 7–8 images · Politics & Taxes)
+     - Town Duos (75 coins · 12 images · Hero Duos & Activities)
+     - Town Faction (75 coins · 12 images · Politics & Taxes)
      - Town Airwaves (100 coins · 16 images + poster · 15+ cast)
      - Town Twist (100 coins · Scenario-based 3-stage mystery)
    Town Anecdotes (3 images) = FREE daily hook!

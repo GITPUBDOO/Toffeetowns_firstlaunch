@@ -27,30 +27,29 @@ const TABS = [
   { id: 'twist', label: 'Town Twist', color: '#7c3aed', href: '/town-puzzles', perk: '3-stage interactive scenario mystery & ally choice' },
 ];
 
+const LAUNCH_TOWN_IDS = ['caramel-cove', 'cocoa-canyon', 'banoffee-valley'];
+const LAUNCH_CATALOG = TOWN_CATALOG_10.filter((t) => LAUNCH_TOWN_IDS.includes(t.townId));
+
 const TOWN_IMAGES = {
-  'caramel-cove': '/images/toffeetowns/commonwealth/caramel-cove.webp',
-  'eclairs-square': '/images/toffeetowns/commonwealth/eclairs-square.webp',
-  'banoffee-valley': '/images/toffeetowns/commonwealth/banoffee-valley.webp',
-  'cocoa-canyon': '/images/toffeetowns/commonwealth/cocoa-canyon.webp',
-  'peppermint-peaks': '/images/toffeetowns/commonwealth/peppermint-peaks.webp',
-  'brownie-crossroads': '/images/toffeetowns/commonwealth/brownie-crossroads.webp',
-  'butterscotch-bay': '/images/toffeetowns/commonwealth/butterscotch-bay.webp',
-  'nougat-node': '/images/toffeetowns/commonwealth/nougat-node.webp',
-  'peanut-butter-falls': '/images/toffeetowns/commonwealth/peanut-butter-falls.webp',
-  'pistachio-pines': '/images/toffeetowns/commonwealth/pistachio-pines.webp',
+  'caramel-cove': '/images/toffeetowns/towns/caramel-cove.webp',
+  'banoffee-valley': '/images/toffeetowns/towns/banoffee-valley.webp',
+  'cocoa-canyon': '/images/toffeetowns/towns/cocoa-canyon.webp',
 };
 
 function getItemsForTab(tabId) {
   if (tabId === 'anecdotes') {
-    return TOWN_CATALOG_10.slice(0, 6).map((t) => ({
+    return LAUNCH_CATALOG.map((t) => ({
       id: `an-${t.townId}`,
       townName: t.townName,
       heroDuo: t.heroDuo,
       side: t.side,
       title: `${t.townName} Morning Dispatch`,
       synopsis: `Daily neighbourhood hook from ${t.townName} featuring ${t.heroDuo}. Step into the square, catch the morning buzz, and vote in today’s riddle or rumour poll.`,
-      image: TOWN_IMAGES[t.townId] || '/images/toffeetowns/commonwealth/caramel-cove.webp',
-      href: '/town-anecdotes',
+      image:
+        t.townId === 'caramel-cove'
+          ? '/images/caramel-cove/news/cc-transport-01.webp'
+          : TOWN_IMAGES[t.townId] || '/images/toffeetowns/towns/caramel-cove.webp',
+      href: `/town-anecdotes?townId=${t.townId}`,
     }));
   }
   if (tabId === 'airwaves') {
@@ -74,14 +73,14 @@ function getItemsForTab(tabId) {
       image: MISSING_PECANS_LOCK_TWO.poster,
       href: `/town-playhouse?townId=caramel-cove&fileId=trade#${MISSING_PECANS_LOCK_TWO.id}`,
     };
-    const rest = TOWN_CATALOG_10.slice(1, 5).map((t) => ({
+    const rest = LAUNCH_CATALOG.filter((t) => t.townId !== 'caramel-cove').map((t) => ({
       id: `aw-${t.townId}`,
       townName: t.townName,
       heroDuo: t.heroDuo,
       side: t.side,
       title: t.airwaves.title,
       synopsis: t.airwaves.synopsis,
-      image: TOWN_IMAGES[t.townId] || '/images/toffeetowns/commonwealth/caramel-cove.webp',
+      image: TOWN_IMAGES[t.townId] || '/images/toffeetowns/towns/caramel-cove.webp',
       href: `/town-playhouse?townId=${t.townId}`,
     }));
     return [premiere, pecans, ...rest];
@@ -94,17 +93,14 @@ function getItemsForTab(tabId) {
       side: getFactionTagline(),
       title: 'The Caramel Cove Council Capers',
       synopsis: CARAMEL_COVE_COUNCIL_CAPERS.hook,
-      image: CARAMEL_COVE_COUNCIL_CAPERS.image,
+      image: '/images/caramel-cove/news/cc-council-gridlock.webp',
       href: '/town-faction?file=caramel-cove-council-capers',
     };
     const FACTION_CAST = {
-      'eclairs-square': 'High Mayor Pompelmoose · Mastermind Whiskerton · Fisherman Whimsley',
-      'banoffee-valley': 'Valley Mayor · Rebels Envoy · Harbour & Sky Press',
-      'cocoa-canyon': 'Canyon Head · Roasters Guild Rep · Gazette Reporter',
-      'peppermint-peaks': 'Alpine Warden · Summit Rep · Town Reporter',
-      'brownie-crossroads': 'Crossroads Elder · Rebels Delegate · Local Press',
+      'banoffee-valley': 'Valley Mayor · Rebels Envoy · Orchard & Sky Press',
+      'cocoa-canyon': 'Mayor Clement Caskwell · Roasters Guild Rep · Gazette Reporter',
     };
-    const rest = TOWN_CATALOG_10.slice(1, 6).map((t) => ({
+    const rest = LAUNCH_CATALOG.filter((t) => t.townId !== 'caramel-cove').map((t) => ({
       id: `faction-${t.townId}`,
       townName: t.townName,
       heroDuo: FACTION_CAST[t.townId] || 'Town Mayor · Rebels Rep · Town Reporter',
@@ -112,23 +108,23 @@ function getItemsForTab(tabId) {
       title: t.faction.title,
       synopsis: t.faction.synopsis,
       image:
-        t.townId === 'eclairs-square'
-          ? '/images/toffeetowns/commonwealth/world-dossier-politics.jpg'
-          : TOWN_IMAGES[t.townId] || '/images/toffeetowns/commonwealth/caramel-cove.webp',
+        t.townId === 'cocoa-canyon'
+          ? '/images/cocoa-canyon/news/cc-cyn-mayor-wire.webp'
+          : TOWN_IMAGES[t.townId] || '/images/toffeetowns/towns/caramel-cove.webp',
       href: '/town-faction',
     }));
     return [capers, ...rest];
   }
   const key = tabId === 'bytes' ? 'bytes' : 'twist';
   const hrefBase = tabId === 'bytes' ? '/town-bytes' : '/town-puzzles';
-  return TOWN_CATALOG_10.slice(0, 6).map((t) => ({
+  return LAUNCH_CATALOG.map((t) => ({
     id: `${tabId}-${t.townId}`,
     townName: t.townName,
     heroDuo: t.heroDuo,
     side: t.side,
     title: t[key].title,
     synopsis: t[key].synopsis,
-    image: TOWN_IMAGES[t.townId] || '/images/toffeetowns/commonwealth/caramel-cove.webp',
+    image: TOWN_IMAGES[t.townId] || '/images/toffeetowns/towns/caramel-cove.webp',
     href: hrefBase,
   }));
 }
@@ -160,7 +156,7 @@ export default function WhatsHappeningChocobrook() {
         <span className="ch-sec-tag">✦ Live Commonwealth Spotlight</span>
         <h2>What’s Happening in <em>ChocoBrook</em></h2>
         <p>
-          From humming electric trams and harbour radio whispers to cheeky capital mix-ups, something delightful is always brewing across all ten towns of ChocoBrook.
+          From humming canal barges and canyon radio whispers to orchard windmill breezes, something delightful is always brewing across our three launch towns — Caramel Cove, Cocoa Canyon, and Banoffee Valley.
           Choose a doorway below, enjoy the full artwork, and tap any story’s arrow to uncover the surprise waiting inside!
         </p>
       </div>

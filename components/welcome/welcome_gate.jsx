@@ -22,6 +22,14 @@ import {
   getDailyFactionBriefFromEngine,
   getLastFourDaysEvents,
 } from '@/content/news-engine';
+import { LITTLE_WONDERS } from '@/content/little-wonders';
+
+function getDispatchEditionTitle(date) {
+  const hr = date.getHours();
+  if (hr >= 5 && hr < 12) return 'Daily Morning Dispatch';
+  if (hr >= 12 && hr < 17) return 'Daily Afternoon Bulletin';
+  return 'Daily Evening Chronicle';
+}
 
 const FLASH_ACCENTS = ['#34d399', '#fde047', '#60a5fa', '#f472b6', '#fb923c'];
 
@@ -30,8 +38,8 @@ const WELCOME_SEEN_KEY = 'toffeetowns-welcome-seen-v1';
 const FIRST_TIME_DECREE = [
   'We’ve been expecting you... Word of your arrival reached us before the morning tram did.',
   'Our border squirrels spotted you carrying a suitcase of big dreams (and hopefully, cookies!).',
-  'Welcome to Toffee Towns, our cozy analog world where you can join the fun and write your own story.',
-  'Here, laughter drifts through the markets on the scent of warm cocoa. Warm electric harbour bulbs glow at dusk, guiding you toward cozy stories, while friendly townsfolk wait with open arms.',
+  'Welcome to the Commonwealth of ChocoBrook — a realistic early-modern civilisation powered by master craftsmanship and clean energy, not primitive medieval fantasy.',
+  'Here, laughter drifts through the markets on the scent of warm cocoa. Hydro-electric trams chime along brass-capped timber rails, canvas-and-timber mail planes soar on clear seed-spirit, and warm electric harbour bulbs guide you home at dusk.',
   'Ready to jump in? Step into Caramel Cove or Cocoa Canyon, tune into Town Airwaves, and discover a living town packed with cheeky mysteries!',
   'Don’t get too comfy in that hammock! There’s plenty of neighbourhood drama to solve between the Bosses and the Rebels—all about space, sunlight, and footsteps.',
   'Get ready to meet unforgettable characters like Pipkin, Bella, Milo, Tiya, and the whole town starcast you’ll adore!',
@@ -41,8 +49,8 @@ const FIRST_TIME_DECREE = [
 ];
 
 const DISCOVERIES = [
-  'If you whistle a cheerful tune near Peppermint Peaks, the snowy ridge echoes back a three-part harmony.',
-  'The cobblestones of Éclair Square are polished smooth as butterscotch—making every morning carriage click a happy rhythm!',
+  'If you stand near Banoffee Valley’s Great Windmill at sunrise, the turning sails hum a soft lullaby over the orchard terraces.',
+  'The arched stone bridges of Caramel Cove reflect golden lantern light across calm turquoise canals—turning every evening stroll into a postcard!',
   'At Caramel Cove Harbour, electric signal beacons blink twice to greet every early canal barge rolling past Lock Two.',
   'Deep inside Cocoa Canyon’s terraced orchards, roasting vents blow warm chocolate-scented wisps across the morning breeze.',
 ];
@@ -126,6 +134,8 @@ export default function WelcomeGate() {
     const faction = getDailyFactionBriefFromEngine(now);
     const recent = getLastFourDaysEvents(now);
 
+    const wonder = LITTLE_WONDERS[now.getDate() % LITTLE_WONDERS.length];
+
     const candidates = [
       {
         id: anecdote.id,
@@ -155,26 +165,40 @@ export default function WelcomeGate() {
         title: ev.title,
         text: ev.summary,
       })),
+      ...(wonder
+        ? [{
+            id: wonder.id,
+            townName: wonder.townName,
+            tag: `Little Wonder · ${wonder.kind}`,
+            title: wonder.title,
+            text: wonder.blurb,
+          }]
+        : []),
     ];
 
     const picked = [];
     const usedIds = new Set();
+    const usedTitles = new Set();
     const usedTowns = new Set();
 
-    // First pass: prefer 5 distinct towns for a lively Commonwealth-wide refresh
+    // First pass: prefer 5 distinct titles & distinct towns/categories
     for (const item of candidates) {
       if (picked.length >= 5) break;
       const townKey = String(item.townName || '').toLowerCase();
-      if (usedIds.has(item.id) || usedTowns.has(townKey)) continue;
+      const titleKey = String(item.title || '').trim().toLowerCase();
+      if (usedIds.has(item.id) || usedTitles.has(titleKey) || usedTowns.has(townKey)) continue;
       usedIds.add(item.id);
+      usedTitles.add(titleKey);
       usedTowns.add(townKey);
       picked.push(item);
     }
-    // Safety fill if fewer than 5 unique towns were available
+    // Safety fill: still strictly deduplicate by title so updates NEVER repeat!
     for (const item of candidates) {
       if (picked.length >= 5) break;
-      if (usedIds.has(item.id)) continue;
+      const titleKey = String(item.title || '').trim().toLowerCase();
+      if (usedIds.has(item.id) || usedTitles.has(titleKey)) continue;
       usedIds.add(item.id);
+      usedTitles.add(titleKey);
       picked.push(item);
     }
 
@@ -274,7 +298,7 @@ export default function WelcomeGate() {
           <div className="tf-wl-split">
             {/* LEFT SIDE: Exact TOFFEETOWNS_FUN Brand Narrative */}
             <section className="tf-wl-left">
-              <div className="tf-wl-eyebrow">The Commonwealth of ChocoBrook</div>
+              <div className="tf-wl-eyebrow">NOT MEDIEVAL, NOT VICTORIAN, NOT 1900s. IT’S CONFECTION YEAR 801, CHOCOLATE ERA.</div>
               <h1 className="tf-wl-h1">
                 <span className="tf-em">Welcome to</span>
                 <span className="tf-yl">Toffee Towns</span>
@@ -282,9 +306,10 @@ export default function WelcomeGate() {
 
               <div className="tf-wl-narrative">
                 <p>
-                  Step into a <b className="tf-cy">brand-new, charming storybook world</b> where
-                  cobblestone lanes meet shimmering canals, clean electric trams chime gently in the
-                  morning mist, and every sunrise brings a fresh story off the harbour wire.
+                  Step into a <b className="tf-cy">realistic early-modern civilisation</b> built on{' '}
+                  <b>master craftsmanship and clean energy</b> — not primitive medieval fantasy.
+                  Here, timber-and-brass hydro trams chime beside shimmering canals, analog radios
+                  hum across sandstone ridges, and canvas mail planes soar on pure seed-spirit.
                 </p>
                 <p>
                   Here, <b className="tf-pk">ducks wear explorer hats</b>, neighbours debate warmly
@@ -296,7 +321,7 @@ export default function WelcomeGate() {
                   Thoughtfully crafted as a <b style={{ color: '#34d399' }}>safe, ad-free haven</b>{' '}
                   for children, teens, and families alike—zero pop-up ads, zero harsh words, and
                   zero scary surprises. Just <b style={{ color: '#fde047' }}>warm laughs, gentle
-                  mysteries, and joyful reading</b> every time you visit!
+                    mysteries, and joyful reading</b> every time you visit!
                 </p>
               </div>
 
@@ -422,18 +447,35 @@ export default function WelcomeGate() {
                     </div>
                   </div>
 
-                  <button
-                    type="button"
-                    className="tf-wl-btn is-green"
-                    disabled={busy}
-                    onClick={(e) => {
-                      const { valEmail, valPassword } = readLoginFields();
-                      if (valEmail && valPassword) handleLogin(e);
-                      else { setErrorMsg(''); setInfoMsg(''); setStep('register'); }
-                    }}
-                  >
-                    {busy ? 'Signing in...' : 'Register / Login'}
-                  </button>
+                  <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 10 }}>
+                    <button
+                      type="submit"
+                      className="tf-wl-btn is-green"
+                      disabled={busy}
+                      style={{ margin: 0 }}
+                    >
+                      {busy ? 'Signing in...' : '🔑 Login'}
+                    </button>
+                    <button
+                      type="button"
+                      className="tf-wl-btn"
+                      disabled={busy}
+                      style={{
+                        margin: 0,
+                        background: 'linear-gradient(135deg, #facc15 0%, #f59e0b 100%)',
+                        color: '#1e1b18',
+                        border: '1.5px solid #fef08a',
+                        boxShadow: '0 8px 20px rgba(245, 158, 11, 0.28)',
+                      }}
+                      onClick={() => {
+                        setErrorMsg('');
+                        setInfoMsg('');
+                        setStep('register');
+                      }}
+                    >
+                      ✨ Register
+                    </button>
+                  </div>
                   <Link
                     href="/"
                     className="tf-wl-btn is-blue"
@@ -441,7 +483,7 @@ export default function WelcomeGate() {
                       try { window.localStorage.setItem('toffeetowns-enter-seen-v1', '1'); } catch { /* ignore */ }
                     }}
                   >
-                    Maybe Later · Free Roam →
+                    🧭 Free Roam →
                   </Link>
                   <p className="tf-wl-guest-note">
                     Guests roam free anytime — <b>register free</b> to claim welcome Cocoa Coins &amp; save progress.
@@ -453,127 +495,247 @@ export default function WelcomeGate() {
         )}
 
         {step === 'register' && (
-          <div className="tf-wl-reg">
-            <div className="tf-wl-reg-head">
-              <div>
-                <div className="tf-wl-eyebrow">New Traveller Registration</div>
-                <h2 className="tf-wl-h2" style={{ textAlign: 'left', marginTop: 6 }}>
-                  CREATE YOUR <span className="tf-yl">PASSPORT</span>
-                </h2>
+          <div
+            className="tf-wl-reg"
+            style={{
+              display: 'flex',
+              flexDirection: 'column',
+              gap: 14,
+              height: '100%',
+              minHeight: 0,
+              boxSizing: 'border-box',
+              overflow: 'hidden',
+            }}
+          >
+            {/* Header: Eyebrow + Back to Login pinned top-right, Single-Line Heading, Full-Width Desc */}
+            <div
+              style={{
+                flexShrink: 0,
+                paddingBottom: 12,
+                borderBottom: '1px solid rgba(250, 204, 21, 0.22)',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 5,
+              }}
+            >
+              <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 16 }}>
+                <div className="tf-wl-eyebrow" style={{ margin: 0 }}>
+                  NOT MEDIEVAL, NOT VICTORIAN, NOT 1900s. IT’S CONFECTION YEAR 801, CHOCOLATE ERA.
+                </div>
+                <button
+                  type="button"
+                  className="tf-wl-btn is-blue"
+                  style={{ width: 'auto', height: 38, padding: '0 20px', flexShrink: 0, fontSize: 13 }}
+                  onClick={() => {
+                    setErrorMsg('');
+                    setStep('login');
+                  }}
+                >
+                  ← Back to Login
+                </button>
               </div>
-              <button
-                type="button"
-                className="tf-wl-btn is-blue"
-                style={{ width: 'auto', padding: '0 22px' }}
-                onClick={() => {
-                  setErrorMsg('');
-                  setStep('login');
+              <h2
+                className="tf-wl-h2"
+                style={{
+                  textAlign: 'left',
+                  margin: 0,
+                  display: 'inline-flex',
+                  flexDirection: 'row',
+                  alignItems: 'baseline',
+                  gap: 10,
+                  whiteSpace: 'nowrap',
+                  lineHeight: 1.05,
                 }}
               >
-                ← Back to Login
-              </button>
+                <span style={{ display: 'inline' }}>CREATE NEW</span>
+                <span className="tf-yl" style={{ display: 'inline' }}>PASSPORT</span>
+              </h2>
+              <p style={{ margin: '2px 0 0', width: '100%', fontSize: 13.5, lineHeight: 1.45, color: '#cbd5e1' }}>
+                Welcome to ToffeeTowns — a sunlit world of warm cocoa, clever neighbours, and cheerful chaos. Settle into your cottage, wander the lanes, read daily stories, earn badges, and overtake the Town Leaders.
+              </p>
             </div>
 
-            {errorMsg && <div className="tf-wl-err" role="alert">{errorMsg}</div>}
+            {errorMsg && <div className="tf-wl-err" role="alert" style={{ flexShrink: 0 }}>{errorMsg}</div>}
 
-            <form onSubmit={handleRegister} className="tf-wl-reg-grid">
-              <div className="tf-wl-field">
-                <label htmlFor="tf-reg-name">Hero / Traveller Name</label>
-                <input
-                  id="tf-reg-name"
-                  type="text"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Captain Giggles"
-                  required
-                />
-              </div>
-              <div className="tf-wl-field">
-                <label htmlFor="tf-reg-email">Email Address</label>
-                <input
-                  id="tf-reg-email"
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="you@example.com"
-                  required
-                />
-              </div>
-              <div className="tf-wl-field">
-                <label htmlFor="tf-reg-pw">Password (min 6 chars)</label>
-                <div style={{ position: 'relative' }}>
-                  <input
-                    id="tf-reg-pw"
-                    type={showPw ? 'text' : 'password'}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="Create a password"
-                    style={{ width: '100%', paddingRight: 42 }}
-                    required
-                  />
-                  <button
-                    type="button"
-                    aria-label={showPw ? 'Hide password' : 'Show password'}
-                    onClick={() => setShowPw((v) => !v)}
+            <div
+              style={{
+                flex: 1,
+                minHeight: 0,
+                display: 'grid',
+                gridTemplateColumns: 'minmax(0, 1.08fr) minmax(0, 0.92fr)',
+                gap: 20,
+                alignItems: 'stretch',
+                paddingBottom: 6,
+              }}
+            >
+              {/* LEFT PANE: Bounded 3:2 Welcome Poster Frame (ZERO text on image!) */}
+              <div
+                style={{
+                  minHeight: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  gap: 10,
+                  padding: 12,
+                  borderRadius: 20,
+                  background: 'rgba(7, 14, 29, 0.72)',
+                  border: '1.5px solid rgba(250, 204, 21, 0.48)',
+                  boxShadow: '0 14px 34px rgba(0, 0, 0, 0.45)',
+                  overflow: 'hidden',
+                }}
+              >
+                <div
+                  style={{
+                    flex: 1,
+                    minHeight: 0,
+                    borderRadius: 14,
+                    overflow: 'hidden',
+                    border: '1.5px solid rgba(250, 204, 21, 0.45)',
+                    background: 'linear-gradient(135deg, #102446 0%, #0b172e 100%)',
+                  }}
+                >
+                  <img
+                    src="/images/brand/toffeetowns-registerpage.webp"
+                    alt="ToffeeTowns characters welcoming you"
                     style={{
-                      position: 'absolute',
-                      right: 8,
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      background: 'none',
-                      border: 'none',
-                      color: showPw ? '#fde047' : '#93c5fd',
-                      cursor: 'pointer',
-                      padding: 4,
-                      display: 'inline-flex',
-                      alignItems: 'center',
+                      width: '100%',
+                      height: '100%',
+                      objectFit: 'cover',
+                      objectPosition: 'center top',
+                      display: 'block',
                     }}
-                  >
-                    {showPw ? (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
-                        <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
-                        <line x1="1" y1="1" x2="23" y2="23" />
-                      </svg>
-                    ) : (
-                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
-                        <circle cx="12" cy="12" r="3" />
-                      </svg>
-                    )}
-                  </button>
+                  />
+                </div>
+
+                <div style={{ flexShrink: 0, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 8 }}>
+                  {[
+                    { icon: '🛡️', label: 'Safe & Ad-Free' },
+                    { icon: '🚫', label: 'Zero Pop-Ups' },
+                    { icon: '✨', label: 'ToffeeTowns World' },
+                  ].map((pill) => (
+                    <div
+                      key={pill.label}
+                      style={{
+                        padding: '7px 8px',
+                        borderRadius: 10,
+                        textAlign: 'center',
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: '#fde68a',
+                        background: 'rgba(13, 25, 48, 0.9)',
+                        border: '1px solid rgba(250, 204, 21, 0.28)',
+                      }}
+                    >
+                      {pill.icon} {pill.label}
+                    </div>
+                  ))}
                 </div>
               </div>
-              <div className="tf-wl-field">
-                <label htmlFor="tf-reg-town">Starter Town</label>
-                <select id="tf-reg-town" value={starterTown} onChange={(e) => setStarterTown(e.target.value)}>
-                  <option value="caramel-cove">Caramel Cove (Canals &amp; Harbour)</option>
-                  <option value="cocoa-canyon">Cocoa Canyon (Orchards &amp; Steam Rail)</option>
-                  <option value="eclair-square">Éclair Square (The Capital)</option>
-                  <option value="banoffee-valley">Banoffee Valley (Highland Airfield)</option>
-                </select>
-              </div>
-              <div className="tf-wl-field">
-                <label htmlFor="tf-reg-group">Who Is Reading?</label>
-                <select id="tf-reg-group" value={readerGroup} onChange={(e) => setReaderGroup(e.target.value)}>
-                  <option value="family">Family Reading Together</option>
-                  <option value="kid">Young Explorer</option>
-                  <option value="teen">Teen Reader</option>
-                  <option value="adult">Story Lover / Adult</option>
-                </select>
-              </div>
-              <div className="tf-wl-safe-inline">
-                <span>🛡️</span>
-                <p>Safe, ad-free, and private — your Passport welcomes you across Toffee Towns!</p>
-              </div>
 
-              <div className="tf-wl-reg-actions">
-                <button type="submit" className="tf-wl-btn is-green" style={{ width: 'auto', padding: '0 28px' }} disabled={busy}>
-                  {busy ? 'Creating Passport...' : 'Register & Open Welcome Letter →'}
+              {/* RIGHT PANE: Bounded Registration Form (visible border on all 4 sides!) */}
+              <form
+                onSubmit={handleRegister}
+                style={{
+                  minHeight: 0,
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: 10,
+                  padding: '18px 20px',
+                  borderRadius: 20,
+                  background: 'rgba(7, 14, 29, 0.72)',
+                  border: '1.5px solid rgba(250, 204, 21, 0.48)',
+                  boxShadow: '0 14px 34px rgba(0, 0, 0, 0.45)',
+                  overflowY: 'auto',
+                }}
+              >
+                <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
+                  <div className="tf-wl-field">
+                    <label htmlFor="tf-reg-name">Hero / Traveller Name</label>
+                    <input
+                      id="tf-reg-name"
+                      type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Captain Giggles"
+                      required
+                    />
+                  </div>
+
+                  <div className="tf-wl-field">
+                    <label htmlFor="tf-reg-email">Email Address</label>
+                    <input
+                      id="tf-reg-email"
+                      type="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      required
+                    />
+                  </div>
+
+                  <div className="tf-wl-field">
+                    <label htmlFor="tf-reg-pw">Password (min 6 chars)</label>
+                    <div style={{ position: 'relative' }}>
+                      <input
+                        id="tf-reg-pw"
+                        type={showPw ? 'text' : 'password'}
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                        placeholder="Create a password"
+                        style={{ width: '100%', paddingRight: 42 }}
+                        required
+                      />
+                      <button
+                        type="button"
+                        aria-label={showPw ? 'Hide password' : 'Show password'}
+                        onClick={() => setShowPw((v) => !v)}
+                        style={{
+                          position: 'absolute',
+                          right: 8,
+                          top: '50%',
+                          transform: 'translateY(-50%)',
+                          background: 'none',
+                          border: 'none',
+                          color: showPw ? '#fde047' : '#93c5fd',
+                          cursor: 'pointer',
+                          padding: 4,
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                        }}
+                      >
+                        {showPw ? (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94" />
+                            <path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" />
+                            <line x1="1" y1="1" x2="23" y2="23" />
+                          </svg>
+                        ) : (
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                            <circle cx="12" cy="12" r="3" />
+                          </svg>
+                        )}
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className="tf-wl-field">
+                    <label htmlFor="tf-reg-group">Who Is Reading?</label>
+                    <select id="tf-reg-group" value={readerGroup} onChange={(e) => setReaderGroup(e.target.value)}>
+                      <option value="family">Family Reading Together</option>
+                      <option value="kid">Young Explorer (6–10)</option>
+                      <option value="teen">Tween / Teen Reader (11–16)</option>
+                      <option value="adult">Parent / Adult Story Lover</option>
+                      <option value="educator">Teacher / Storyteller</option>
+                    </select>
+                  </div>
+                </div>
+
+                <button type="submit" className="tf-wl-btn is-green" style={{ flexShrink: 0, marginTop: 4 }} disabled={busy}>
+                  {busy ? 'Creating Passport...' : '✨ Claim My Passport →'}
                 </button>
-                <Link href="/" className="tf-wl-maybe-link">Maybe Later →</Link>
-              </div>
-            </form>
+              </form>
+            </div>
           </div>
         )}
 
@@ -582,7 +744,7 @@ export default function WelcomeGate() {
             <header className="tf-wl-letter-head">
               <div>
                 <div className="tf-wl-eyebrow">
-                  {isReturning ? 'Daily Morning Dispatch · Returning Traveller' : 'Toffee Towns Cocoa Entry'}
+                  {isReturning ? `${getDispatchEditionTitle(now)} · Returning Traveller` : 'Toffee Towns Cocoa Entry'}
                 </div>
                 <h2
                   className="tf-wl-h1"

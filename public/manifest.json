@@ -1,0 +1,19 @@
+{
+  "name": "ToffeeTowns Pocket",
+  "short_name": "ToffeeTowns",
+  "description": "Little towns, big laughs — the mobile glass storybook edition of ToffeeTowns.",
+  "start_url": "/pocket",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#050a14",
+  "theme_color": "#050a14",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
+

@@ -1,6 +1,12 @@
+'use client';
+
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 
 export default function Footer() {
+  const pathname = usePathname();
+  if (pathname === '/pocket' || pathname === '/welcome') return null;
+
   return (
     <footer className="tt-grand-footer">
       {/* Subtle Black & White Left Backdrop: Sheriff's Office */}
@@ -38,7 +44,7 @@ export default function Footer() {
             <Link href="/town-faction" className="is-c4">Faction</Link>
             <Link href="/town-playhouse" className="is-c1">Airwaves</Link>
             <Link href="/town-puzzles" className="is-c2">Twist</Link>
-            <Link href="/town-newspaper" className="is-c3">Newspaper</Link>
+            <Link href="/town-newspaper" className="is-c3">The Chocolate Daily</Link>
             <Link href="/town-treasury" className="is-c4">Treasury</Link>
             <Link href="/terms" className="is-c1">Terms</Link>
             <Link href="/privacy" className="is-c2">Privacy</Link>

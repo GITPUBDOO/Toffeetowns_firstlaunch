@@ -6,6 +6,7 @@
    ============================================================ */
 import Link from 'next/link';
 import TownPlayhousePortal from '@/components/home/townplayhouse_portal';
+import StorybookVine from '@/components/common/storybook_vine';
 
 export default function TownPlayhouseTicketBooth({
   open,
@@ -18,7 +19,17 @@ export default function TownPlayhouseTicketBooth({
 
   return (
     <TownPlayhousePortal>
-      <div className="tt-ph-modal-backdrop" onClick={onClose}>
+      <div
+        className="tt-ph-modal-backdrop"
+        data-stage="navy-blossom-stage"
+        onClick={onClose}
+      >
+        <div className="tt-nbs-edge is-left" aria-hidden="true">
+          <StorybookVine fit="xMidYMid slice" variant="tulip" />
+        </div>
+        <div className="tt-nbs-edge is-right" aria-hidden="true">
+          <StorybookVine fit="xMidYMid slice" variant="tulip" />
+        </div>
         <div
           className="tt-pay-booth"
           role="dialog"

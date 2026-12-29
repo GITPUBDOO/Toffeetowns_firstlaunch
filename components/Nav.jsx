@@ -11,14 +11,15 @@ import { useUserStore } from '@/store/useUserStore';
 const SECTION_MENU = [
   { href: '/town-anecdotes', label: 'Town Anecdotes', meta: 'Daily market gossip and minor incidents' },
   { href: '/town-bytes', label: 'Town Duos', meta: 'Hero duo spotlights & backpack game' },
-  { href: '/town-faction', label: 'Town Faction', meta: 'Bosses vs Rebels drama & treaty vote' },
+  { href: '/town-faction', label: 'Town Sparks', meta: 'Bosses vs Rebels faction clashes & treaty vote' },
   { href: '/town-playhouse?townId=caramel-cove', label: 'Town Airwaves', meta: 'Episodic stories across five files' },
-  { href: '/town-puzzles', label: 'Town Twist', meta: 'Branching three-stage scenario mysteries' },
+  { href: '/town-puzzles', label: 'Town Mysteries', meta: 'Branching three-stage scenario mysteries' },
+  { href: '/leaders', label: 'Town Leaders', meta: 'Beat the Hero Duos & Townsfolk with LP' },
   { href: '/town-treasury', label: 'Town Treasury', meta: 'Cocoa Coin bank, packs & brass ledger' },
 ];
 
 const PROFILE_MENU = [
-  { href: '/profile', label: 'My Passport', meta: 'Profile, stamps, saved shelf & ledger' },
+  { href: '/profile', label: 'My Cottage', meta: 'Rooms, welcomes, library, badges & ledger' },
   { href: '/town-treasury', label: 'Coin Bank', meta: 'Cocoa Coins balance & packs' },
   { href: '/welcome', label: 'Welcome Letter', meta: 'Traveller greeting & daily dispatch' },
 ];
@@ -112,7 +113,7 @@ export default function Nav() {
     }
   };
 
-  if (pathname === '/welcome') return null;
+  if (pathname === '/welcome' || pathname === '/pocket') return null;
 
   return (
     <header className={`tt-clean-nav${scrolled ? ' scrolled' : ''}`}>
@@ -158,7 +159,7 @@ export default function Nav() {
               setProfileOpen(false);
             }}
           >
-            Sections <span className={`tt-cn-caret${dropOpen ? ' is-open' : ''}`} aria-hidden="true">▾</span>
+            Town Files <span className={`tt-cn-caret${dropOpen ? ' is-open' : ''}`} aria-hidden="true">▾</span>
           </button>
 
           {dropOpen && (
@@ -183,7 +184,7 @@ export default function Nav() {
           href="/town-newspaper"
           className={`tt-cn-link${pathname === '/town-newspaper' ? ' is-active' : ''}`}
         >
-          Newspaper
+          The Chocolate Daily
         </Link>
       </nav>
 
@@ -224,7 +225,7 @@ export default function Nav() {
               alt=""
               draggable={false}
             />
-            <span>{isRegistered && userName ? userName.split(' ')[0] : 'Passport'}</span>
+            <span>{isRegistered && userName ? userName.split(' ')[0] : 'My Cottage'}</span>
             <span className={`tt-cn-caret${profileOpen ? ' is-open' : ''}`} aria-hidden="true">▾</span>
           </button>
 
@@ -255,17 +256,43 @@ export default function Nav() {
               ))}
               {(process.env.NODE_ENV === 'development' ||
                 (userName && userName.toLowerCase().startsWith('yogesh'))) && (
-                <Link
-                  href="/devs-desk"
-                  role="menuitem"
-                  className="tt-cn-menu-item"
-                  style={{ borderTop: '1px dashed rgba(217, 119, 6, 0.35)', background: '#fffbeb' }}
-                  onClick={() => setProfileOpen(false)}
-                >
-                  <strong style={{ color: '#b45309' }}>🛠️ Dev’s Desk</strong>
-                  <small>Quality ratings, toggles &amp; notes</small>
-                </Link>
-              )}
+                  <Link
+                    href="/devs-desk"
+                    role="menuitem"
+                    className="tt-cn-menu-item"
+                    style={{ borderTop: '1px dashed rgba(217, 119, 6, 0.35)', background: '#fffbeb' }}
+                    onClick={() => setProfileOpen(false)}
+                  >
+                    <strong style={{ color: '#b45309' }}>🛠️ Dev’s Desk</strong>
+                    <small>Quality ratings, toggles &amp; notes</small>
+                  </Link>
+                )}
+              {(process.env.NODE_ENV === 'development' ||
+                (userName && userName.toLowerCase().startsWith('yogesh'))) && (
+                  <Link
+                    href="/chocolate-world"
+                    role="menuitem"
+                    className="tt-cn-menu-item"
+                    style={{ borderTop: '1px dashed rgba(37, 99, 235, 0.35)', background: '#eff6ff' }}
+                    onClick={() => setProfileOpen(false)}
+                  >
+                    <strong style={{ color: '#1d4ed8' }}>🌍 Chocolate World</strong>
+                    <small>Private 10-town live engine &amp; prices</small>
+                  </Link>
+                )}
+              {(process.env.NODE_ENV === 'development' ||
+                (userName && userName.toLowerCase().startsWith('yogesh'))) && (
+                  <Link
+                    href="/pocket"
+                    role="menuitem"
+                    className="tt-cn-menu-item"
+                    style={{ borderTop: '1px dashed rgba(13, 148, 136, 0.35)', background: '#f0fdfa' }}
+                    onClick={() => setProfileOpen(false)}
+                  >
+                    <strong style={{ color: '#0f766e' }}>📱 Pocket Mobile View</strong>
+                    <small>Dark-glass PWA preview (/pocket)</small>
+                  </Link>
+                )}
               {isRegistered && (
                 <button
                   type="button"
