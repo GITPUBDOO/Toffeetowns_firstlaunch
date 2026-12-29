@@ -1,0 +1,1135 @@
+/* ============================================================
+   TOFFEETOWNS · app/toffeetowns-motion.css
+   Enforces:
+   1. Strict 3:2 image framing across GreenlightWorld & cards
+      (no giant full-width banners, balanced text + image)
+   2. Luckiest Guy for headings, Josefin Sans 16px for body text
+   3. Rotating signature palette colors in titles & accents
+      - Chocolate: red, orange, yellow, blue
+      - Greenlight: emerald, pink, beige/gold, crisp white
+   4. Next-level playful micro-interactions (motionsites.ai style):
+      springy lift, glossy light sweep, gentle ambient drift,
+      shimmering progress bars, floating badges — reduced-motion safe.
+   ============================================================ */
+
+/* ---------- 1. GLOBAL TYPOGRAPHY STANDARD ---------- */
+.tt-home h1,
+.tt-home h2,
+.tt-home h3,
+.tt-home h4,
+.gl-world h1,
+.gl-world h2,
+.gl-world h3,
+.gl-world h4,
+.gw-title {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.015em;
+  line-height: 1.08;
+}
+
+.tt-home p,
+.gl-world p,
+.gw-body {
+  font-family: 'Josefin Sans', var(--sans), sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.62;
+}
+
+/* ---------- 2. THEME COLOR ROTATION TOKENS ---------- */
+body[data-tt-theme="chocolate"] {
+  --tt-rot-1: #e6534a; /* coral red */
+  --tt-rot-2: #e9823b; /* warm orange */
+  --tt-rot-3: #e0a81e; /* honey yellow (readable on cream) */
+  --tt-rot-4: #4d76c8; /* storybook blue */
+  --gw-surface: #fffdf7;
+  --gw-surface-2: #fff2de;
+  --gw-border: rgba(80, 50, 41, 0.14);
+  --gw-ink: #3a2118;
+  --gw-muted: #5d4337;
+}
+body[data-tt-theme="greenlight"] {
+  --tt-rot-1: #46d68c; /* signal emerald */
+  --tt-rot-2: #f18db2; /* blossom pink */
+  --tt-rot-3: #e9cf96; /* lantern beige/gold */
+  --tt-rot-4: #f7f4ec; /* crisp cream white */
+  --gw-surface: rgba(14, 34, 26, 0.92);
+  --gw-surface-2: rgba(19, 44, 34, 0.88);
+  --gw-border: rgba(233, 207, 150, 0.18);
+  --gw-ink: #f7f4ec;
+  --gw-muted: rgba(240, 234, 217, 0.82);
+}
+
+/* Rotating accent colors on titles & emphasized words */
+.gw-rot-1 { color: var(--tt-rot-1) !important; }
+.gw-rot-2 { color: var(--tt-rot-2) !important; }
+.gw-rot-3 { color: var(--tt-rot-3) !important; }
+.gw-rot-4 { color: var(--tt-rot-4) !important; }
+
+/* Chocolate theme headline rotation across existing sections */
+body[data-tt-theme="chocolate"] .tt-hero h1 em { color: var(--tt-rot-1) !important; }
+body[data-tt-theme="chocolate"] .tt-towns .tt-section-heading h2 em { color: var(--tt-rot-4) !important; }
+body[data-tt-theme="chocolate"] .tt-stories .tt-story-library-title em { color: var(--tt-rot-2) !important; }
+body[data-tt-theme="chocolate"] .tt-places .tt-section-heading h2 em { color: var(--tt-rot-3) !important; }
+body[data-tt-theme="chocolate"] .cc-starcast h2 em { color: var(--tt-rot-1) !important; }
+
+/* ---------- 3. GREENLIGHT WORLD SHELL ---------- */
+.gl-world {
+  position: relative;
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at 10% 8%, rgba(70, 214, 140, 0.12), transparent 30rem),
+    radial-gradient(circle at 90% 24%, rgba(241, 141, 178, 0.1), transparent 32rem),
+    radial-gradient(circle at 50% 62%, rgba(233, 207, 150, 0.08), transparent 34rem),
+    var(--bg-0);
+  color: var(--gw-ink);
+}
+
+.gw-section {
+  position: relative;
+  padding: clamp(56px, 7vw, 88px) clamp(20px, 5vw, 64px);
+}
+.gw-section-alt {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(255, 255, 255, 0.008));
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.gw-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+.gw-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.gw-head-copy {
+  max-width: 680px;
+}
+.gw-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--gw-border);
+  color: var(--tt-rot-3);
+}
+.gw-kicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--tt-rot-1);
+  box-shadow: 0 0 10px var(--tt-rot-1);
+  animation: gwPulseDot 2.2s ease-in-out infinite;
+}
+@keyframes gwPulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.45); opacity: 0.65; }
+}
+.gw-head h2 {
+  margin-top: 12px;
+  font-size: clamp(2rem, 4.2vw, 3.35rem);
+  color: var(--gw-ink);
+}
+.gw-head p {
+  margin-top: 10px;
+  color: var(--gw-muted);
+}
+
+/* ---------- 4. STRICT 3:2 MEDIA FRAME ---------- */
+.gw-media-32 {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0d2119;
+  flex-shrink: 0;
+}
+.gw-media-32 img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gw-card:hover .gw-media-32 img {
+  transform: scale(1.07);
+}
+/* Portrait-friendly crop for human/character faces inside 3:2 frames */
+.gw-media-32.is-portrait img {
+  object-position: center 22%;
+}
+
+/* Glossy diagonal light sweep (motionsites.ai sheen) */
+.gw-sheen {
+  position: relative;
+  overflow: hidden;
+}
+.gw-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 28%,
+    rgba(255, 255, 255, 0.08) 44%,
+    rgba(255, 255, 255, 0.24) 50%,
+    rgba(255, 255, 255, 0.08) 56%,
+    transparent 72%
+  );
+  transform: translateX(-130%);
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.gw-card:hover .gw-sheen::after,
+.gw-sheen:hover::after {
+  transform: translateX(130%);
+}
+
+/* ---------- 5. BASE MOTION CARD ---------- */
+.gw-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border-radius: 20px;
+  background: var(--gw-surface);
+  border: 1px solid var(--gw-border);
+  color: var(--gw-ink);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.26);
+  transition:
+    transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.3s ease,
+    box-shadow 0.38s ease;
+  text-decoration: none;
+}
+.gw-card:hover {
+  transform: translateY(-7px) scale(1.012);
+  border-color: var(--gw-accent, var(--tt-rot-1));
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.38),
+    0 0 0 1px var(--gw-accent, var(--tt-rot-1)),
+    0 0 28px color-mix(in srgb, var(--gw-accent, #46d68c) 26%, transparent);
+}
+.gw-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 3;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(8, 22, 16, 0.86);
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--gw-accent, var(--tt-rot-3));
+  color: var(--gw-accent, var(--tt-rot-3));
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.gw-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 6px 4px;
+  flex: 1;
+}
+.gw-card-body h3 {
+  font-size: clamp(1.2rem, 1.8vw, 1.45rem);
+  color: var(--gw-accent, var(--gw-ink));
+}
+.gw-card-body p {
+  color: var(--gw-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.gw-card-foot {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  color: var(--gw-muted);
+}
+.gw-card-foot strong {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--gw-accent, var(--tt-rot-1));
+  font-weight: 700;
+}
+
+/* ---------- 6. COMPACT 3:2 HERO BANNER ---------- */
+.gw-hero {
+  position: relative;
+  padding: clamp(110px, 12vw, 138px) clamp(20px, 5vw, 64px) clamp(44px, 6vw, 68px);
+  overflow: hidden;
+}
+.gw-hero-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.36;
+  pointer-events: none;
+  animation: gwOrbFloat 11s ease-in-out infinite alternate;
+}
+.gw-hero-orb.one {
+  width: 340px; height: 340px; top: 4%; left: -6%;
+  background: var(--tt-rot-1);
+}
+.gw-hero-orb.two {
+  width: 300px; height: 300px; bottom: 0; right: -4%;
+  background: var(--tt-rot-2);
+  animation-delay: -4s;
+}
+@keyframes gwOrbFloat {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(28px, -22px) scale(1.08); }
+}
+.gw-hero-grid {
+  position: relative;
+  z-index: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 64px);
+}
+.gw-hero-copy h1 {
+  margin-top: 16px;
+  font-size: clamp(2.8rem, 6vw, 5.1rem);
+  line-height: 0.98;
+  color: var(--gw-ink);
+}
+.gw-hero-copy h1 .gw-rot-line {
+  display: inline-block;
+  margin-right: 0.22em;
+}
+.gw-hero-copy p {
+  margin-top: 18px;
+  max-width: 52ch;
+  color: var(--gw-muted);
+}
+.gw-hero-actions {
+  margin-top: 26px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.gw-hero-stage {
+  position: relative;
+  padding: 12px;
+  border-radius: 24px;
+  background: var(--gw-surface);
+  border: 1px solid var(--gw-border);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.42);
+  animation: gwFloatCard 6s ease-in-out infinite;
+}
+@keyframes gwFloatCard {
+  0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+  50% { transform: translateY(-10px) rotate(0.6deg); }
+}
+.gw-hero-thumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+.gw-hero-thumb {
+  flex: 1;
+  min-width: 90px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--gw-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--gw-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.gw-hero-thumb.is-active,
+.gw-hero-thumb:hover {
+  background: var(--tt-rot-1);
+  border-color: var(--tt-rot-1);
+  color: #062118;
+}
+
+/* ---------- 7. GRIDS (ALL STRICT 3:2) ---------- */
+.gw-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.gw-split-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(24px, 4vw, 48px);
+  align-items: center;
+  padding: clamp(20px, 3vw, 32px);
+  border-radius: 26px;
+  background: var(--gw-surface);
+  border: 1px solid var(--gw-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+}
+.gw-split-copy h3 {
+  margin-top: 12px;
+  font-size: clamp(1.7rem, 3.2vw, 2.55rem);
+  color: var(--gw-accent, var(--gw-ink));
+}
+.gw-split-sub {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--tt-rot-3);
+}
+.gw-split-copy p {
+  margin-top: 14px;
+  color: var(--gw-muted);
+}
+.gw-punch {
+  margin-top: 14px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  border-left: 4px solid var(--tt-rot-2);
+  background: rgba(241, 141, 178, 0.1);
+  color: var(--gw-ink);
+}
+.gw-meta-pills {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.gw-meta-pill {
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+.gw-meta-pill small {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gw-muted);
+}
+.gw-meta-pill strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 14px;
+  color: var(--gw-ink);
+}
+
+.gw-incident-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.gw-coming-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.gw-coming-card {
+  animation: gwBob 5.2s ease-in-out infinite;
+}
+.gw-coming-card:nth-child(2n) { animation-delay: -1.6s; }
+.gw-coming-card:nth-child(3n) { animation-delay: -3.1s; }
+@keyframes gwBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+.gw-coming-card:hover {
+  animation-play-state: paused;
+  transform: translateY(-10px) scale(1.015);
+}
+.gw-coming-icon {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 19px;
+  background: rgba(8, 22, 16, 0.85);
+  border: 1px solid var(--gw-accent, var(--tt-rot-3));
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+.gw-progress-track {
+  width: 100%;
+  height: 7px;
+  margin-top: 8px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.1);
+}
+.gw-progress-fill {
+  position: relative;
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  overflow: hidden;
+}
+.gw-progress-fill::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  animation: gwGleam 2.4s ease-in-out infinite;
+}
+@keyframes gwGleam {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(100%); }
+}
+
+.gw-starcast-grid {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 6px 4px 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+}
+.gw-starcast-item {
+  flex: 0 0 310px;
+  scroll-snap-align: start;
+  cursor: pointer;
+}
+
+.gw-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 28px;
+}
+.gw-stat {
+  padding: 18px;
+  border-radius: 18px;
+  text-align: center;
+  background: var(--gw-surface);
+  border: 1px solid var(--gw-border);
+}
+.gw-stat b {
+  display: block;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 2.2rem;
+  font-weight: 400;
+}
+.gw-stat span {
+  display: block;
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--gw-muted);
+}
+
+@media (max-width: 1060px) {
+  .gw-hero-grid,
+  .gw-split-card {
+    grid-template-columns: 1fr;
+  }
+  .gw-dashboard-grid,
+  .gw-incident-grid,
+  .gw-coming-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .gw-dashboard-grid,
+  .gw-incident-grid,
+  .gw-coming-grid,
+  .gw-stats-row,
+  .gw-meta-pills {
+    grid-template-columns: 1fr;
+  }
+  .gw-starcast-item {
+    flex: 0 0 82vw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gw-hero-orb,
+  .gw-hero-stage,
+  .gw-coming-card,
+  .gw-kicker i,
+  .gw-progress-fill::after {
+    animation: none !important;
+  }
+  .gw-sheen::after {
+    display: none;
+  }
+}
+
+
+/* ============================================================
+   GLOBAL GREENLIGHT DIFFERENTIATION (ALL PAGES)
+   Ensures Chocolate (warm sunlit cream storybook) and Greenlight
+   (luminous deep-emerald & blossom-pink night edition) look
+   unmistakably different on EVERY route — not just `/`.
+   ============================================================ */
+
+/* Guarantee cards inside GreenlightWorld are never stuck hidden */
+.gl-world .rv {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+/* Global Greenlight canvas: deep emerald + soft dot grid + lantern glow */
+body[data-tt-theme="greenlight"],
+body[data-tt-theme="greenlight"] .tt-destination,
+body[data-tt-theme="greenlight"] .tt-playhouse-page,
+body[data-tt-theme="greenlight"] .tt-center-page,
+body[data-tt-theme="greenlight"] .tt-newspaper-page,
+body[data-tt-theme="greenlight"] .tt-treasury-page,
+body[data-tt-theme="greenlight"] .gl-editorial-home {
+  background-color: #071b14 !important;
+  background-image:
+    radial-gradient(circle at 12% 10%, rgba(70, 214, 140, 0.16), transparent 32rem),
+    radial-gradient(circle at 88% 18%, rgba(241, 141, 178, 0.14), transparent 30rem),
+    radial-gradient(circle at 50% 80%, rgba(233, 207, 150, 0.08), transparent 36rem),
+    radial-gradient(rgba(70, 214, 140, 0.11) 1px, transparent 1px) !important;
+  background-size: auto, auto, auto, 26px 26px !important;
+  color: #f7f4ec !important;
+}
+
+/* Global Typography on sub-pages too */
+.tt-destination h1,
+.tt-destination h2,
+.tt-destination h3,
+.tt-destination h4,
+.tt-page-hero h1,
+.tt-section h2,
+.tt-section h3 {
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.015em;
+}
+.tt-destination p,
+.tt-page-hero p,
+.tt-section p {
+  font-family: 'Josefin Sans', var(--sans), sans-serif !important;
+  font-size: 16px !important;
+  line-height: 1.62;
+}
+
+/* Distinct Greenlight top nav & footer */
+body[data-tt-theme="greenlight"] .nav,
+body[data-tt-theme="greenlight"] .tt-nav {
+  background: rgba(6, 22, 16, 0.92) !important;
+  border-bottom: 1px solid rgba(70, 214, 140, 0.28) !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.35);
+}
+body[data-tt-theme="greenlight"] .nav .brand span,
+body[data-tt-theme="greenlight"] .tt-nav .brand span {
+  color: #46d68c !important;
+  letter-spacing: 0.04em;
+}
+body[data-tt-theme="greenlight"] .tt-footer {
+  background: linear-gradient(180deg, #061811, #030d09) !important;
+  border-top: 1px solid rgba(70, 214, 140, 0.24) !important;
+}
+
+/* Distinct Chocolate top nav for unmistakable contrast */
+body[data-tt-theme="chocolate"] .nav,
+body[data-tt-theme="chocolate"] .tt-nav {
+  background: rgba(255, 248, 236, 0.94) !important;
+  border-bottom: 2px solid rgba(230, 83, 74, 0.18) !important;
+}
+body[data-tt-theme="chocolate"] .nav .brand span,
+body[data-tt-theme="chocolate"] .tt-nav .brand span {
+  color: #d9483e !important;
+}
+
+/* Rotating Greenlight heading colors on sub-pages */
+body[data-tt-theme="greenlight"] .tt-page-hero h1 em { color: #f18db2 !important; }
+body[data-tt-theme="greenlight"] .tt-story-library-title em { color: #46d68c !important; }
+body[data-tt-theme="greenlight"] .tt-moments-heading h3 em { color: #e9cf96 !important; }
+body[data-tt-theme="greenlight"] .tt-treasury-panel h2 em { color: #f18db2 !important; }
+
+/* Strict 3:2 framing on Town Page heroes in both themes */
+.tt-page-hero-image,
+.tt-story-card-art,
+.tt-moment-card-art {
+  aspect-ratio: 3 / 2 !important;
+}
+
+/* ============================================================
+   70% IMAGE / 30% TEXT STAGE ("What's happening in ChocoBrook?")
+   + Selectable list of all 10 town happenings below.
+   ============================================================ */
+.gw-stage-7030 {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(270px, 3fr);
+  gap: 22px;
+  align-items: stretch;
+  padding: 16px;
+  border-radius: 26px;
+  background: var(--gw-surface);
+  border: 1px solid var(--gw-border);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.34);
+}
+.gw-stage-media {
+  position: relative;
+  border-radius: 18px;
+  overflow: hidden;
+  background: #0a1f16;
+  aspect-ratio: 3 / 2;
+}
+.gw-stage-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: gwStageFade 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes gwStageFade {
+  from { opacity: 0.25; transform: scale(1.03); }
+  to { opacity: 1; transform: scale(1); }
+}
+.gw-stage-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8px 6px;
+  gap: 14px;
+}
+.gw-stage-copy h3 {
+  font-size: clamp(1.45rem, 2.3vw, 2rem);
+  color: var(--tt-rot-1);
+  line-height: 1.08;
+}
+.gw-stage-place {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--tt-rot-3);
+}
+.gw-stage-copy p {
+  color: var(--gw-muted);
+}
+.gw-stage-punch {
+  padding: 11px 14px;
+  border-radius: 12px;
+  border-left: 3px solid var(--tt-rot-2);
+  background: rgba(241, 141, 178, 0.09);
+  color: var(--gw-ink);
+  font-size: 14px;
+  line-height: 1.5;
+}
+.gw-stage-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+.gw-stage-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid var(--gw-border);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--gw-ink);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+.gw-stage-row:hover {
+  transform: translateY(-2px);
+  border-color: var(--gw-row-accent, var(--tt-rot-1));
+  background: rgba(255, 255, 255, 0.06);
+}
+.gw-stage-row.is-active {
+  border-color: var(--gw-row-accent, var(--tt-rot-1));
+  background: rgba(70, 214, 140, 0.12);
+  box-shadow: 0 0 0 1px var(--gw-row-accent, var(--tt-rot-1));
+}
+.gw-stage-row-idx {
+  flex: none;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(8, 22, 16, 0.85);
+  color: var(--gw-row-accent, var(--tt-rot-3));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+.gw-stage-row-copy {
+  min-width: 0;
+  flex: 1;
+}
+.gw-stage-row-copy strong {
+  display: block;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  color: var(--gw-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.gw-stage-row-copy small {
+  display: block;
+  font-size: 12px;
+  color: var(--gw-muted);
+}
+
+/* 5-product shelf grid */
+.gw-product-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.gw-product-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 2px;
+}
+.gw-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 700;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--gw-ink);
+}
+.gw-pill.price {
+  border-color: var(--gw-accent, var(--tt-rot-3));
+  color: var(--gw-accent, var(--tt-rot-3));
+}
+.gw-product-example {
+  font-size: 13px !important;
+  color: rgba(233, 207, 150, 0.85) !important;
+  font-style: italic;
+}
+
+@media (max-width: 980px) {
+  .gw-stage-7030 {
+    grid-template-columns: 1fr;
+  }
+  .gw-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 640px) {
+  .gw-stage-list,
+  .gw-product-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gw-stage-media img { animation: none; }
+}
+
+/* Sequential 5-product explainer cards (alternating left/right) */
+.gw-explainer-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+.gw-explainer-card.is-reversed .gw-media-32 {
+  order: 2;
+}
+.gw-explainer-card.is-reversed .gw-split-copy {
+  order: 1;
+}
+.gw-archive-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.gw-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.gw-anecdote-modal {
+  max-width: 960px;
+  width: min(94vw, 960px);
+}
+@media (max-width: 1060px) {
+  .gw-explainer-card.is-reversed .gw-media-32,
+  .gw-explainer-card.is-reversed .gw-split-copy {
+    order: initial;
+  }
+}
+
+.gw-strike {
+  opacity: 0.6;
+  margin-right: 5px;
+  text-decoration: line-through;
+}
+.gw-pill-offer {
+  border-color: var(--tt-rot-2) !important;
+  background: rgba(241, 141, 178, 0.14) !important;
+  color: var(--tt-rot-2) !important;
+}
+
+/* ============================================================
+   PROTECTED 10s CHARACTER SLIDER + WATERMARK + ANTI-COPY SHIELD
+   ============================================================ */
+.tt-char-slider-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(280px, 0.96fr) minmax(0, 1.04fr);
+  align-items: stretch;
+  border-radius: 24px;
+  overflow: hidden;
+  border: 2px solid var(--gw-border);
+  border-left: 8px solid var(--cs-accent, #e6534a);
+  background: var(--gw-surface);
+  color: var(--gw-ink);
+  box-shadow: 0 24px 54px rgba(0, 0, 0, 0.28);
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+body[data-tt-theme="chocolate"] .tt-char-slider-card {
+  background: #fffdf8;
+  color: #34231d;
+  border-color: rgba(80, 50, 41, 0.16);
+  box-shadow: 0 20px 44px rgba(80, 50, 41, 0.14);
+}
+.tt-char-slider-media {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 380px;
+  background: #f5f2ed;
+  overflow: hidden;
+}
+.tt-char-protected-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  pointer-events: none;
+  -webkit-user-drag: none;
+  user-select: none;
+  animation: gwStageFade 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.tt-anticopy-shield {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: repeating-linear-gradient(
+    -32deg,
+    transparent 0px,
+    transparent 44px,
+    rgba(255, 255, 255, 0.025) 45px
+  );
+  cursor: default;
+}
+.tt-watermark {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(20, 14, 12, 0.42);
+  backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: rgba(255, 255, 255, 0.88);
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+}
+.tt-wm-spark { color: #ffd24d; font-size: 11px; }
+.tt-char-town-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 4;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+}
+.tt-char-slider-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(22px, 3.8vw, 40px);
+}
+.tt-char-slider-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.tt-char-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--cs-accent, #e6534a);
+}
+.tt-char-kicker i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--cs-accent, #e6534a);
+}
+.tt-char-controls {
+  display: inline-flex;
+  gap: 6px;
+}
+.tt-char-controls button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--gw-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: inherit;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 10px;
+  transition: transform 0.2s, border-color 0.2s;
+}
+.tt-char-controls button:hover {
+  transform: scale(1.08);
+  border-color: var(--cs-accent, #e6534a);
+}
+.tt-char-slider-copy h3 {
+  margin-top: 10px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), sans-serif;
+  font-size: clamp(1.9rem, 3.4vw, 2.8rem);
+  font-weight: 400;
+  line-height: 1.05;
+}
+.tt-char-role {
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--cs-accent, #e6534a);
+}
+.tt-char-bio {
+  margin-top: 12px;
+  font-size: 16px;
+  line-height: 1.6;
+  opacity: 0.88;
+}
+.tt-char-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--gw-border);
+}
+.tt-char-stat-item small {
+  display: block;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.tt-char-stat-item strong {
+  display: block;
+  margin-top: 3px;
+  font-size: 14px;
+}
+.tt-char-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+.tt-char-rights {
+  margin-top: 14px !important;
+  font-size: 11px !important;
+  opacity: 0.62;
+  letter-spacing: 0.03em;
+}
+.tt-char-progress {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+.tt-char-progress span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: var(--cs-accent, #e6534a);
+  animation: ttCharSlideProgress 10s linear forwards;
+}
+.tt-char-progress span.is-paused {
+  animation-play-state: paused;
+}
+@keyframes ttCharSlideProgress {
+  from { width: 0%; }
+  to { width: 100%; }
+}
+
+.tt-footer-disclaimer {
+  margin: 18px 0 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 12px;
+  line-height: 1.55;
+  opacity: 0.85;
+}
+body[data-tt-theme="chocolate"] .tt-footer-disclaimer {
+  border-color: rgba(80, 50, 41, 0.16);
+  background: rgba(80, 50, 41, 0.04);
+}
+
+@media (max-width: 900px) {
+  .tt-char-slider-card { grid-template-columns: 1fr; }
+  .tt-char-slider-media { min-height: 260px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tt-char-progress span,
+  .tt-char-protected-img { animation: none; }
+}

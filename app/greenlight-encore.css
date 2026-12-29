@@ -1,0 +1,237 @@
+/* Legacy Greenlight route curtain, duet, and interaction effects. */
+/* ============================================================
+   THE ENCORE LAYER · v1.1 — cursor, route curtain, duet, sparks
+   (every block respects prefers-reduced-motion at the bottom)
+   ============================================================ */
+
+/* ---------- the house cursor ---------- */
+html.cursor-on, html.cursor-on * { cursor: none !important; }
+html.cursor-on input, html.cursor-on textarea, html.cursor-on select { cursor: auto !important; }
+.gl-cursor-dot, .gl-cursor-ring {
+  position: fixed; top: 0; left: 0; z-index: 2600; pointer-events: none;
+  opacity: 0; transition: opacity 0.35s; will-change: transform;
+}
+.gl-cursor-dot i {
+  display: block; width: 6px; height: 6px; margin: -3px 0 0 -3px; border-radius: 50%;
+  background: var(--ivory); box-shadow: 0 0 8px rgba(240, 234, 217, 0.6);
+}
+body:has(.gl-cursor-ring[data-mode="view"]) .gl-cursor-dot { opacity: 0 !important; }
+.gl-cursor-ring .in {
+  position: absolute; left: 0; top: 0; transform: translate(-50%, -50%);
+  display: flex; align-items: center; justify-content: center;
+  width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(201, 161, 95, 0.6);
+  transition: width 0.4s var(--ease), height 0.4s var(--ease), border-color 0.3s, background 0.35s, transform 0.3s var(--ease);
+}
+.gl-cursor-ring .lab {
+  font-size: 9px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase;
+  color: var(--gold-bright); opacity: 0; transform: scale(0.7);
+  transition: opacity 0.25s, transform 0.3s var(--ease);
+}
+.gl-cursor-ring.press .in { transform: translate(-50%, -50%) scale(0.86); }
+.gl-cursor-ring[data-mode="link"] .in { width: 54px; height: 54px; border-color: rgba(233, 207, 150, 0.85); }
+.gl-cursor-ring[data-mode="view"] .in {
+  width: 84px; height: 84px; background: rgba(5, 10, 7, 0.52);
+  backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  border-color: rgba(201, 161, 95, 0.9);
+}
+.gl-cursor-ring[data-mode="view"] .lab { opacity: 1; transform: scale(1); transition-delay: 0.12s; }
+
+/* ---------- the route curtain (theme-aware & snappy) ---------- */
+.route-veil {
+  position: fixed; inset: 0; z-index: 2100; pointer-events: none;
+  display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(120% 100% at 50% 0%, #fff0d6, #f5dec0 65%, #e8c79b 100%);
+  transform-origin: 50% 0; will-change: transform;
+  animation: veilLift 0.42s var(--ease-io) 0.1s forwards;
+}
+.rv-inner {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  animation: rvMark 0.42s var(--ease-io) forwards;
+}
+.rv-spark { font-size: 20px; color: #e6534a; }
+.rv-mark {
+  font-family: var(--display, 'Luckiest Guy', sans-serif); font-size: clamp(1.3rem, 3vw, 1.9rem);
+  letter-spacing: 0.04em; color: #3d2219;
+}
+.rv-sub {
+  font-family: var(--sans); font-size: 10px; font-weight: 700;
+  letter-spacing: 0.24em; text-transform: uppercase; color: #8c5a3e;
+}
+body[data-tt-theme="greenlight"] .route-veil {
+  background: radial-gradient(130% 120% at 50% 0%, #143629, #091b14 72%);
+}
+body[data-tt-theme="greenlight"] .rv-spark { color: #e9cf96; }
+body[data-tt-theme="greenlight"] .rv-mark {
+  font-family: var(--sans); font-size: 13px; font-weight: 600;
+  letter-spacing: 0.42em; text-transform: uppercase; color: #e9cf96;
+}
+body[data-tt-theme="greenlight"] .rv-sub { color: rgba(233, 207, 150, 0.7); }
+@keyframes veilLift { 0% { transform: translateY(0); } 100% { transform: translateY(-101%); } }
+@keyframes rvMark {
+  0% { opacity: 0; transform: translateY(8px) scale(0.96); }
+  35% { opacity: 1; transform: translateY(0) scale(1); }
+  75% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-10px); }
+}
+.route-enter { opacity: 0; transform: translateY(10px); }
+.route-enter.go { animation: routeEnter 0.45s var(--ease) 0.08s forwards; }
+@keyframes routeEnter { to { opacity: 1; transform: none; } }
+
+/* ---------- a whisper of gold (spark bursts) ---------- */
+.gl-spark {
+  position: fixed; z-index: 2550; border-radius: 50%; pointer-events: none;
+  box-shadow: 0 0 6px rgba(233, 207, 150, 0.55);
+  animation: sparkAway 0.62s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes sparkAway {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--tx), var(--ty)) scale(0.15); opacity: 0; }
+}
+
+/* ---------- cards: light sweep + duet state ---------- */
+.gcard .ph::after {
+  content: ''; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+  transform: translateX(-130%) skewX(-8deg); transition: transform 1.15s var(--ease);
+  background: linear-gradient(115deg, transparent 32%, rgba(233, 207, 150, 0.1) 45%, rgba(255, 255, 255, 0.16) 50%, rgba(233, 207, 150, 0.1) 55%, transparent 68%);
+}
+.gcard:hover .ph::after { transform: translateX(130%) skewX(-8deg); }
+.gcard.in-duet {
+  border-color: rgba(201, 161, 95, 0.55);
+  box-shadow: 0 0 0 1px rgba(201, 161, 95, 0.3), 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ---------- the gallery leans into travel (velocity skew) ---------- */
+.masonry { transform: skewY(calc(var(--vskew, 0) * 1deg)); will-change: transform; }
+
+/* ---------- the duet tray ---------- */
+.duet-tray {
+  position: fixed; left: 50%; bottom: 26px; z-index: 1150;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 14px; padding: 10px 12px 10px 18px;
+  border-radius: 999px; background: rgba(8, 18, 12, 0.86);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--line-strong); box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+  animation: trayUp 0.55s var(--ease);
+}
+@keyframes trayUp {
+  from { opacity: 0; transform: translateX(-50%) translateY(26px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+.dt-k { font-size: 10px; font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
+.dt-thumbs { display: flex; align-items: center; gap: 8px; }
+.dt-thumb {
+  position: relative; width: 44px; height: 44px; border-radius: 10px; overflow: hidden;
+  border: 1px solid var(--line-strong); padding: 0;
+  transition: transform 0.3s var(--ease), border-color 0.3s;
+}
+.dt-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.dt-thumb:hover { transform: translateY(-3px); border-color: var(--gold); }
+.dt-thumb .x {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  background: rgba(4, 8, 6, 0.62); color: var(--ivory); opacity: 0; transition: opacity 0.25s;
+}
+.dt-thumb:hover .x { opacity: 1; }
+.dt-hint { font-size: 12px; color: var(--ivory-dim); white-space: nowrap; padding: 0 4px; }
+.dt-hint small { font-size: 11px; color: var(--ivory-faint); }
+.dt-compare {
+  display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+  background: linear-gradient(135deg, #6eeaa8, var(--signal)); color: #05231a;
+  font-weight: 500; font-size: 13px; letter-spacing: 0.04em;
+  transition: transform 0.25s var(--ease), opacity 0.25s, box-shadow 0.25s;
+}
+.dt-compare:hover { box-shadow: 0 8px 26px rgba(70, 214, 140, 0.4); transform: translateY(-1px); }
+.dt-compare:disabled { opacity: 0.45; transform: none; box-shadow: none; }
+.dt-clear { font-size: 12px; color: var(--ivory-faint); letter-spacing: 0.06em; padding: 8px; transition: color 0.25s; }
+.dt-clear:hover { color: var(--ivory); }
+
+/* ---------- the duet stage ---------- */
+.duet-veil {
+  position: fixed; inset: 0; z-index: 1350;
+  background: rgba(4, 8, 6, 0.94);
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  display: flex; align-items: center; justify-content: center;
+  animation: duetIn 0.45s var(--ease);
+}
+@keyframes duetIn { from { opacity: 0; } to { opacity: 1; } }
+.duet-head {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 4;
+  display: flex; align-items: center; gap: 18px; padding: 20px clamp(18px, 4vw, 34px);
+}
+.dh-sub { font-size: 11px; letter-spacing: 0.14em; color: var(--ivory-faint); text-transform: uppercase; margin-left: auto; }
+.dh-close {
+  width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-strong);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s, color 0.3s, transform 0.35s var(--ease);
+}
+.dh-close:hover { background: var(--signal); color: #05231a; transform: rotate(90deg); }
+.duet-stage {
+  position: relative; width: min(1180px, 94vw); height: min(76vh, 760px);
+  border-radius: 18px; overflow: hidden; user-select: none; -webkit-user-select: none;
+  border: 1px solid var(--line-strong); box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6);
+  touch-action: none; cursor: ew-resize;
+  animation: stageIn 0.7s var(--ease);
+}
+@keyframes stageIn { from { opacity: 0; transform: scale(0.96); } to { opacity: 1; transform: none; } }
+.duet-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; user-select: none; -webkit-user-drag: none; }
+.duet-img.l { animation: duetL 0.8s var(--ease-io); }
+.duet-img.r { animation: duetR 0.8s var(--ease-io); }
+@keyframes duetL { from { transform: translateX(-3%); } to { transform: none; } }
+@keyframes duetR { from { transform: translateX(3%); } to { transform: none; } }
+.duet-clip { position: absolute; inset: 0; }
+.duet-divider {
+  position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; z-index: 3;
+  background: linear-gradient(180deg, transparent, var(--gold-bright) 12%, var(--gold) 88%, transparent);
+  animation: divGrow 0.7s var(--ease-io);
+}
+@keyframes divGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.duet-handle {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 46px; height: 46px; border-radius: 50%;
+  background: rgba(5, 10, 7, 0.7); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--gold); color: var(--gold-bright);
+  display: flex; align-items: center; justify-content: center; gap: 2px;
+  transition: transform 0.25s var(--ease);
+}
+.duet-stage.dragging .duet-handle { transform: translate(-50%, -50%) scale(0.9); }
+.duet-meta {
+  position: absolute; bottom: 96px; z-index: 4; max-width: min(340px, 38vw);
+  padding: 14px 18px; border-radius: 12px;
+  background: linear-gradient(180deg, transparent, rgba(4, 8, 6, 0.78) 45%);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+  animation: metaIn 0.7s var(--ease) 0.25s backwards;
+}
+@keyframes metaIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.duet-meta.lm { left: clamp(16px, 4vw, 48px); }
+.duet-meta.rm { right: clamp(16px, 4vw, 48px); text-align: right; }
+.duet-meta .t { font-family: var(--serif); font-size: clamp(1.15rem, 2vw, 1.5rem); }
+.duet-meta .s { font-size: 11px; letter-spacing: 0.08em; color: var(--ivory-dim); margin-top: 3px; }
+.duet-meta .n { font-size: 11px; color: var(--ivory-faint); margin-top: 5px; }
+.duet-meta .p { display: block; color: var(--gold-bright); margin-top: 3px; font-size: 11.5px; }
+.duet-foot {
+  position: absolute; bottom: 0; left: 0; right: 0; z-index: 5;
+  display: flex; align-items: center; justify-content: center; gap: 18px; flex-wrap: wrap;
+  padding: 18px; background: linear-gradient(0deg, rgba(4, 8, 6, 0.85), transparent);
+}
+.df-note { font-size: 12px; color: var(--ivory-dim); font-style: italic; }
+.df-release { font-size: 12px; color: var(--ivory-faint); letter-spacing: 0.05em; transition: color 0.25s; }
+.df-release:hover { color: var(--ivory); }
+
+@media (max-width: 640px) {
+  .dt-k, .dt-hint { display: none; }
+  .duet-tray { gap: 10px; padding: 8px 10px 8px 12px; bottom: 16px; }
+  .dt-thumb { width: 38px; height: 38px; }
+  .duet-meta { max-width: 44vw; bottom: 106px; padding: 10px 12px; }
+  .duet-meta .n { display: none; }
+  .duet-stage { height: min(66vh, 640px); }
+}
+
+/* ---------- reduced motion: the house goes still ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .route-veil { display: none; }
+  .route-enter, .route-enter.go { animation: none !important; opacity: 1 !important; transform: none !important; }
+  .gl-spark { display: none; }
+  .masonry { transform: none !important; }
+  .duet-tray, .duet-stage, .duet-img, .duet-img.l, .duet-img.r, .duet-divider, .duet-meta, .duet-veil { animation: none !important; }
+  .duet-img.l, .duet-img.r { transform: none !important; }
+}
+

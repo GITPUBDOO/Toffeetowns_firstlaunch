@@ -1,0 +1,15 @@
+node_modules/
+.next/
+out/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
+.env*.local
+.zcode-site/
+
+# Firebase service account private keys (NEVER commit!)
+*-firebase-adminsdk-*.json
+serviceAccountKey.json
+firestore_config.txt

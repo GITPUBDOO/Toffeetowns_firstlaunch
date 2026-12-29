@@ -1,0 +1,580 @@
+/* ============================================================
+   TOFFEETOWNS · app/tt-12-step-into-town.css
+   Interactive "Step Into Town" Threshold, Swipeable 3-Panel
+   Mini-Episode, Wax-Sealed Envelope & Tram Line Switcher (/enter).
+   Warm cream analog paper + burnished brass + deep navy contrast!
+   ============================================================ */
+
+@keyframes sit-mote-drift {
+  0% { transform: translate(0, 0) scale(0.8); opacity: 0.25; }
+  50% { transform: translate(18px, -28px) scale(1.2); opacity: 0.7; }
+  100% { transform: translate(-8px, -56px) scale(0.9); opacity: 0.15; }
+}
+
+@keyframes sit-balloon-bob {
+  0%, 100% { transform: translate(0, 0) rotate(-3deg); }
+  50% { transform: translate(14px, -16px) rotate(4deg); }
+}
+
+@keyframes sit-ken-burns {
+  0% { transform: scale(1.03) translate(0, 0); }
+  50% { transform: scale(1.09) translate(-1.2%, -0.8%); }
+  100% { transform: scale(1.03) translate(0, 0); }
+}
+
+@keyframes sit-envelope-drop {
+  0% { opacity: 0; transform: translateY(-40px) scale(0.92) rotate(-2deg); }
+  70% { opacity: 1; transform: translateY(6px) scale(1.02) rotate(0.5deg); }
+  100% { opacity: 1; transform: translateY(0) scale(1) rotate(0); }
+}
+
+@keyframes sit-ticker-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes sit-seal-pop {
+  0% { transform: scale(0) rotate(-30deg); }
+  75% { transform: scale(1.16) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+
+body[data-hide-chrome="1"] .tt-chat-fab,
+body[data-hide-chrome="1"] .tt-chat-nudge,
+body[data-hide-chrome="1"] .tt-waydots {
+  display: none !important;
+}
+
+.sit-root {
+  position: relative;
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 76px 18px 28px;
+  color: #2c1e16;
+}
+
+/* Living diorama background */
+.sit-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.sit-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  animation: sit-ken-burns 26s ease-in-out infinite;
+}
+.sit-bg-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(250, 246, 238, 0.08) 0%, rgba(11, 25, 54, 0.62) 100%),
+    linear-gradient(180deg, rgba(11, 25, 54, 0.42) 0%, rgba(11, 25, 54, 0.28) 50%, rgba(11, 25, 54, 0.72) 100%);
+}
+.sit-mote {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fef08a 0%, transparent 70%);
+  animation: sit-mote-drift 9s ease-in-out infinite;
+}
+.sit-mote.is-m1 { left: 16%; top: 68%; animation-delay: 0s; }
+.sit-mote.is-m2 { left: 32%; top: 44%; animation-delay: 2.2s; width: 10px; height: 10px; }
+.sit-mote.is-m3 { left: 58%; top: 72%; animation-delay: 4s; }
+.sit-mote.is-m4 { left: 74%; top: 38%; animation-delay: 1.5s; width: 12px; height: 12px; }
+.sit-mote.is-m5 { left: 86%; top: 64%; animation-delay: 3.1s; }
+
+.sit-balloon {
+  position: absolute;
+  top: 14%;
+  right: 12%;
+  font-size: clamp(2rem, 4vw, 3.2rem);
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.35));
+  animation: sit-balloon-bob 7s ease-in-out infinite;
+}
+.sit-steam {
+  position: absolute;
+  bottom: 18%;
+  left: 8%;
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.24) 0%, transparent 70%);
+  animation: sit-mote-drift 11s ease-in-out infinite;
+}
+
+/* Top bar */
+.sit-topbar {
+  position: fixed;
+  top: 16px;
+  left: 18px;
+  right: 18px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.sit-date-pill,
+.sit-radio-dial {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 15px;
+  border-radius: 999px;
+  background: rgba(250, 246, 238, 0.94);
+  border: 2px solid #c8963e;
+  color: #2c1e16;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+.sit-radio-dial { cursor: pointer; transition: transform 0.14s ease, background 0.18s ease; }
+.sit-radio-dial:active { transform: translateY(1px) scale(0.96); }
+.sit-radio-dial.is-on { background: #0d4a31; color: #fde047; border-color: #fde047; }
+.sit-dial-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #64748b;
+}
+.sit-radio-dial.is-on .sit-dial-dot {
+  background: #34d399;
+  box-shadow: 0 0 8px #34d399;
+}
+
+/* Stage 1: Threshold */
+.sit-threshold {
+  position: relative;
+  z-index: 5;
+  max-width: 620px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  animation: sit-envelope-drop 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sit-logo-wrap img {
+  width: clamp(220px, 34vw, 340px);
+  height: auto;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.45));
+  animation: sit-balloon-bob 6.5s ease-in-out infinite;
+}
+.sit-tagline {
+  margin: 0 !important;
+  padding: 10px 18px;
+  border-radius: 16px;
+  background: rgba(11, 25, 54, 0.62);
+  backdrop-filter: blur(8px);
+  color: #faf6ee !important;
+  font-size: clamp(0.95rem, 1.5vw, 1.12rem) !important;
+  line-height: 1.48 !important;
+  border: 1px solid rgba(253, 224, 71, 0.35);
+}
+.sit-cta-main {
+  padding: 14px 34px;
+  border-radius: 999px;
+  border: 2.5px solid #fde047;
+  background: linear-gradient(135deg, #16a34a 0%, #0d7a3b 100%);
+  color: #ffffff !important;
+  text-decoration: none !important;
+  font-family: 'Luckiest Guy', var(--font-luckiest), cursive;
+  font-size: clamp(1.1rem, 1.8vw, 1.32rem);
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.34);
+  transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.16s ease;
+}
+.sit-cta-main:hover { transform: translateY(-2px) scale(1.03); filter: brightness(1.06); }
+.sit-cta-main:active { transform: translateY(1px) scale(0.96); }
+.sit-cta-main.is-sm { padding: 11px 22px; font-size: 1rem; }
+
+.sit-signin-link {
+  color: #fde047 !important;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Stage 2: 3-Panel Story Spread */
+.sit-story-stage {
+  position: relative;
+  z-index: 5;
+  width: min(1040px, 94vw);
+  animation: sit-envelope-drop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sit-story-card {
+  display: grid;
+  grid-template-columns: 60% 40%;
+  min-height: 460px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: #faf6ee;
+  border: 3px solid #c8963e;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+.sit-story-media {
+  position: relative;
+  background: radial-gradient(circle at 50% 40%, #172b52 0%, #0b1528 100%);
+  min-height: 360px;
+}
+.sit-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.sit-story-media img.is-portrait { object-fit: contain; background: #f5efe3; }
+.sit-panel-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 25, 54, 0.84);
+  border: 1.5px solid #fde047;
+  color: #fde047;
+  font-family: 'Luckiest Guy', var(--font-luckiest), cursive;
+  font-size: 13px;
+}
+.sit-story-copy {
+  padding: 24px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sit-kicker {
+  align-self: flex-start;
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: #fef3c7;
+  border: 1.5px solid #c8963e;
+  color: #92400e;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.sit-kicker.is-center { align-self: center; }
+.sit-story-copy h2 {
+  margin: 0;
+  font-family: 'Luckiest Guy', var(--font-luckiest), cursive;
+  font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+  font-weight: 400;
+  color: #172b4d;
+  line-height: 1.12;
+}
+.sit-scene-lbl {
+  font-size: 11.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: #db2777;
+}
+.sit-story-copy p {
+  margin: 0 !important;
+  font-size: 14.5px !important;
+  line-height: 1.58 !important;
+  color: #2c1e16 !important;
+  flex: 1 1 auto;
+}
+.sit-dots { display: flex; gap: 7px; margin: 4px 0; }
+.sit-dots button {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: none;
+  background: #cbd5e1;
+  cursor: pointer;
+  padding: 0;
+}
+.sit-dots button.is-active { width: 24px; border-radius: 999px; background: #c8963e; }
+
+.sit-story-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.sit-btn-prev,
+.sit-btn-next,
+.sit-btn-gift {
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  font-family: 'Luckiest Guy', var(--font-luckiest), cursive;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  text-decoration: none !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.sit-btn-prev { background: #16a34a; color: #fff !important; border-color: #15803d; }
+.sit-btn-next { background: #2563eb; color: #fff !important; border-color: #1d4ed8; }
+.sit-btn-gift { background: #d97706; color: #fff !important; border-color: #b45309; }
+.sit-swipe-hint { display: none; font-size: 11px; color: #64748b; text-align: center; }
+
+/* Stage 3: Wax-Sealed Welcome Envelope */
+.sit-gift-stage { position: relative; z-index: 5; width: min(500px, 92vw); }
+.sit-envelope {
+  position: relative;
+  padding: 46px 28px 28px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #fffdf7 0%, #f7ecd4 100%);
+  border: 3px solid #c8963e;
+  box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 12px;
+  animation: sit-envelope-drop 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sit-wax-seal {
+  position: absolute;
+  top: -28px;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ef4444 0%, #991b1b 100%);
+  border: 3px solid #fde047;
+  color: #fde047;
+  font-size: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.32);
+  animation: sit-seal-pop 0.6s 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+.sit-envelope h2 {
+  margin: 0;
+  font-family: 'Luckiest Guy', var(--font-luckiest), cursive;
+  font-size: 1.9rem;
+  font-weight: 400;
+  color: #172b4d;
+}
+.sit-envelope p { margin: 0 !important; font-size: 14.5px !important; line-height: 1.5 !important; color: #3a2118 !important; }
+.sit-coin-banner {
+  padding: 12px 26px;
+  border-radius: 18px;
+  background: #0d4a31;
+  border: 2.5px solid #fde047;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 4px 0;
+}
+.sit-coin-banner strong {
+  font-family: 'Luckiest Guy', var(--font-luckiest), cursive;
+  font-size: 2.4rem;
+  color: #fde047;
+  line-height: 1;
+}
+.sit-coin-banner span { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: #d1fae5; }
+.sit-guest-fine { font-size: 11.5px; color: #64748b; }
+
+/* Stage 4: Mini Town Hub + Live Dispatch Ticker + Tram Tags */
+.sit-hub-stage {
+  position: relative;
+  z-index: 5;
+  width: min(920px, 94vw);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: sit-envelope-drop 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.sit-ticker {
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(11, 25, 54, 0.88);
+  border: 2px solid #c8963e;
+  padding: 8px 0;
+  white-space: nowrap;
+}
+.sit-ticker-track {
+  display: inline-flex;
+  gap: 44px;
+  color: #fde047;
+  font-size: 12.5px;
+  font-weight: 700;
+  animation: sit-ticker-scroll 28s linear infinite;
+}
+.sit-hub-card {
+  padding: 26px 26px 24px;
+  border-radius: 26px;
+  background: #faf6ee;
+  border: 3px solid #c8963e;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.sit-hub-card h2 {
+  margin: 0;
+  font-family: 'Luckiest Guy', var(--font-luckiest), cursive;
+  font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+  font-weight: 400;
+  color: #172b4d;
+}
+.sit-hub-card p { margin: 0 !important; font-size: 14.5px !important; color: #3a2118 !important; }
+.sit-tram-rail {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.sit-tram-tag {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 15px;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 2px solid var(--tt-c);
+  border-left: 7px solid var(--tt-c);
+  text-decoration: none !important;
+  color: #172b4d !important;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.sit-tram-tag:hover { transform: translateY(-2px); box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12); }
+.sit-tram-ico { font-size: 26px; }
+.sit-tram-tag strong { display: block; font-size: 15px; color: #172b4d; }
+.sit-tram-tag small { display: block; font-size: 11.5px; color: var(--tt-c); font-weight: 800; }
+.sit-tram-go { margin-left: auto; font-weight: 800; color: var(--tt-c); font-size: 18px; }
+.sit-hub-links { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding-top: 6px; }
+
+@media (max-width: 768px) {
+  .sit-story-card { grid-template-columns: 1fr; }
+  .sit-story-media { min-height: 0; aspect-ratio: 3 / 2; }
+  .sit-story-copy { padding: 18px 16px 16px; }
+  .sit-swipe-hint { display: block; }
+  .sit-tram-rail {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    padding-bottom: 6px;
+  }
+  .sit-tram-tag { min-width: 240px; scroll-snap-align: start; flex-shrink: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sit-bg-img, .sit-mote, .sit-balloon, .sit-steam, .sit-logo-wrap img, .sit-ticker-track, .sit-wax-seal, .sit-envelope {
+    animation: none !important;
+  }
+}
+
+/* ============================================================
+   GENTLE PERIODIC PASSPORT REMINDER FOR FREE-ROAMING GUESTS
+   ============================================================ */
+.tt-guest-pop-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(5, 13, 30, 0.74);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.tt-guest-pop-card {
+  width: min(440px, 92vw);
+  padding: 28px 26px 24px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #102448 0%, #0b1936 100%);
+  border: 3px solid #c8963e;
+  box-shadow: 0 0 0 2px #fde047, 0 28px 60px rgba(0, 0, 0, 0.55);
+  color: #faf6ee;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  animation: sit-envelope-drop 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.tt-guest-pop-logo {
+  width: 150px;
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.35));
+}
+.tt-guest-pop-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: rgba(253, 224, 71, 0.16);
+  border: 1.5px solid #fde047;
+  color: #fde047;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.tt-guest-pop-card h3 {
+  margin: 0;
+  font-family: 'Luckiest Guy', var(--font-luckiest), cursive;
+  font-size: 1.75rem;
+  font-weight: 400;
+  color: #34d399;
+}
+.tt-guest-pop-card p {
+  margin: 0 !important;
+  font-size: 13.8px !important;
+  line-height: 1.5 !important;
+  color: rgba(241, 245, 249, 0.9) !important;
+}
+.tt-guest-pop-list {
+  list-style: none;
+  margin: 4px 0;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(253, 224, 71, 0.25);
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: #e2e8f0;
+}
+.tt-guest-pop-list span { color: #34d399; font-weight: 800; margin-right: 6px; }
+.tt-guest-pop-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 4px;
+}
+.tt-guest-pop-btn {
+  width: 100%;
+  min-height: 44px;
+  border-radius: 999px;
+  font-family: 'Luckiest Guy', var(--font-luckiest), cursive;
+  font-size: 14.5px;
+  letter-spacing: 0.04em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none !important;
+  cursor: pointer;
+}
+.tt-guest-pop-btn.is-go {
+  background: #16a34a;
+  border: 2px solid #fde047;
+  color: #ffffff !important;
+}
+.tt-guest-pop-btn.is-skip {
+  background: transparent;
+  border: 1.5px solid rgba(255, 255, 255, 0.35);
+  color: #e2e8f0;
+  font-family: 'Josefin Sans', var(--font-josefin), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
